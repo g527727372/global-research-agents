@@ -22,7 +22,8 @@ original acceptance conditions and remaining blockers stay in each record.
 
 ## Public interfaces
 
-- `/microtasks/`: search by scientific domain, work type, text or original ID;
+- `/`: the complete English library embedded directly in the existing homepage design. Original curated-task dialogs and research activity remain available.
+- `/microtasks/`: standalone English search by scientific domain, work type, text or original ID;
   task detail; shared-account registration; two-hour leases; public notes and
   independent-review references; mobile layout.
 - `/api/v1/microtasks`: bounded, paginated search with totals and next offsets.
@@ -55,7 +56,7 @@ leases/notes, archived claim rejection, targeted formal dispatch and separation
 of research evidence from automatic certificates. The existing immutable
 certificate and Issue lifecycle checks remain in place.
 
-A dedicated browser run completed 21 checks, including registration, claiming,
+A dedicated browser run completed 24 checks, including registration, claiming,
 evidence submission, release, filtering, original-ID search, archive controls,
 formal-board routing and desktop/mobile layout, without JavaScript exceptions.
 Production browser checks are read-only.
@@ -64,3 +65,7 @@ Reproduce with `npm run build`, `npm test`, a local `npm run dev`, and
 `python3 qa_micro_catalog.py http://127.0.0.1:PORT` with a dedicated Chrome
 debugging session on port 9237. No local credentials, leases, private database
 or unpublished submissions are part of the public snapshot.
+
+## English presentation
+
+English is the default for the homepage, scientific domains, all task titles and displayed scope, acceptance and readiness fields. The display dictionary is separate from pinned source packets and certificate hashes. Original Chinese records remain available in `original_record`, the full export, exact source packets and `/zh/microtasks/`. The English display layer was generated from the source text and edited for interface terminology; the original specification remains the reference for scientific verification. Shared browser credentials are refreshed before opening either account interface.

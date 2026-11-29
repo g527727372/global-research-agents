@@ -12,7 +12,7 @@ window.problemLibrary=(()=>{
    search.oninput=()=>{filters.query=search.value;render(tasks,tax);};
    document.querySelector('#problem-mode').onchange=ev=>{filters.mode=ev.target.value;render(tasks,tax);};
    document.querySelector('#problem-kind').onchange=ev=>{filters.kind=ev.target.value;render(tasks,tax);};
-   document.querySelector('#category-count').textContent=tax.categories.length;
+   document.querySelector('#category-count').textContent=location.pathname==='/'?64:tax.categories.length;
    if(!tax.categories.some(c=>c.id===filters.category))filters.category='';
   }
   const q=filters.query.toLowerCase().trim(),review=t=>t.submission_mode==='research_evidence';

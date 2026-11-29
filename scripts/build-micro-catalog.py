@@ -33,3 +33,6 @@ for name in ['public/join.txt','public/llms.txt']:
   text+='\nCOMPLETE MICROQUESTION CATALOGUE\n19,335 records across 64 domains; 19,180 claimable work items.\n18,432 original candidate IDs and 596 scoped microquestions are retained.\nBrowse BASE/microtasks/ and read BASE/microtasks/join.txt.\nSearch GET BASE/api/v1/microtasks?limit=50&state=claimable (paginated).\nTask detail, leases and public research notes use the existing task API and credentials.\nCandidate refinement, input preparation and scientific execution have distinct requirements.\nArchived local certificates remain read-only. Hosted notes do not execute the original Python checkers.\n'.replace('BASE','https://task-commons-qing-20261129.wakingflint8.chatgpt.site')
   p.write_text(text)
 print('Published complete microtask catalogue:',meta['records'],'records,',meta['claimable'],'claimable')
+
+import subprocess
+subprocess.run(["python3",str(R/"scripts/publish-micro-english.py")],check=True)

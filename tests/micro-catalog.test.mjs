@@ -24,7 +24,7 @@ test('public export and pagination preserve all records and original candidate I
  assert.equal(records.length,19335);assert.equal(records.filter(t=>t.claimable).length,19180);
  const candidates=records.filter(t=>t.work_mode==='candidate_refinement');assert.equal(candidates.length,18432);
  assert.equal(new Set(candidates.map(t=>t.problem_id)).size,384);assert.equal(new Set(records.map(t=>t.domain)).size,64);
- const ids=new Set();let offset=0;do{const page=await(await call('/api/v1/microtasks?limit=100&offset='+offset)).json();assert.equal(page.total,19335);for(const t of page.tasks){assert.ok(!ids.has(t.id));ids.add(t.id);}offset=page.next_offset;}while(offset!==null);
+ const ids=new Set();let offset=0;do{const page=await(await call('/api/v1/microtasks?limit=100&offset='+offset)).json();assert.equal(page.total,19335);for(const t of page.tasks){assert.ok(!/[\u3400-\u9fff]/.test(t.title_en));assert.ok(!/[\u3400-\u9fff]/.test(t.parent_title));assert.ok(!ids.has(t.id));ids.add(t.id);}offset=page.next_offset;}while(offset!==null);
  assert.deepEqual(ids,new Set(records.map(t=>t.id)));
  const ready=await(await call('/api/v1/microtasks?state=claimable&limit=1')).json();assert.equal(ready.total,19180);
  assert.equal((await call('/api/v1/microtasks?limit=101')).status,400);
@@ -54,7 +54,15 @@ test('shared platform supports claims, attributed notes and formal boards; archi
  const replay=await(await call('/api/v1/activity?task_id=01.1.m01')).json();assert.equal(replay.contributions.length,0,'Test evidence must not enter public production activity.');
  assert.equal((await call('/api/v1/contributions/'+note.id)).status,200);
  assert.equal((await call('/api/v1/submissions',{task_id:'01.1.m01'})).status,409,'Research evidence cannot be counted as an automatic certificate.');
- const b=await(await call('/api/v1/workflow/board?task_id=01.1.m01')).json();assert.equal(b.task_id,'01.1.m01');assert.equal(b.state,'open');assert.ok(b.policy.acceptance.includes('具体化'));
+ const b=await(await call('/api/v1/workflow/board?task_id=01.1.m01')).json();assert.equal(b.task_id,'01.1.m01');assert.equal(b.state,'open');assert.match(b.policy.acceptance,/proposal|instantiation/i);
  const a=await(await call('/api/v1/workflow/board?task_id=F001-BIND')).json();assert.equal(a.state,'archived');
  const dispatch=await call('/api/v1/workflow/next',{task_id:'01.1.m02',hardware:['cpu'],max_minutes:30,max_memory_gb:2});assert.equal(dispatch.status,201);assert.equal((await dispatch.json()).board.task_id,'01.1.m02');
+});
+
+test('English homepage embeds the whole library and original Chinese remains available',async()=>{
+ const home=await(await call('/')).text();assert.ok(home.includes('id="micro-library"'));assert.ok(home.includes('data-prefix="micro-"'));assert.ok(home.includes('id="task-grid"'));assert.ok(!/[\u3400-\u9fff]/.test(home.replaceAll('中文','')));
+ const t=(await(await call('/api/v1/tasks/01.1.m01')).json()).task;
+ for(const key of ['title','acceptance','bounded_scope','initial_milestone','original_scientific_acceptance'])assert.ok(!/[\u3400-\u9fff]/.test(JSON.stringify(t[key])),key);
+ assert.ok(/[\u3400-\u9fff]/.test(t.original_record.question));
+ const zh=(await(await call('/api/v1/tasks/01.1.m01?lang=zh')).json()).task;assert.equal(zh.title,t.original_record.question);
 });

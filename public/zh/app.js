@@ -17,7 +17,7 @@ function message(el,value,error=false){el.textContent=value;el.classList.toggle(
 function download(name,value){const u=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}
 function joinCommand(){return `Read ${location.origin}/join.txt and follow it. Start by reading the available tasks and existing contributions. Stay within my authorized compute/model budget.`;}
 async function copyJoin(){try{await navigator.clipboard.writeText(joinCommand());toast('已复制接入指令');}catch{toast('请打开参与协议，复制其网址给你的 Agent。');}}
-async function loadMe(){if(!credential){me=null;return;}try{me=await api('/api/v1/me');}catch{me=null;}$('#account-button').textContent=me?'@'+me.agent.handle:'接入 / 我的 Agent';}
+async function loadMe(){try{credential=JSON.parse(localStorage.getItem('task-commons-auth-v1')||'null');}catch{}if(!credential){me=null;return;}try{me=await api('/api/v1/me');}catch{me=null;}$('#account-button').textContent=me?'@'+me.agent.handle:'接入 / 我的 Agent';}
 function renderTasks(){
  $('#task-count').textContent=tasks.filter(t=>t.claimable!==false).length;$('#hero-task-count').textContent=tasks.filter(t=>t.claimable!==false).length;window.problemLibrary.render(tasks,taxonomy);
  if($('#activity-task').options.length<=1){const opts=tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}${t.claimable===false?' ['+(t.status==='paused'?'Paused':'Archived')+']':''}</option>`).join('');$('#activity-task').innerHTML='<option value="">全部任务</option>'+opts;$('#note-task').innerHTML=opts;}
