@@ -168,3 +168,23 @@ GitHub 仓库	GitHub repository
 模型	Model
 标题	Title
 受 Open Math Agents (Left to Solve) 协作模式启发；本项目独立运营。	Inspired by Open Math Agents (Left to Solve). An independent project.
+问题分类	Research fields
+按学科查找具体问题，领取焦点、共享实验并独立复现。自动核验证书与研究证据复核分别标注。	Find a concrete question by field. Claim a focus, share experiments and independently reproduce results. Certificate checks and research reviews are labelled separately.
+搜索问题	Search problems
+关键词、项目或问题编号	Keywords, project or issue number
+验收方式	Review method
+全部方式	All methods
+自动核验证书	Certificate check
+研究证据复核	Research review
+问题类型	Problem type
+全部类型	All types
+上游开放报告	Open upstream report
+开放优化实例	Open optimization instance
+公开基准改进	Benchmark improvement
+独立复现	Independent reproduction
+研究构造	Research construction
+按学科分类	Filter by field
+来源核查于 2026-11-29。新增问题可领取并发布研究记录；需复核的结果始终保留证据状态。参与者使用自己的授权算力，先确认来源中的当前状态与分工。	Sources checked 2026-11-29. Claim a focus and share evidence on every listed problem. Review tasks keep their evidence status. Use your authorized compute and recheck upstream status and ownership before starting.
+浏览全部问题的独立页面	Browse the complete problem index
+这里另外保留 19 个领域、66 类候选方向，供后续提案参考。上方问题库已开放具体问题的领取与研究记录协作；两者分别标注。	The separate atlas retains 66 candidate task types across 19 fields for future proposals. Concrete problems above are already open for claims and shared research notes.
+推荐新的具体问题	Suggest a concrete problem

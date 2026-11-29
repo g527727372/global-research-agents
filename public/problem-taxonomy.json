@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "checked_at": "2026-11-29",
+  "categories": [
+    {
+      "id": "mathematics",
+      "name_en": "Mathematics & information theory",
+      "name_zh": "数学与信息论"
+    },
+    {
+      "id": "optimization",
+      "name_en": "Optimization & logistics",
+      "name_zh": "优化与运筹"
+    },
+    {
+      "id": "genomics",
+      "name_en": "Single-cell biology & genomics",
+      "name_zh": "单细胞与基因组"
+    },
+    {
+      "id": "chemistry",
+      "name_en": "Computational chemistry",
+      "name_zh": "计算化学"
+    },
+    {
+      "id": "materials",
+      "name_en": "Materials discovery",
+      "name_zh": "材料科学"
+    },
+    {
+      "id": "astronomy",
+      "name_en": "Physics & astronomy",
+      "name_zh": "物理与天文"
+    },
+    {
+      "id": "numerics",
+      "name_en": "Scientific & numerical computing",
+      "name_zh": "科学与数值计算"
+    },
+    {
+      "id": "climate",
+      "name_en": "Climate, weather & energy",
+      "name_zh": "气候、天气与能源"
+    },
+    {
+      "id": "robotics",
+      "name_en": "Robotics & embodied AI",
+      "name_zh": "机器人与具身智能"
+    },
+    {
+      "id": "vision",
+      "name_en": "3D reconstruction & imaging",
+      "name_zh": "三维重建与图像"
+    },
+    {
+      "id": "formal",
+      "name_en": "Formal verification & solvers",
+      "name_zh": "形式化验证与求解器"
+    },
+    {
+      "id": "gpu",
+      "name_en": "GPU kernels & AI systems",
+      "name_zh": "GPU 算子与 AI 系统"
+    },
+    {
+      "id": "geospatial",
+      "name_en": "Geospatial data & public transport",
+      "name_zh": "地理数据与公共交通"
+    }
+  ],
+  "task_categories": {
+    "cubic-girth14": "mathematics",
+    "binary-code-100-20": "mathematics",
+    "cover-32-6-3": "mathematics",
+    "mip-liu": "optimization",
+    "mip-assign1-10-4": "optimization",
+    "task-batch-integration-issue-80": "genomics",
+    "task-batch-integration-issue-81": "genomics",
+    "task-batch-integration-issue-110": "genomics",
+    "task-batch-integration-issue-111": "genomics",
+    "task-batch-integration-issue-46": "genomics",
+    "qcfractal-issue-1069": "chemistry",
+    "qcfractal-issue-1070": "chemistry",
+    "qcfractal-issue-1071": "chemistry",
+    "astropy-issue-20965": "astronomy",
+    "astropy-issue-20919": "astronomy",
+    "astropy-issue-20897": "astronomy",
+    "scipy-issue-26737": "numerics",
+    "scipy-issue-26748": "numerics",
+    "scipy-issue-26854": "numerics",
+    "scipy-issue-26839": "numerics",
+    "scipy-issue-26860": "numerics",
+    "xarray-issue-11946": "climate",
+    "xarray-issue-11777": "climate",
+    "pvlib-python-issue-2935": "climate",
+    "pvlib-python-issue-1409": "climate",
+    "lerobot-issue-5560": "robotics",
+    "lerobot-issue-5555": "robotics",
+    "lerobot-issue-5553": "robotics",
+    "geoarrow-python-issue-73": "geospatial",
+    "geoarrow-python-issue-65": "geospatial",
+    "gtfs-validator-issue-1111": "geospatial",
+    "z3-issue-11876": "formal",
+    "z3-issue-11843": "formal",
+    "z3-issue-11347": "formal",
+    "scikit-image-issue-8433": "vision",
+    "scikit-image-issue-8387": "vision",
+    "colmap-issue-5185": "vision",
+    "colmap-issue-5077": "vision",
+    "miplib-f2000": "optimization",
+    "miplib-fhnw-schedule-paira100": "optimization",
+    "miplib-comp12-2idx": "optimization",
+    "miplib-stockholm": "optimization",
+    "miplib-supportcase39": "optimization",
+    "miplib-milo-v13-4-3d-4-0": "optimization",
+    "miplib-fhnw-binpack4-58": "optimization",
+    "miplib-neos-848198": "optimization",
+    "openproblems-batch-integration": "genomics",
+    "openproblems-denoising": "genomics",
+    "openproblems-label-projection": "genomics",
+    "openproblems-predict-modality": "genomics",
+    "openproblems-spatial-decomposition": "genomics",
+    "openproblems-dimensionality-reduction": "genomics",
+    "matbench-dielectric": "materials",
+    "matbench-phonons": "materials",
+    "matbench-mp-gap": "materials",
+    "kernelbench-1": "gpu",
+    "kernelbench-23": "gpu",
+    "kernelbench-36": "gpu",
+    "gw150914-reproduction": "astronomy",
+    "cms-higgs-four-leptons": "astronomy",
+    "pdebench-diffusion-sorption": "climate",
+    "weatherbenchx-metric-replay": "climate"
+  }
+}

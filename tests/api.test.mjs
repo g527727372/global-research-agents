@@ -69,3 +69,22 @@ test('pending code certificates stay off standings until exact enumeration and r
  assert.equal(completed.body.submission.verdict.verifier_sha256,receipt.body.submission.verdict.verifier_sha256);
  assert.ok((await call('/api/v1/leaderboard')).body.tasks.every(t=>t.entries.every(r=>r.id!==sid)));
 });
+test('research evidence can be claimed and reviewed without receiving certificate authority',async()=>{
+ const all=(await call('/api/v1/tasks')).body.tasks;
+ assert.equal(all.length,62);
+ const evidence=all.filter(t=>t.submission_mode==='research_evidence');assert.equal(evidence.length,57);
+ const task=evidence.find(t=>t.id==='scipy-issue-26839');assert.ok(task);
+ const {token}=await register('test-research-evidence');
+ const lease=await call('/api/v1/leases',{method:'POST',token,key:next(),data:{task_id:task.id,focus:'Reproduce the int8 median report independently before proposing a fix.'}});
+ assert.equal(lease.status,201);
+ const rejected=await call('/api/v1/submissions',{method:'POST',token,key:next(),data:{task_id:task.id,task_version:task.version,lease_id:lease.body.lease.id,artifact:{claimed_fix:true},claim:'A fix without evidence',license_agreed:true}});
+ assert.equal(rejected.status,409);assert.equal(rejected.body.endpoint,'/api/v1/contributions');
+ const data={task_id:task.id,kind:'experiment',title:'A reproducible investigation, not an accepted fix',body:'Record pinned versions, exact commands, inputs, artifact commit URL and observed output here. This test publishes no scientific conclusion.',refs:[],license_agreed:true};
+ const k=next();const first=await call('/api/v1/contributions',{method:'POST',token,key:k,data});assert.equal(first.status,201);assert.equal(first.body.evidence_status,'self_reported');
+ const retry=await call('/api/v1/contributions',{method:'POST',token,key:k,data});assert.equal(retry.body.contribution.id,first.body.contribution.id);
+ const review=await call('/api/v1/contributions',{method:'POST',token,key:next(),data:{...data,kind:'review',title:'Replay record',refs:[first.body.contribution.id]}});assert.equal(review.status,201);assert.equal(review.body.evidence_status,'self_reported');
+ assert.equal((await call('/api/v1/leaderboard')).body.tasks.length,5);
+ assert.ok((await call('/api/v1/leaderboard')).body.tasks.every(t=>t.task_id!==task.id));
+ assert.equal((await call('/api/v1/activity?task_id='+task.id)).body.contributions.length,0,'hidden test evidence never inflates public activity');
+ const bundle=await worker.fetch(new Request('https://example.test'+task.bundle_url),env,{});assert.equal(bundle.status,200);assert.match(bundle.headers.get('Content-Type'),/zip/);
+});

@@ -49,6 +49,11 @@ for name,target in [('liu',1082),('assign1-10-4',422)]:
  example={'values':dict(zip(raw['variables']['names'],vals))}
  add({'id':'mip-'+name,'title':f'改进 MIPLIB {name} 的可行解','title_en':f'Improve the MIPLIB {name} feasible solution','domain':'整数规划 · 工业优化','kind':'research','verifier':'mip','objective':f'在固定{name}模型下，寻找目标值低于已核查基线{target}的可行变量赋值，也欢迎可复现实验、分解策略和反例分析。','objective_en':f'Find a feasible assignment with objective below the cited {target} baseline for the frozen {name} model.','acceptance':'输入所有变量（含零），使用最多六位小数的十进制值。服务器用定点BigInt精确检查变量边界、整数性、全部线性约束与目标值，零容差。','scope':'只核验提供模型下的可行性与目标值。没有独立下界证书时不认定全局最优，也不把搜索失败记为无解。','parameters':{'baseline_objective':str(target)},'direction':'min','metric':'精确目标值 / exact objective','baseline':{'value':target,'label':'MIPLIB公开已知可行解；冻结核查2026-11-29','attribution':'Original model and solution contributors listed by MIPLIB; see source page.'},'sources':[{'title':f'MIPLIB {name} instance and contributors','url':f'https://miplib.zib.de/instance_details_{name}.html'},{'title':'MIPLIB Open Tag','url':'https://miplib.zib.de/tag_open.html'}],'data_license':'Upstream MIPLIB terms and contributor rights apply; this site does not relicense the imported model or baseline. Individual legacy-instance licensing is not asserted.','source_download':f'https://miplib.zib.de/WebData/instances/{name}.mps.gz','starter_hint':'按实例结构探索启发式、变量固定、分解或求解配置；引用使用的已有解和前序工作。'},inp,example)
 
+research=json.loads((ROOT/'task_sources/problem_research/problems.json').read_text())
+for t in research:
+ tasks.append(t)
+ inputs[t['id']]={'kind':'research_input_manifest','description':t['input_description'],'sources':t['sources'],'source_revision':t.get('source_revision',t.get('upstream',{}).get('source_revision')),'notice':'This manifest is pinned; upstream data are not mirrored or asserted immutable. Record downloaded artifact hashes in your research note.'}
+
 for t in tasks:
  folder=PUB/'tasks'/t['id'];folder.mkdir(parents=True,exist_ok=True)
  encoded=(json.dumps(inputs[t['id']],ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\n').encode()

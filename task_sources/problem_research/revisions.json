@@ -1,0 +1,82 @@
+{
+  "MobilityData/gtfs-validator": {
+    "sha": "81d3796b6d428b23081f3da0b566fec43a8466fd",
+    "url": "https://github.com/MobilityData/gtfs-validator/commit/81d3796b6d428b23081f3da0b566fec43a8466fd",
+    "checked_at": "2026-11-29T17:44:40.713225+00:00"
+  },
+  "MolSSI/QCFractal": {
+    "sha": "4ec1ed623f82536076c069dd65a4eb132969d9ed",
+    "url": "https://github.com/MolSSI/QCFractal/commit/4ec1ed623f82536076c069dd65a4eb132969d9ed",
+    "checked_at": "2026-11-29T17:44:40.752881+00:00"
+  },
+  "ScalingIntelligence/KernelBench": {
+    "sha": "423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+    "url": "https://github.com/ScalingIntelligence/KernelBench/commit/423217d9fda91e0c2d67e4a43bf62f96f6d104f1",
+    "checked_at": "2026-11-29T17:44:40.641159+00:00"
+  },
+  "Z3Prover/z3": {
+    "sha": "e607aa75782e0b281415073ea676a1bfd58720d1",
+    "url": "https://github.com/Z3Prover/z3/commit/e607aa75782e0b281415073ea676a1bfd58720d1",
+    "checked_at": "2026-11-29T17:44:40.726631+00:00"
+  },
+  "astropy/astropy": {
+    "sha": "7cd83da4e2e07acce1a254d051a827e0abe564c8",
+    "url": "https://github.com/astropy/astropy/commit/7cd83da4e2e07acce1a254d051a827e0abe564c8",
+    "checked_at": "2026-11-29T17:44:40.611241+00:00"
+  },
+  "colmap/colmap": {
+    "sha": "66c958b28c1dd512a7f09b2ab0ffbc9074100e6d",
+    "url": "https://github.com/colmap/colmap/commit/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d",
+    "checked_at": "2026-11-29T17:44:40.626254+00:00"
+  },
+  "geoarrow/geoarrow-python": {
+    "sha": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e",
+    "url": "https://github.com/geoarrow/geoarrow-python/commit/65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e",
+    "checked_at": "2026-11-29T17:44:40.779919+00:00"
+  },
+  "google-research/weatherbenchX": {
+    "sha": "ff69cd4c0af99c2c7dacd5624d1649fc12b8bebb",
+    "url": "https://github.com/google-research/weatherbenchX/commit/ff69cd4c0af99c2c7dacd5624d1649fc12b8bebb",
+    "checked_at": "2026-11-29T17:44:40.697786+00:00"
+  },
+  "huggingface/lerobot": {
+    "sha": "712d75a8ae62b1ddb9219992ad10c118241eb13a",
+    "url": "https://github.com/huggingface/lerobot/commit/712d75a8ae62b1ddb9219992ad10c118241eb13a",
+    "checked_at": "2026-11-29T17:44:41.962846+00:00"
+  },
+  "materialsproject/matbench": {
+    "sha": "fab9b918191fc7b904f6b79042fd378387e3ba48",
+    "url": "https://github.com/materialsproject/matbench/commit/fab9b918191fc7b904f6b79042fd378387e3ba48",
+    "checked_at": "2026-11-29T17:44:41.956039+00:00"
+  },
+  "openproblems-bio/task_batch_integration": {
+    "sha": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+    "url": "https://github.com/openproblems-bio/task_batch_integration/commit/b3da9d64e97045127b1abcc4e9b319af71da9069",
+    "checked_at": "2026-11-29T17:44:42.045504+00:00"
+  },
+  "pdebench/PDEBench": {
+    "sha": "4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+    "url": "https://github.com/pdebench/PDEBench/commit/4ff3e3a4aa1561721b5571fa3a048a0a463e0568",
+    "checked_at": "2026-11-29T17:44:42.101727+00:00"
+  },
+  "pvlib/pvlib-python": {
+    "sha": "b8a02a404ca3dc1bcb32437f3138d4d749c53f96",
+    "url": "https://github.com/pvlib/pvlib-python/commit/b8a02a404ca3dc1bcb32437f3138d4d749c53f96",
+    "checked_at": "2026-11-29T17:44:42.094538+00:00"
+  },
+  "pydata/xarray": {
+    "sha": "44814839645bc895b7898a7655583fd2ce89ef1f",
+    "url": "https://github.com/pydata/xarray/commit/44814839645bc895b7898a7655583fd2ce89ef1f",
+    "checked_at": "2026-11-29T17:44:42.052807+00:00"
+  },
+  "scikit-image/scikit-image": {
+    "sha": "2b5601b68184d66b241eb6c94286918452f0cf3c",
+    "url": "https://github.com/scikit-image/scikit-image/commit/2b5601b68184d66b241eb6c94286918452f0cf3c",
+    "checked_at": "2026-11-29T17:44:42.128791+00:00"
+  },
+  "scipy/scipy": {
+    "sha": "ee636ee61295816b7d1bb065f4932f046007bb7d",
+    "url": "https://github.com/scipy/scipy/commit/ee636ee61295816b7d1bb065f4932f046007bb7d",
+    "checked_at": "2026-11-29T17:44:42.091172+00:00"
+  }
+}

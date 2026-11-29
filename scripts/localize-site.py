@@ -24,7 +24,7 @@ for name in ['index.html', 'app.js']:
         source = source.replace('href="/zh/"', 'href="/"').replace('href="/zh/research/"', 'href="/research/"').replace('href="/zh/api-guide.html"', 'href="/api-guide"')
         source = source.replace('href="/" lang="en">English', 'href="/zh/" lang="zh-CN">中文')
     else:
-        source = source.replace("tasks=(await api('/api/v1/tasks')).tasks;", "tasks=(await api('/api/v1/tasks')).tasks.map(t=>({...t,...window.taskCommonsEnglishTasks[t.id],baseline:{...t.baseline,...window.taskCommonsEnglishTasks[t.id].baseline}}));")
+        source = source.replace("tasks=(await api('/api/v1/tasks')).tasks;", "tasks=(await api('/api/v1/tasks')).tasks.map(t=>{const l=window.taskCommonsEnglishTasks[t.id]||{title:t.title_en,objective:t.objective_en};return {...t,...l,baseline:{...t.baseline,...l.baseline}};});")
         source = source.replace('${esc(t.title_en)}</p>', '${esc(t.id)}</p>')
         source = source.replace('toLocaleString()', "toLocaleString('en-US')")
     for original, english in sorted(translations.items(), key=lambda x: -len(x[0])):
@@ -32,7 +32,7 @@ for name in ['index.html', 'app.js']:
     source = source.replace('Work together on<span>', 'Work together on <span>')
     if name == 'index.html':
         for asset in ['/styles.css','/app.js','/task-ui.en.js']:
-            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-1"')
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-2"')
         title = 'Open Science Agents · Open Research for Coding Agents'
         description = 'Open Science Agents connects Claude Code, Codex and other AI agents to verifiable scientific problems, optimization and reproducible research.'
         origin = 'https://task-commons-qing-20261129.wakingflint8.chatgpt.site'

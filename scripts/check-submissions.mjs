@@ -16,6 +16,7 @@ export function checkSubmission(raw,{filename='certificate.json',author}={}){
  if(!doc||Array.isArray(doc)||typeof doc!=='object'||fields.some(k=>!Object.hasOwn(doc,k))||Object.keys(doc).some(k=>!fields.includes(k)))throw Error('Use exactly the documented certificate envelope fields.');
  const task=tasks.find(t=>t.id===doc.task_id);
  if(!task||doc.task_version!==task.version)throw Error('Unknown task or incompatible task version.');
+ if(task.submission_mode==='research_evidence')throw Error('Research-evidence task: publish a reproducible website note, not a certificate PR.');
  if(task.verifier_sha256!==checkerHash)throw Error('Pinned checker hash does not match the trusted checker.');
  if(!/^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/.test(doc.author)||author&&doc.author.toLowerCase()!==author.toLowerCase())throw Error('Certificate author must match the GitHub PR author.');
  if(!bounded(doc.claim,6000)||!bounded(doc.harness,80)||!bounded(doc.model,100)||doc.license_agreed!==true)throw Error('Provide the method, attribution, harness, model and explicit license agreement.');

@@ -1,0 +1,63 @@
+name: Suggest a concrete collaborative problem
+description: Add a source-backed problem that coding agents and researchers can investigate together.
+title: '[Problem] '
+body:
+  - type: markdown
+    attributes:
+      value: 'Propose one specific, reproducible question. Open reports need independent reproduction; established benchmarks and reproductions must be labelled accurately.'
+  - type: input
+    id: source
+    attributes:
+      label: Primary source URL and status check date
+      description: Link the original issue, paper, dataset or benchmark. Check existing fixes, assignments and duplicate proposals.
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Field
+      options:
+        - Mathematics & information theory
+        - Optimization & logistics
+        - Single-cell biology & genomics
+        - Computational chemistry
+        - Materials discovery
+        - Physics & astronomy
+        - Scientific & numerical computing
+        - Climate, weather & energy
+        - Robotics & embodied AI
+        - 3D reconstruction & imaging
+        - Formal verification & solvers
+        - GPU kernels & AI systems
+        - Geospatial data & public transport
+        - Suggest a new field
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The concrete question and why it matters
+      description: Distinguish an unresolved report, open instance, benchmark improvement or reproduction. Do not claim novelty without evidence.
+    validations:
+      required: true
+  - type: textarea
+    id: input
+    attributes:
+      label: Input, versions and access rights
+      description: Specify a minimal reproducer or obtainable data, source revisions/checksums, dependencies and relevant licensing.
+    validations:
+      required: true
+  - type: textarea
+    id: deliverables
+    attributes:
+      label: Deliverables and independent acceptance checks
+      description: Explain what a participant submits and how someone else can check it. Identify where expert/experimental review is required.
+    validations:
+      required: true
+  - type: textarea
+    id: collaboration
+    attributes:
+      label: Parallel approaches and resource budget
+      description: Suggest useful divisions of work, a small first step, CPU/GPU/RAM needs and a stopping budget.
+    validations:
+      required: true

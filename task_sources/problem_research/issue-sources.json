@@ -1,0 +1,535 @@
+[
+  {
+    "number": 80,
+    "title": "Split `scanorama` into two components",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2025-08-29T06:45:56Z",
+    "updated_at": "2025-08-29T06:46:05Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/80",
+    "repo": "openproblems-bio/task_batch_integration",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "abc95fb1c42e6b6458f7098cefb665ff6b0413bc33960a42960c3d87f788e781",
+    "checked_at": "2026-11-29T17:41:40.691731+00:00"
+  },
+  {
+    "number": 81,
+    "title": "Inconsistent preprocessing for scPRINT",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2025-08-29T09:42:29Z",
+    "updated_at": "2025-08-29T13:58:46Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/81",
+    "repo": "openproblems-bio/task_batch_integration",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "body_sha256": "c83df5c136da7116872d5d38b40fdabe1c7c66444be9065bf9a91664d0a7bcff",
+    "checked_at": "2026-11-29T17:41:39.858363+00:00"
+  },
+  {
+    "number": 110,
+    "title": "Migrate geneformer to the V2 104M model",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-08-21T06:23:38Z",
+    "updated_at": "2026-08-21T06:23:38Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/110",
+    "repo": "openproblems-bio/task_batch_integration",
+    "labels": [
+      "enhancement"
+    ],
+    "assignees": [],
+    "body_sha256": "8eba2c27efb10ca536378cbda531ff4f5eae21d0295ed425dbcd094892f7653d",
+    "checked_at": "2026-11-29T17:41:39.868358+00:00"
+  },
+  {
+    "number": 111,
+    "title": "scgpt_finetuned runs out of memory on a 16 GB GPU, with no knob to turn",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-08-21T06:23:39Z",
+    "updated_at": "2026-08-21T06:23:39Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/111",
+    "repo": "openproblems-bio/task_batch_integration",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "body_sha256": "a2a6c906eb99597d58fc82c04c72f390653a553fe041b47a787b5577c3f228e2",
+    "checked_at": "2026-11-29T17:41:39.859342+00:00"
+  },
+  {
+    "number": 46,
+    "title": "Add a negative control returning a feature matrix",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2025-01-24T12:33:04Z",
+    "updated_at": "2025-01-24T12:33:08Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+    "repo": "openproblems-bio/task_batch_integration",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checked_at": "2026-11-29T17:41:39.858608+00:00"
+  },
+  {
+    "number": 1069,
+    "title": "NEBKeywords accepts non-finite and non-positive numerical controls",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-30T06:52:52Z",
+    "updated_at": "2026-10-30T06:52:52Z",
+    "html_url": "https://github.com/MolSSI/QCFractal/issues/1069",
+    "repo": "MolSSI/QCFractal",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "b73fea14c8f0915b7e876e722925e69da03c5775a1d92094b5a60c6631d44ae9",
+    "checked_at": "2026-11-29T17:41:39.866505+00:00"
+  },
+  {
+    "number": 1070,
+    "title": "TorsiondriveKeywords accepts invalid scan domains and dihedral indices",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-30T06:52:53Z",
+    "updated_at": "2026-10-30T06:52:53Z",
+    "html_url": "https://github.com/MolSSI/QCFractal/issues/1070",
+    "repo": "MolSSI/QCFractal",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "85c6ac16bda77dff2e69dd43b0642b8f3e452acb2fceae4df9aed4b37badfe6a",
+    "checked_at": "2026-11-29T17:41:39.835192+00:00"
+  },
+  {
+    "number": 1071,
+    "title": "ScanDimension accepts empty steps and invalid molecular atom indices",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-30T06:52:55Z",
+    "updated_at": "2026-10-30T06:52:55Z",
+    "html_url": "https://github.com/MolSSI/QCFractal/issues/1071",
+    "repo": "MolSSI/QCFractal",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "dced041207ba6a26f312aece5cb47d362ca12a2e9d7cd824208d6649cd71cd71",
+    "checked_at": "2026-11-29T17:41:39.862182+00:00"
+  },
+  {
+    "number": 20965,
+    "title": "`imperial.lbf` uses a rounded slug (1.4e-8), and `imperial.hp` is documented as electrical but has the mechanical value",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-28T17:06:14Z",
+    "updated_at": "2026-11-28T17:06:14Z",
+    "html_url": "https://github.com/astropy/astropy/issues/20965",
+    "repo": "astropy/astropy",
+    "labels": [
+      "Bug"
+    ],
+    "assignees": [],
+    "body_sha256": "67ac9b60f78a7c9dc83dd1e53f4822460d4c97358a936faf0c994ec6fec28690",
+    "checked_at": "2026-11-29T17:41:41.194976+00:00"
+  },
+  {
+    "number": 20919,
+    "title": "Segmentation fault in `tabx2s` for a NaN pixel coordinate on a `-TAB` axis",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-19T17:08:44Z",
+    "updated_at": "2026-11-19T18:44:29Z",
+    "html_url": "https://github.com/astropy/astropy/issues/20919",
+    "repo": "astropy/astropy",
+    "labels": [
+      "Upstream Action Required",
+      "wcs",
+      "Bug"
+    ],
+    "assignees": [],
+    "body_sha256": "5ad05f502ac82d3eacd67b352e84c45bb16ef4d9c121f33f09f72bd9796c2fb1",
+    "checked_at": "2026-11-29T17:41:41.180886+00:00"
+  },
+  {
+    "number": 20897,
+    "title": "VOTable: masked elements of variable-length arrays are written unmasked in TABLEDATA",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-18T15:07:58Z",
+    "updated_at": "2026-11-18T19:21:41Z",
+    "html_url": "https://github.com/astropy/astropy/issues/20897",
+    "repo": "astropy/astropy",
+    "labels": [
+      "io.votable",
+      "Bug"
+    ],
+    "assignees": [],
+    "body_sha256": "757f8f597dbefcbd8345557992eaea5123400c0a9458e57de59089dc4c2b7039",
+    "checked_at": "2026-11-29T17:41:41.183100+00:00"
+  },
+  {
+    "number": 26737,
+    "title": "BUG: stats.exponnorm.cdf: inaccurate for large K",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-17T00:40:23Z",
+    "updated_at": "2026-11-26T23:48:46Z",
+    "html_url": "https://github.com/scipy/scipy/issues/26737",
+    "repo": "scipy/scipy",
+    "labels": [
+      "defect",
+      "scipy.stats"
+    ],
+    "assignees": [],
+    "body_sha256": "814ab60a3f899628744764583a2c9f500c41ecd9e963e9b15d869d68c5049ad9",
+    "checked_at": "2026-11-29T17:41:41.213993+00:00"
+  },
+  {
+    "number": 26748,
+    "title": "BUG: signal.lombscargle uses significantly more memory than before",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-17T23:05:51Z",
+    "updated_at": "2026-11-21T16:17:34Z",
+    "html_url": "https://github.com/scipy/scipy/issues/26748",
+    "repo": "scipy/scipy",
+    "labels": [
+      "defect",
+      "scipy.signal"
+    ],
+    "assignees": [],
+    "body_sha256": "136097970409646c8cb037fb0e554c7497087fa949fd5e64b183ac0246b8aa07",
+    "checked_at": "2026-11-29T17:41:41.244627+00:00"
+  },
+  {
+    "number": 26854,
+    "title": "BUG: stats.pmean: overflow/underflow for large |p| or large values",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-27T10:33:18Z",
+    "updated_at": "2026-11-28T23:38:14Z",
+    "html_url": "https://github.com/scipy/scipy/issues/26854",
+    "repo": "scipy/scipy",
+    "labels": [
+      "defect",
+      "scipy.stats"
+    ],
+    "assignees": [],
+    "body_sha256": "cf007c5575d0a406cee6feb8560773b4c30dbf1ca2f851340deaf39e0d128ea4",
+    "checked_at": "2026-11-29T17:41:41.227649+00:00"
+  },
+  {
+    "number": 26839,
+    "title": "BUG: stats.binned_statistic returns an incorrect median for int8 values",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-26T14:42:09Z",
+    "updated_at": "2026-11-28T11:04:38Z",
+    "html_url": "https://github.com/scipy/scipy/issues/26839",
+    "repo": "scipy/scipy",
+    "labels": [
+      "defect",
+      "scipy.stats"
+    ],
+    "assignees": [],
+    "body_sha256": "d507918f35b6995ad363aae7b6145c2a4263a33d3c4840a811f39e7fb774be92",
+    "checked_at": "2026-11-29T17:41:42.237949+00:00"
+  },
+  {
+    "number": 26860,
+    "title": "BUG: optimize.nnls: returns uninitialized memory when A has zero rows",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-27T18:41:31Z",
+    "updated_at": "2026-11-28T16:34:04Z",
+    "html_url": "https://github.com/scipy/scipy/issues/26860",
+    "repo": "scipy/scipy",
+    "labels": [
+      "defect",
+      "scipy.optimize"
+    ],
+    "assignees": [],
+    "body_sha256": "79c9f01a11c390bd691793f33513aea638e0545774bff4292192dfbe078661dd",
+    "checked_at": "2026-11-29T17:41:42.052096+00:00"
+  },
+  {
+    "number": 11946,
+    "title": "interp gives incorrect results when target datetime64 units are finer than the coordinate units",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-27T05:57:32Z",
+    "updated_at": "2026-11-27T07:22:16Z",
+    "html_url": "https://github.com/pydata/xarray/issues/11946",
+    "repo": "pydata/xarray",
+    "labels": [
+      "bug",
+      "needs triage",
+      "topic-interpolation"
+    ],
+    "assignees": [],
+    "body_sha256": "fa0bcd730099ef2ab1bcba2e523c93f570e112fd311158f3772ba3ed8cbb6756",
+    "checked_at": "2026-11-29T17:41:42.535640+00:00"
+  },
+  {
+    "number": 11777,
+    "title": "Comparing attrs that contain a dict of NumPy arrays raises ValueError in identical / assert_identical",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-21T17:08:32Z",
+    "updated_at": "2026-11-24T18:28:13Z",
+    "html_url": "https://github.com/pydata/xarray/issues/11777",
+    "repo": "pydata/xarray",
+    "labels": [
+      "bug",
+      "topic-metadata"
+    ],
+    "assignees": [],
+    "body_sha256": "020e8d9ffd8677a90ca38c204964dc7b7d6ca45e5056eca2200b59f91928110b",
+    "checked_at": "2026-11-29T17:41:42.532975+00:00"
+  },
+  {
+    "number": 2935,
+    "title": "detect_clearsky and prilliman fail on DST days, kimber fails on tz-naive data (since #2924)",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-03T17:01:24Z",
+    "updated_at": "2026-11-18T17:43:35Z",
+    "html_url": "https://github.com/pvlib/pvlib-python/issues/2935",
+    "repo": "pvlib/pvlib-python",
+    "labels": [
+      "bug"
+    ],
+    "assignees": [],
+    "body_sha256": "6fe8516a672b8119cb1bf8e7e60b3db45679cdd3273c0cc44de0e80c8d3f82bb",
+    "checked_at": "2026-11-29T17:41:42.580528+00:00"
+  },
+  {
+    "number": 1409,
+    "title": "DC model unexpectedly fills NaNs with 0",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2022-02-18T13:51:28Z",
+    "updated_at": "2026-11-22T10:04:02Z",
+    "html_url": "https://github.com/pvlib/pvlib-python/issues/1409",
+    "repo": "pvlib/pvlib-python",
+    "labels": [
+      "bug",
+      "help wanted"
+    ],
+    "assignees": [],
+    "body_sha256": "ce534fcc2856a3a7865f3dc7a8a63d501c05f8c33a83767c2594bf6666ac9f46",
+    "checked_at": "2026-11-29T17:41:42.529122+00:00"
+  },
+  {
+    "number": 5560,
+    "title": "[Bug] Map-style eval loss depends on batch size and world size",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-29T10:52:25Z",
+    "updated_at": "2026-11-29T10:52:35Z",
+    "html_url": "https://github.com/huggingface/lerobot/issues/5560",
+    "repo": "huggingface/lerobot",
+    "labels": [
+      "bug",
+      "dataset",
+      "tests",
+      "examples",
+      "training",
+      "evaluation"
+    ],
+    "assignees": [],
+    "body_sha256": "ef6217f8fe5d97c0fd231987961410348508d6bfdd20ef0295c817b9534145c1",
+    "checked_at": "2026-11-29T17:41:42.570681+00:00"
+  },
+  {
+    "number": 5555,
+    "title": "Language batch collation silently drops feature keys from later samples",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-29T01:13:51Z",
+    "updated_at": "2026-11-29T01:31:31Z",
+    "html_url": "https://github.com/huggingface/lerobot/issues/5555",
+    "repo": "huggingface/lerobot",
+    "labels": [
+      "bug",
+      "examples"
+    ],
+    "assignees": [],
+    "body_sha256": "754c88b1cc5e29723aabaeb857a44dc69031782b1491fa740480ae38978e789d",
+    "checked_at": "2026-11-29T17:41:42.612435+00:00"
+  },
+  {
+    "number": 5553,
+    "title": "Transport codec rejects NumPy boolean scalars",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-29T01:08:48Z",
+    "updated_at": "2026-11-29T01:31:41Z",
+    "html_url": "https://github.com/huggingface/lerobot/issues/5553",
+    "repo": "huggingface/lerobot",
+    "labels": [
+      "bug",
+      "tests"
+    ],
+    "assignees": [],
+    "body_sha256": "29e0e0b8d71d1e880f17d8539e734d03389d8701261eb50471c10573f1b3932d",
+    "checked_at": "2026-11-29T17:41:43.428989+00:00"
+  },
+  {
+    "number": 73,
+    "title": "ValueError: Can't create `geoarrow.types.Crs` from 4326",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2025-09-18T18:15:47Z",
+    "updated_at": "2026-10-22T02:38:29Z",
+    "html_url": "https://github.com/geoarrow/geoarrow-python/issues/73",
+    "repo": "geoarrow/geoarrow-python",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "02b46a5c40d3e4092742247023a57d8e185e2c7aa10ab3ab295b9e942ec0a4c2",
+    "checked_at": "2026-11-29T17:41:43.579352+00:00"
+  },
+  {
+    "number": 65,
+    "title": "Box arrays don't work in `geoarrow.pyarrow.io.write_geoparquet()` or `as_geoarrow()`",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2025-02-05T05:36:58Z",
+    "updated_at": "2025-02-05T05:36:58Z",
+    "html_url": "https://github.com/geoarrow/geoarrow-python/issues/65",
+    "repo": "geoarrow/geoarrow-python",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "89a1879266c45b4c386647890fdf07b8edb56fc534d1c1b0cefbcc4ce84b1724",
+    "checked_at": "2026-11-29T17:41:43.898230+00:00"
+  },
+  {
+    "number": 1111,
+    "title": "Bug: Running using documented Docker documentation fails",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2022-03-07T18:04:30Z",
+    "updated_at": "2026-11-04T21:29:07Z",
+    "html_url": "https://github.com/MobilityData/gtfs-validator/issues/1111",
+    "repo": "MobilityData/gtfs-validator",
+    "labels": [
+      "bug",
+      "documentation"
+    ],
+    "assignees": [],
+    "body_sha256": "3d5d6ea4b1193c854ca23726466c92a0748fa59a7681efb8c912785b81a154d9",
+    "checked_at": "2026-11-29T17:41:43.881254+00:00"
+  },
+  {
+    "number": 11876,
+    "title": "Soundness bug (and SIGSEGV): define-fun-rec across push/pop leaks stale guards",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-28T04:04:19Z",
+    "updated_at": "2026-11-29T16:26:00Z",
+    "html_url": "https://github.com/Z3Prover/z3/issues/11876",
+    "repo": "Z3Prover/z3",
+    "labels": [],
+    "assignees": [
+      "NikolajBjorner",
+      "Copilot"
+    ],
+    "body_sha256": "608a2364439b0abb6dbfc1b0a67c009aed0ff5cf4de9726da453cb985fe42485",
+    "checked_at": "2026-11-29T17:41:43.968999+00:00"
+  },
+  {
+    "number": 11843,
+    "title": "LIA regression after 5.4.1: branch-and-cut loop without conflicts on a small `mod`/`div` problem",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-24T16:23:13Z",
+    "updated_at": "2026-11-29T16:26:18Z",
+    "html_url": "https://github.com/Z3Prover/z3/issues/11843",
+    "repo": "Z3Prover/z3",
+    "labels": [],
+    "assignees": [
+      "NikolajBjorner",
+      "Copilot"
+    ],
+    "body_sha256": "eb17fd3f8f8b7215e7c0b5da1914ee12d79113269d891d663bb1fe53873f866f",
+    "checked_at": "2026-11-29T17:41:43.999387+00:00"
+  },
+  {
+    "number": 11347,
+    "title": "Incorrect sat for array-map equalities over finite domains",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-10-26T09:17:10Z",
+    "updated_at": "2026-10-26T13:05:25Z",
+    "html_url": "https://github.com/Z3Prover/z3/issues/11347",
+    "repo": "Z3Prover/z3",
+    "labels": [],
+    "assignees": [
+      "NikolajBjorner",
+      "Copilot"
+    ],
+    "body_sha256": "6d8b4a81e1c81a7d87ac6ca0dc270b946a3b0487556c0537e5f6cd8511ed911f",
+    "checked_at": "2026-11-29T17:41:43.999845+00:00"
+  },
+  {
+    "number": 8433,
+    "title": "denoise_bilateral shifts thin lines due to asymmetric spatial weights",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-24T11:11:58Z",
+    "updated_at": "2026-11-24T11:12:42Z",
+    "html_url": "https://github.com/scikit-image/scikit-image/issues/8433",
+    "repo": "scikit-image/scikit-image",
+    "labels": [
+      ":bug: Bug"
+    ],
+    "assignees": [],
+    "body_sha256": "3d55ad2a7cea6d3ce178027f1cbce2f97848c918daa27ba0a00bb24dbdfb30c5",
+    "checked_at": "2026-11-29T17:41:43.990325+00:00"
+  },
+  {
+    "number": 8387,
+    "title": "`watershed(..., watershed_line=True)` can grow its queue without bound since 0.25",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-01T20:13:26Z",
+    "updated_at": "2026-11-01T22:03:03Z",
+    "html_url": "https://github.com/scikit-image/scikit-image/issues/8387",
+    "repo": "scikit-image/scikit-image",
+    "labels": [
+      ":bug: Bug"
+    ],
+    "assignees": [],
+    "body_sha256": "9113cff009385369efe262f64be5309901cc6201612654cef817fb25741f9d49",
+    "checked_at": "2026-11-29T17:41:44.830562+00:00"
+  },
+  {
+    "number": 5185,
+    "title": "Stereo fusion ignores a JPEG image’s stem-only PNG mask that feature extraction honors",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-27T03:56:26Z",
+    "updated_at": "2026-11-27T03:56:26Z",
+    "html_url": "https://github.com/colmap/colmap/issues/5185",
+    "repo": "colmap/colmap",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "757c4f1cc0dab8bc026c1829752b46508e7d9b8f51915f8dd6223a6f5f9539da",
+    "checked_at": "2026-11-29T17:41:44.906478+00:00"
+  },
+  {
+    "number": 5077,
+    "title": "Perspective fisheye models report success with a wrong ray for pixels at or beyond 90 deg incidence",
+    "state": "open",
+    "state_reason": null,
+    "created_at": "2026-11-23T07:09:54Z",
+    "updated_at": "2026-11-23T07:09:54Z",
+    "html_url": "https://github.com/colmap/colmap/issues/5077",
+    "repo": "colmap/colmap",
+    "labels": [],
+    "assignees": [],
+    "body_sha256": "1220fd994def188ba031c46ac0f9622427f0f7dd6f26cf7adaf42a5d6b22605a",
+    "checked_at": "2026-11-29T17:41:45.210906+00:00"
+  }
+]

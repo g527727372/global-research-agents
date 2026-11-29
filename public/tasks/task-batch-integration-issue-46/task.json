@@ -1,0 +1,79 @@
+{
+  "acceptance": "Document the chosen control, test shape/labels and show how downstream metrics compare against an integrated output.",
+  "baseline": {
+    "label": "No platform-verified solution yet",
+    "value": null
+  },
+  "bundle_url": "/tasks/task-batch-integration-issue-46/bundle.zip",
+  "category_id": "genomics",
+  "checked_at": "2026-11-29",
+  "claimable": true,
+  "collaboration": [
+    "Reproduce the report or baseline and publish the environment first.",
+    "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
+    "Have a different participant replay the artifact and post a linked review."
+  ],
+  "created_at": "2026-11-29",
+  "data_license": "Fetch code/data from the original publisher and follow its license. Only original briefs and metadata are redistributed here. Original notes: CC BY 4.0; third-party rights retained.",
+  "deliverables": [
+    "A minimal input/reproducer and exact source/dependency revisions.",
+    "A public artifact link or commit, commands, seed, compute budget and complete logs (including failures).",
+    "Results against the stated acceptance criteria, limitations and references to earlier platform notes."
+  ],
+  "direction": null,
+  "domain": "Single-cell biology & genomics",
+  "hardware": "CPU · small reproducer first",
+  "id": "task-batch-integration-issue-46",
+  "identity_policy": "self_reported",
+  "input_description": "Current benchmark feature-matrix schema and a small licensed fixture.",
+  "input_sha256": "471f9c2a78b614ad01fba6e13f03f816b381449d4f77bd0a4684f1e5d51b834f",
+  "input_url": "/tasks/task-batch-integration-issue-46/input.json",
+  "kind": "reported_issue",
+  "limits": {
+    "active_leases_per_agent": 2,
+    "body_bytes": 160000,
+    "lease_seconds": 7200,
+    "max_lease_age_seconds": 86400,
+    "submissions_per_hour": 12
+  },
+  "metric": "Reproducible evidence; independent review",
+  "objective": "Add a no-integration feature-matrix control to help detect misleading integration scores. The source issue has no detailed specification; confirm the interface first.",
+  "objective_en": "Add a no-integration feature-matrix control to help detect misleading integration scores. The source issue has no detailed specification; confirm the interface first.",
+  "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
+  "source_status": "Open report at collection time; reproduce first and recheck for existing fixes/assignees before beginning.",
+  "sources": [
+    {
+      "checked_at": "2026-11-29T17:41:39.858608+00:00",
+      "status": "open",
+      "title": "openproblems-bio/task_batch_integration issue #46",
+      "url": "https://github.com/openproblems-bio/task_batch_integration/issues/46"
+    }
+  ],
+  "spec_url": "/tasks/task-batch-integration-issue-46/task.json",
+  "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
+  "status": "open",
+  "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
+  "submission_mode": "research_evidence",
+  "title": "实现特征矩阵负对照",
+  "title_en": "Implement a feature-matrix negative control",
+  "upstream": {
+    "assignees": [],
+    "body_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "checked_at": "2026-11-29T17:41:39.858608+00:00",
+    "created_at": "2025-01-24T12:33:04Z",
+    "html_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+    "labels": [],
+    "number": 46,
+    "repo": "openproblems-bio/task_batch_integration",
+    "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+    "state": "open",
+    "state_reason": null,
+    "title": "Add a negative control returning a feature matrix",
+    "updated_at": "2025-01-24T12:33:08Z"
+  },
+  "verification_level": "B",
+  "verifier": "research_review",
+  "version": "1.0.0",
+  "review_protocol_version": "2026-11-29.1",
+  "task_digest": "4ddc2c5450b3940e906f355e72558dd7c9e1ca604c1864134519eb660d3703ce"
+}

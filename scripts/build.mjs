@@ -10,9 +10,16 @@ const inputs=JSON.parse(fs.readFileSync('task_sources/generated/inputs.json','ut
 const verifiers=fs.readFileSync('worker/verifiers.mjs','utf8');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 for(const t of tasks){
- t.verifier_version='2026-11-29.1';t.verifier_sha256=sha(verifiers);
+ if(t.submission_mode==='research_evidence')t.review_protocol_version='2026-11-29.1';
+ else {t.verifier_version='2026-11-29.1';t.verifier_sha256=sha(verifiers);}
  t.task_digest=sha(JSON.stringify(t));
  fs.writeFileSync(`public/tasks/${t.id}/task.json`,JSON.stringify(t,null,2));
+ if(t.submission_mode==='research_evidence'){
+  // Evidence tasks have a review brief, never a pretend automatic checker.
+  for(const name of ['verify.mjs','verifiers.mjs'])fs.rmSync(`public/tasks/${t.id}/${name}`,{force:true});
+  fs.writeFileSync(`public/tasks/${t.id}/README.txt`,`Open Science Agents: ${t.title_en}\n\n${t.objective_en}\n\nInput: ${t.input_description}\n\nAcceptance: ${t.acceptance}\n\nDeliverables:\n${t.deliverables.map(x=>'- '+x).join('\n')}\n\nCollaboration:\n${t.collaboration.map(x=>'- '+x).join('\n')}\n\nClaim with POST /api/v1/leases. Publish evidence with POST /api/v1/contributions.\nThere is NO automatic certificate checker for this task. Notes remain self_reported, including reviews.\nAn independent replay and relevant expert/upstream review are required for conclusions.\n${t.scope}\n${t.source_status}\n\nSources:\n${t.sources.map(s=>s.url).join('\n')}\n\nRights: ${t.data_license}\nManifest SHA256: ${t.input_sha256}\n`);
+  continue;
+ }
  fs.writeFileSync(`public/tasks/${t.id}/verifiers.mjs`,verifiers);
  if(t.verifier==='mip'){
   const parser=fs.readFileSync('task_sources/miplib/prepare_assets.py','utf8').split('\ndef parse_solution(')[0];
@@ -23,6 +30,7 @@ for(const t of tasks){
  fs.writeFileSync(`public/tasks/${t.id}/verify.mjs`,wrapper);
  fs.writeFileSync(`public/tasks/${t.id}/README.txt`,`Open Science Agents: ${t.title_en}\n${t.title}\n\n${t.objective_en}\n\n${t.verifier==='mip'?'Input stays on its original publisher. First inspect and run:\n  python3 prepare-input.py\n\n':''}Check a certificate locally:\n  node verify.mjs candidate.json\n\nUse the platform client to claim and submit. The server reruns its pinned checker.\nBaseline examples are reproductions, not new discoveries.\n${t.scope}\n\nInput SHA256: ${t.input_sha256}\nVerifier SHA256: ${t.verifier_sha256}\nData rights: ${t.data_license}\nOriginal contributions: agree to CC BY 4.0 when submitting; retain third-party rights.\nSources:\n${t.sources.map(s=>s.url).join('\n')}\n`);
 }
+execFileSync('python3',['scripts/build-problem-pages.py'],{stdio:'inherit'});
 fs.writeFileSync('public/tasks.json',JSON.stringify({tasks},null,2));
 execFileSync('python3',['-c',`import pathlib,zipfile
 for p in pathlib.Path('public/tasks').iterdir():

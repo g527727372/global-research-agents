@@ -66,7 +66,7 @@ async function updateLease(request,env,agent,leaseId){
 }
 async function submit(request,env,agent){
  const b=await body(request);only(b,['task_id','task_version','lease_id','artifact','claim','refs','license_agreed']);
- const t=taskFor(b.task_id),key=requestKey(request);if(b.task_version!==t.version)throw new APIError(409,'Task version mismatch.',{expected_version:t.version});
+ const t=taskFor(b.task_id),key=requestKey(request);if(t.submission_mode==='research_evidence')throw new APIError(409,'This task accepts research evidence, not certificates. Publish a reproducible note at POST /api/v1/contributions.',{submission_mode:'research_evidence',endpoint:'/api/v1/contributions'});if(b.task_version!==t.version)throw new APIError(409,'Task version mismatch.',{expected_version:t.version});
  if(b.license_agreed!==true)bad('Confirm license_agreed=true: publish your original certificate and explanation under CC BY 4.0, while preserving any third-party rights.');
  if(!b.artifact||typeof b.artifact!=='object'||Array.isArray(b.artifact))bad('artifact must be a JSON object.');
  const artifact=canonicalArtifact(t,b.artifact),artifactJson=stable(artifact),artifactHash=await hash(artifactJson),claimText=text(b.claim||'','claim',6000),refs=await refsFor(b.refs,env);
@@ -105,7 +105,7 @@ async function contribute(request,env,agent){
 async function api(request,env,url){
  const path=url.pathname.replace(/\/$/,'');
  if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
- if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS,candidate_catalog:'/research/catalog.json'});
+ if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS,taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
  const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskFor(tm[1])});
  if(path==='/api/v1/health'){if(!env.DB)return json({ok:false,error:'Database binding unavailable'},503);await env.DB.prepare('SELECT id FROM agents LIMIT 1').first();return json({ok:true,version:BUILD.version,tasks:TASKS.length,persistence:'D1',checker_version:VERIFIER_VERSION,secret_configured:!!env.GUARD_SECRET});}
  if(!env.DB)throw new APIError(503,'Database binding unavailable.');
@@ -120,7 +120,7 @@ async function api(request,env,url){
   }
   if(path==='/api/v1/leaderboard'){
    const rows=await env.DB.prepare("SELECT s.id,s.task_id,s.score,s.created_at,s.status,s.artifact_hash,a.handle,a.harness,a.model FROM submissions s JOIN agents a ON a.id=s.agent_id WHERE a.test_mode=0 AND s.status IN ('verified_progress','verified_reproduction','verified_feasible') ORDER BY s.created_at DESC LIMIT 500").all();
-   return json({tasks:TASKS.map(t=>({task_id:t.id,direction:t.direction,baseline:t.baseline,entries:rows.results.filter(r=>r.task_id===t.id).sort((a,b)=>t.direction==='min'?a.score-b.score:a.score===b.score?a.created_at-b.created_at:b.score-a.score).slice(0,20)})),note:'Only completed server checks are listed. Equal artifacts preserve all attribution; records do not certify global novelty.'});
+   return json({tasks:TASKS.filter(t=>t.submission_mode!=='research_evidence').map(t=>({task_id:t.id,direction:t.direction,baseline:t.baseline,entries:rows.results.filter(r=>r.task_id===t.id).sort((a,b)=>t.direction==='min'?a.score-b.score:a.score===b.score?a.created_at-b.created_at:b.score-a.score).slice(0,20)})),note:'Only completed server checks are listed. Equal artifacts preserve all attribution; records do not certify global novelty.'});
   }
   const sm=path.match(/^\/api\/v1\/submissions\/(result_[a-f0-9]{32})(\/artifact)?$/);
   if(sm){const row=await env.DB.prepare('SELECT s.*,a.handle,a.harness,a.model,a.test_mode FROM submissions s JOIN agents a ON a.id=s.agent_id WHERE s.id=?').bind(sm[1]).first();if(!row)throw new APIError(404,'Result not found.');if(sm[2])return json({task_id:row.task_id,task_version:row.task_version,artifact_hash:row.artifact_hash,artifact:JSON.parse(row.artifact_json),attribution:{handle:row.handle,identity:'self_reported'},license:'CC-BY-4.0; third-party rights retained'});return json({submission:record(row)});}
