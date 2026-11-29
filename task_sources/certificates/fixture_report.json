@@ -1,0 +1,209 @@
+{
+  "scope": "deterministic verifier tests, not candidate search",
+  "fixtures": [
+    {
+      "file": "fixtures/graph_petersen_valid.json",
+      "fixture_parameters": {
+        "max_n": 10,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "accepted",
+      "observed": {
+        "accepted": true,
+        "reason": "accepted",
+        "n": 10,
+        "m": 15,
+        "degree": 3,
+        "girth": 5
+      }
+    },
+    {
+      "file": "fixtures/graph_k4_short_cycle_invalid.json",
+      "fixture_parameters": {
+        "max_n": 10,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "girth",
+      "observed": {
+        "accepted": false,
+        "reason": "girth",
+        "n": 4,
+        "m": 6,
+        "degree": 3,
+        "girth": 3
+      }
+    },
+    {
+      "file": "fixtures/graph_disconnected_petersens_invalid.json",
+      "fixture_parameters": {
+        "max_n": 20,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "disconnected",
+      "observed": {
+        "accepted": false,
+        "reason": "disconnected"
+      }
+    },
+    {
+      "file": "fixtures/graph_missing_edge_invalid.json",
+      "fixture_parameters": {
+        "max_n": 10,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "degree",
+      "observed": {
+        "accepted": false,
+        "reason": "degree"
+      }
+    },
+    {
+      "file": "fixtures/graph_reversed_duplicate_invalid.json",
+      "fixture_parameters": {
+        "max_n": 10,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "duplicate_edge",
+      "observed": {
+        "accepted": false,
+        "reason": "duplicate_edge"
+      }
+    },
+    {
+      "file": "fixtures/graph_self_loop_invalid.json",
+      "fixture_parameters": {
+        "max_n": 10,
+        "degree": 3,
+        "girth_required": 5
+      },
+      "expected_reason": "self_loop",
+      "observed": {
+        "accepted": false,
+        "reason": "self_loop"
+      }
+    },
+    {
+      "file": "fixtures/code_hamming_7_4_3_valid.json",
+      "fixture_parameters": {
+        "n": 7,
+        "k": 4,
+        "minimum_distance": 3
+      },
+      "expected_reason": "accepted",
+      "observed": {
+        "accepted": true,
+        "reason": "accepted",
+        "n": 7,
+        "rank": 4,
+        "minimum_distance": 3,
+        "enumerated_nonzero_messages": 15,
+        "minimum_weight_message": "1000",
+        "minimum_weight_codeword": "1000110"
+      },
+      "elapsed_seconds": 0.00011997303226962686
+    },
+    {
+      "file": "fixtures/code_rank_deficient_invalid.json",
+      "fixture_parameters": {
+        "n": 7,
+        "k": 4,
+        "minimum_distance": 3
+      },
+      "expected_reason": "rank",
+      "observed": {
+        "accepted": false,
+        "reason": "rank",
+        "rank": 3
+      },
+      "elapsed_seconds": 1.6716017853468657e-05
+    },
+    {
+      "file": "fixtures/code_distance_one_invalid.json",
+      "fixture_parameters": {
+        "n": 7,
+        "k": 4,
+        "minimum_distance": 3
+      },
+      "expected_reason": "minimum_distance",
+      "observed": {
+        "accepted": false,
+        "reason": "minimum_distance",
+        "n": 7,
+        "rank": 4,
+        "minimum_distance": 1,
+        "enumerated_nonzero_messages": 15,
+        "minimum_weight_message": "1000",
+        "minimum_weight_codeword": "1000000"
+      },
+      "elapsed_seconds": 3.675499465316534e-05
+    },
+    {
+      "file": "fixtures/code_short_row_invalid.json",
+      "fixture_parameters": {
+        "n": 7,
+        "k": 4,
+        "minimum_distance": 3
+      },
+      "expected_reason": "row_length",
+      "observed": {
+        "accepted": false,
+        "reason": "row_length"
+      },
+      "elapsed_seconds": 1.3422046322375536e-05
+    },
+    {
+      "file": "fixtures/code_nonbinary_invalid.json",
+      "fixture_parameters": {
+        "n": 7,
+        "k": 4,
+        "minimum_distance": 3
+      },
+      "expected_reason": "non_binary",
+      "observed": {
+        "accepted": false,
+        "reason": "non_binary"
+      },
+      "elapsed_seconds": 1.1495023500174284e-05
+    },
+    {
+      "file": "fixtures/code_full_size_high_row_weights_invalid.json",
+      "fixture_parameters": {
+        "n": 100,
+        "k": 20,
+        "minimum_distance": 35
+      },
+      "expected_reason": "minimum_distance",
+      "observed": {
+        "accepted": false,
+        "reason": "minimum_distance",
+        "n": 100,
+        "rank": 20,
+        "minimum_distance": 2,
+        "enumerated_nonzero_messages": 1048575,
+        "minimum_weight_message": "11000000000000000000",
+        "minimum_weight_codeword": "1100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "elapsed_seconds": 0.3581734729814343
+    }
+  ],
+  "baseline_graph": {
+    "file": "baseline_graph_372.json",
+    "observed": {
+      "accepted": true,
+      "reason": "accepted",
+      "n": 372,
+      "m": 558,
+      "degree": 3,
+      "girth": 14
+    },
+    "elapsed_seconds": 0.13593214703723788,
+    "research_task_acceptance": false,
+    "research_rejection_reason": "372 equals the baseline; strict improvement requires n<372",
+    "sha256": "05a215015677a181d382c0d4289c3030caa1253d629a1bf36c98f1da77dbe99d"
+  }
+}

@@ -1,0 +1,7 @@
+Published graph baseline attribution
+
+Geoffrey Exoo and Theodore Kolokolnikov, A Trivalent Graph of Girth 14 and Order 372, arXiv:2611.09000v2 (13 November 2026), https://arxiv.org/abs/2611.09000 . Source license: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/ .
+
+The graph in baseline_graph_372.json is independently reimplemented from Tables 1 and 2 and the excision construction. Remaining vertices are renumbered 0..371. No author endorsement is implied. It is a reproduced known baseline, not an improvement or new research solution. No House of Graphs file is redistributed.
+
+Original toy fixture serializations in fixtures/ are offered under CC0-1.0. They test verifier behavior and are not solutions to either production research task. The reference implementation is MIT-licensed. CodeTables data/matrices and the Chen paper are not redistributed because no explicit redistribution license was verified.

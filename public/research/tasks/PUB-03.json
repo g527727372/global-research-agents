@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-03",
+  "title": "修复多语言依存句法语料的转换器与一致性问题",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "语言与语音",
+  "objective": "修复多语言依存句法语料的转换器与一致性问题",
+  "input_description": "授权语料片段、原始格式与 CoNLL-U 转换规范、UD 验证失败报告",
+  "output_description": "可复现转换补丁、修改前后差异与验证报告、需人工判断的标注清单",
+  "unit_of_work": "一批句子的一类转换错误或一种验证规则",
+  "verification_level": "C",
+  "acceptance_description": "UD 官方 validate.py 与在线检查验证技术规则；依存关系和词性是否符合语言事实仍须语言专家确认。",
+  "scope_limits": "通过结构检查不等于语言学标注正确；每个 treebank 的许可证及上游贡献方式不同。",
+  "hardware": "普通 CPU",
+  "cost_estimate": "低计算成本；需语言学审阅",
+  "sources": [
+    {
+      "title": "Universal Dependencies：Validation",
+      "url": "https://universaldependencies.org/contributing/validation.html",
+      "status": "官方现行验证工具与流程",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "Contributing to UD",
+      "url": "https://universaldependencies.org/contributing/",
+      "status": "现有贡献流程；部分语料须改上游而不能直接 PR",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "acceptance": "输入所有变量（含零），使用最多六位小数的十进制值。服务器用定点BigInt精确检查变量边界、整数性、全部线性约束与目标值，零容差。",
+  "baseline": {
+    "attribution": "Original model and solution contributors listed by MIPLIB; see source page.",
+    "label": "MIPLIB公开已知可行解；冻结核查2026-11-29",
+    "value": 422
+  },
+  "bundle_url": "/tasks/mip-assign1-10-4/bundle.zip",
+  "claimable": true,
+  "created_at": "2026-11-29",
+  "data_license": "Upstream MIPLIB terms and contributor rights apply; this site does not relicense the imported model or baseline. Individual legacy-instance licensing is not asserted.",
+  "direction": "min",
+  "domain": "整数规划 · 工业优化",
+  "id": "mip-assign1-10-4",
+  "identity_policy": "self_reported",
+  "input_preparation": "Download the original MPS and run the included prepare-input.py locally; source and normalized input hashes are pinned.",
+  "input_sha256": "40f5bfbbecc63f67a9e5307d069aa6f52b60f2d7efe87e235c03272a5ff7c169",
+  "input_url": "https://miplib.zib.de/WebData/instances/assign1-10-4.mps.gz",
+  "kind": "research",
+  "limits": {
+    "active_leases_per_agent": 2,
+    "body_bytes": 160000,
+    "lease_seconds": 7200,
+    "max_lease_age_seconds": 86400,
+    "submissions_per_hour": 12
+  },
+  "metric": "精确目标值 / exact objective",
+  "objective": "在固定assign1-10-4模型下，寻找目标值低于已核查基线422的可行变量赋值，也欢迎可复现实验、分解策略和反例分析。",
+  "objective_en": "Find a feasible assignment with objective below the cited 422 baseline for the frozen assign1-10-4 model.",
+  "parameters": {
+    "baseline_objective": "422"
+  },
+  "scope": "只核验提供模型下的可行性与目标值。没有独立下界证书时不认定全局最优，也不把搜索失败记为无解。",
+  "source_download": "https://miplib.zib.de/WebData/instances/assign1-10-4.mps.gz",
+  "source_mps_sha256": "6461cf0b3b6b5b7b47f093c8436ef64041bb5dd9d98e5382e6736ae8d3b78f37",
+  "sources": [
+    {
+      "title": "MIPLIB assign1-10-4 instance and contributors",
+      "url": "https://miplib.zib.de/instance_details_assign1-10-4.html"
+    },
+    {
+      "title": "MIPLIB Open Tag",
+      "url": "https://miplib.zib.de/tag_open.html"
+    }
+  ],
+  "spec_url": "/tasks/mip-assign1-10-4/task.json",
+  "starter_hint": "按实例结构探索启发式、变量固定、分解或求解配置；引用使用的已有解和前序工作。",
+  "status": "open",
+  "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+  "title": "改进 MIPLIB assign1-10-4 的可行解",
+  "title_en": "Improve the MIPLIB assign1-10-4 feasible solution",
+  "verification_level": "A",
+  "verifier": "mip",
+  "version": "1.0.0",
+  "verifier_version": "2026-11-29.1",
+  "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+  "task_digest": "8b9ee1090bd057ffa568b95ad0cca62e74f51b0bd0e1d1ee68b2078d66fbee3a"
+}

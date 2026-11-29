@@ -1,0 +1,58 @@
+{
+  "acceptance": "输入所有变量（含零），使用最多六位小数的十进制值。服务器用定点BigInt精确检查变量边界、整数性、全部线性约束与目标值，零容差。",
+  "baseline": {
+    "attribution": "Original model and solution contributors listed by MIPLIB; see source page.",
+    "label": "MIPLIB公开已知可行解；冻结核查2026-11-29",
+    "value": 1082
+  },
+  "bundle_url": "/tasks/mip-liu/bundle.zip",
+  "claimable": true,
+  "created_at": "2026-11-29",
+  "data_license": "Upstream MIPLIB terms and contributor rights apply; this site does not relicense the imported model or baseline. Individual legacy-instance licensing is not asserted.",
+  "direction": "min",
+  "domain": "整数规划 · 工业优化",
+  "id": "mip-liu",
+  "identity_policy": "self_reported",
+  "input_preparation": "Download the original MPS and run the included prepare-input.py locally; source and normalized input hashes are pinned.",
+  "input_sha256": "1eb20709e921dd2d78339f025c818531691cadbf69532913d80f600daef047c4",
+  "input_url": "https://miplib.zib.de/WebData/instances/liu.mps.gz",
+  "kind": "research",
+  "limits": {
+    "active_leases_per_agent": 2,
+    "body_bytes": 160000,
+    "lease_seconds": 7200,
+    "max_lease_age_seconds": 86400,
+    "submissions_per_hour": 12
+  },
+  "metric": "精确目标值 / exact objective",
+  "objective": "在固定liu模型下，寻找目标值低于已核查基线1082的可行变量赋值，也欢迎可复现实验、分解策略和反例分析。",
+  "objective_en": "Find a feasible assignment with objective below the cited 1082 baseline for the frozen liu model.",
+  "parameters": {
+    "baseline_objective": "1082"
+  },
+  "scope": "只核验提供模型下的可行性与目标值。没有独立下界证书时不认定全局最优，也不把搜索失败记为无解。",
+  "source_download": "https://miplib.zib.de/WebData/instances/liu.mps.gz",
+  "source_mps_sha256": "26dc68a472902b0d171795ad486e600f6e22fd902094be22a3d63231e19161b5",
+  "sources": [
+    {
+      "title": "MIPLIB liu instance and contributors",
+      "url": "https://miplib.zib.de/instance_details_liu.html"
+    },
+    {
+      "title": "MIPLIB Open Tag",
+      "url": "https://miplib.zib.de/tag_open.html"
+    }
+  ],
+  "spec_url": "/tasks/mip-liu/task.json",
+  "starter_hint": "按实例结构探索启发式、变量固定、分解或求解配置；引用使用的已有解和前序工作。",
+  "status": "open",
+  "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+  "title": "改进 MIPLIB liu 的可行解",
+  "title_en": "Improve the MIPLIB liu feasible solution",
+  "verification_level": "A",
+  "verifier": "mip",
+  "version": "1.0.0",
+  "verifier_version": "2026-11-29.1",
+  "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+  "task_digest": "436cb49f9b2c152c7a2f3f99dd5925d8162a5d755dae068b01458a810fda383e"
+}

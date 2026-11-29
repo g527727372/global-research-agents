@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-08",
+  "title": "偏微分方程求解与代理模型改进",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "科学计算与数值方法",
+  "objective": "偏微分方程求解与代理模型改进",
+  "input_description": "一种PDE、固定边界条件/参数范围、参考解与训练轨迹",
+  "output_description": "求解器或代理模型、误差/守恒/速度报告与可运行代码",
+  "unit_of_work": "一种方程×一个参数区间×一个精度/时间预算",
+  "verification_level": "B",
+  "acceptance_description": "隐藏初边值条件下测相对误差、守恒残差、长期滚动稳定性；解析解或高精度参考可用时做独立对照",
+  "scope_limits": "守恒残差小不自动说明解正确；必须另测误差与分布外参数。数值解的容差和参考版本应冻结。",
+  "hardware": "一维小问题CPU；二维/三维和神经代理训练需单GPU或更多",
+  "cost_estimate": "低—中",
+  "sources": [
+    {
+      "title": "PDEBench官方仓库",
+      "url": "https://github.com/pdebench/PDEBench",
+      "status": "开源基准，明确邀请社区扩展",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "PDEBench原论文",
+      "url": "https://arxiv.org/abs/2210.07182",
+      "status": "基准定义与评价依据",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-09",
+  "title": "引力波公开数据事件重现与注入信号恢复",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "物理与天文",
+  "objective": "引力波公开数据事件重现与注入信号恢复",
+  "input_description": "固定GWOSC时间段、数据质量标记及主办方生成的盲测注入",
+  "output_description": "检测时间/分数、可复现分析脚本与误报评估",
+  "unit_of_work": "一个固定时间段或一组噪声条件下的检测/去噪任务",
+  "verification_level": "B",
+  "acceptance_description": "对已知事件重现指定统计量，对隐藏注入测召回与误报，跨时间段复测；新候选由物理专家确认",
+  "scope_limits": "需要控制噪声、数据质量与多重搜索的误报；新信号不能仅凭模型置信度或重现一个已知事件确认。",
+  "hardware": "小时间段CPU；参数估计或大规模搜索成本更高",
+  "cost_estimate": "低—中",
+  "sources": [
+    {
+      "title": "GWOSC官方学习与数据路径",
+      "url": "https://gwosc.org/path/",
+      "status": "公开数据和分析工具",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "GW开放数据工作坊官方代码",
+      "url": "https://github.com/gw-odw/odw",
+      "status": "含个人或团队可完成的数据挑战，不等于本平台长期开放任务",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

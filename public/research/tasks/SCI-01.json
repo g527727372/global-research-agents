@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-01",
+  "title": "标准基因组局部变异识别",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "生命科学与基因组",
+  "objective": "标准基因组局部变异识别",
+  "input_description": "固定版本参考基因组、授权公开的测序片段、指定区间及训练示例",
+  "output_description": "变异结果VCF、可执行流程、运行日志与资源报告",
+  "unit_of_work": "一个预先划定的基因组区间×一种测序技术×一个样本",
+  "verification_level": "B",
+  "acceptance_description": "在GIAB规定的benchmark regions内进行等价变异比较，按SNP/indel及困难区域分层报告precision、recall、F1；独立样本复测，结果质量达标后比较耗时和内存",
+  "scope_limits": "只证明给定基准范围内的分析质量；不能将其当成临床诊断。复杂变异不能逐行比对VCF文本；需防止同一样本或参考结果泄漏。",
+  "hardware": "小区间CPU；完整样本需较多内存和存储，GPU按算法选择",
+  "cost_estimate": "低—中",
+  "sources": [
+    {
+      "title": "NIST Genome in a Bottle",
+      "url": "https://www.nist.gov/programs-projects/genome-bottle",
+      "status": "基准与数据资源；非本平台已开放任务",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "GIAB FAQ与参考结果边界",
+      "url": "https://www.nist.gov/programs-projects/faqs-genome-bottle",
+      "status": "基准与数据资源；非本平台已开放任务",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

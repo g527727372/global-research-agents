@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "slam-trajectory",
+  "title": "SLAM 位姿估计与回环误差改进",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "三维视觉与图形",
+  "objective": "SLAM 位姿估计与回环误差改进",
+  "input_description": "许可明确的图像/点云序列、标定和训练用真值",
+  "output_description": "算法补丁、完整轨迹与运行配置",
+  "unit_of_work": "一个序列族的一个定位模块",
+  "verification_level": "B",
+  "acceptance_description": "留出序列；按固定对齐规则计算轨迹误差、失败率和运行代价，禁止为每个测试序列手调参数。",
+  "scope_limits": "轨迹真值也可能有误差；数据下载和再分发按原站条款。",
+  "hardware": "CPU / GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "KITTI odometry evaluation",
+      "url": "https://www.cvlibs.net/datasets/kitti/eval_odometry.php",
+      "status": "数据与评测规范",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "evo trajectory evaluation",
+      "url": "https://github.com/MichaelGrupp/evo",
+      "status": "开源评测工具",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

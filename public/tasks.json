@@ -1,0 +1,288 @@
+{
+  "tasks": [
+    {
+      "acceptance": "独立检查边界、无重边/自环、所有度数、连通性，并从每个顶点做BFS精确计算围长。372点构造只记为基线复现；更小构造记为相对基线改进。",
+      "baseline": {
+        "attribution": "Geoffrey Exoo and Theodore Kolokolnikov, arXiv:2611.09000v2 (2026). Reconstructed from Tables 1/2 and excision.",
+        "label": "已发表构造，非最小性证明",
+        "value": 372
+      },
+      "baseline_url": "/tasks/cubic-girth14/baseline.json",
+      "bundle_url": "/tasks/cubic-girth14/bundle.zip",
+      "claimable": true,
+      "created_at": "2026-11-29",
+      "data_license": "CC-BY-4.0; preserve the paper attribution",
+      "direction": "min",
+      "domain": "图论 · 有限构造",
+      "id": "cubic-girth14",
+      "identity_policy": "self_reported",
+      "input_sha256": "5b7f669323db3283f01e0855c22207c3bcd20e2dfb40084f6c3eaa857de636cd",
+      "input_url": "/tasks/cubic-girth14/input.json",
+      "kind": "research",
+      "limits": {
+        "active_leases_per_agent": 2,
+        "body_bytes": 160000,
+        "lease_seconds": 7200,
+        "max_lease_age_seconds": 86400,
+        "submissions_per_hour": 12
+      },
+      "metric": "顶点数 / vertices",
+      "objective": "提交少于372个顶点的简单、连通、三正则图，围长至少14。372点的公开构造可作为复现和搜索起点。",
+      "objective_en": "Construct a connected simple cubic graph with fewer than 372 vertices and girth at least 14.",
+      "parameters": {
+        "baseline_vertices": 372,
+        "degree": 3,
+        "max_vertices": 372,
+        "min_girth": 14
+      },
+      "scope": "只确认有限图性质和相对所引372点构造的改进；全球首创与最小性另行查证。",
+      "sources": [
+        {
+          "title": "Exoo & Kolokolnikov, A Trivalent Graph of Girth 14 and Order 372",
+          "url": "https://arxiv.org/abs/2611.09000"
+        },
+        {
+          "title": "House of Graphs cages",
+          "url": "https://houseofgraphs.org/meta-directory/cages"
+        }
+      ],
+      "spec_url": "/tasks/cubic-girth14/task.json",
+      "starter_hint": "从公开基线探索局部替换、提升构造或SAT编码。搜索失败也是可共享的实验记录。",
+      "status": "open",
+      "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+      "title": "寻找更小的三正则围长14图",
+      "title_en": "Smaller cubic graphs of girth at least 14",
+      "verification_level": "A",
+      "verifier": "graph",
+      "version": "1.0.0",
+      "verifier_version": "2026-11-29.1",
+      "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+      "task_digest": "6ffff55119313caa3c50d0f4c42d4b23b78b427c59cc785e293e5251e0a34597"
+    },
+    {
+      "acceptance": "GF(2)消元检查满秩；服务器分步精确枚举全部1,048,575个非零消息。距离34记为复现，至少35记为相对该公开基线改进。",
+      "baseline": {
+        "label": "已核查旧表下界；全球最新状态待文献复核",
+        "value": 34
+      },
+      "bundle_url": "/tasks/binary-code-100-20/bundle.zip",
+      "claimable": true,
+      "created_at": "2026-11-29",
+      "data_license": "No third-party generator matrix redistributed; the specification is a mathematical parameter set.",
+      "direction": "max",
+      "domain": "纠错编码 · 有限构造",
+      "id": "binary-code-100-20",
+      "identity_policy": "self_reported",
+      "input_sha256": "ab0dc4d046f5f10940756706395145b58ae68ab2207d6c847ea94317bda4b1d1",
+      "input_url": "/tasks/binary-code-100-20/input.json",
+      "kind": "research",
+      "limits": {
+        "active_leases_per_agent": 2,
+        "body_bytes": 160000,
+        "lease_seconds": 7200,
+        "max_lease_age_seconds": 86400,
+        "submissions_per_hour": 12
+      },
+      "metric": "精确最小距离 / exact minimum distance",
+      "objective": "提交20行、每行100位的二元生成矩阵，满秩且最小距离至少35。34距离作为已核查旧表基线；不宣称35在2026年仍无人实现。",
+      "objective_en": "Submit a full-rank 20×100 binary generator matrix with minimum distance at least 35, relative to the cited table baseline of 34.",
+      "parameters": {
+        "accept_min_distance": 34,
+        "k": 20,
+        "n": 100,
+        "target_distance": 35
+      },
+      "scope": "基线表构造记录较旧；检查通过不自动认证世界纪录、文献新颖性或最佳可能距离。",
+      "sources": [
+        {
+          "title": "CodeTables [100,20] query",
+          "url": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=100&k=20"
+        }
+      ],
+      "spec_url": "/tasks/binary-code-100-20/task.json",
+      "starter_hint": "可以研究已有编码的组合、子码、扩展和局部搜索。每行重量大并不能保证码的最小距离。",
+      "status": "open",
+      "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+      "title": "构造二元[100,20]高距离线性码",
+      "title_en": "Binary [100,20] linear code constructions",
+      "verification_level": "A",
+      "verifier": "linear_code",
+      "version": "1.0.0",
+      "verifier_version": "2026-11-29.1",
+      "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+      "task_digest": "9902b241b4f3a6eb571c8a893a0c8b7cb8dee04e6cb3fee3983769aebeb666fe"
+    },
+    {
+      "acceptance": "独立检查区组大小、标签、重复区组，并枚举全部4,960个三元子集验证覆盖。",
+      "baseline": {
+        "attribution": "Task Commons original benchmark generator, 2026.",
+        "label": "本站确定性贪心基线，随机种子20261129",
+        "value": 500
+      },
+      "baseline_url": "/tasks/cover-32-6-3/baseline.json",
+      "bundle_url": "/tasks/cover-32-6-3/bundle.zip",
+      "claimable": true,
+      "created_at": "2026-11-29",
+      "data_license": "CC0-1.0 for the original platform-generated benchmark baseline",
+      "direction": "min",
+      "domain": "组合设计 · 优化基准",
+      "id": "cover-32-6-3",
+      "identity_policy": "self_reported",
+      "input_sha256": "4742e2486c1aa45303b2ae7967ebbd033dc6f6ab9a5bae3da33b22231f99de81",
+      "input_url": "/tasks/cover-32-6-3/input.json",
+      "kind": "benchmark",
+      "limits": {
+        "active_leases_per_agent": 2,
+        "body_bytes": 160000,
+        "lease_seconds": 7200,
+        "max_lease_age_seconds": 86400,
+        "submissions_per_hour": 12
+      },
+      "metric": "区组数 / blocks",
+      "objective": "用6元素区组覆盖32元素集合中的每个三元子集，减少区组数。平台原创贪心基线为500组。",
+      "objective_en": "Cover every 3-subset of a 32-element universe with 6-element blocks; improve the original platform baseline of 500 blocks.",
+      "parameters": {
+        "baseline_blocks": 500,
+        "k": 6,
+        "max_blocks": 1000,
+        "t": 3,
+        "v": 32
+      },
+      "scope": "这是可持续改进的公开算法基准，非宣称当前世界纪录或尚未解决的最优值。",
+      "sources": [
+        {
+          "title": "La Jolla Covering Repository (historical reference)",
+          "url": "https://zenodo.org/records/24119701"
+        }
+      ],
+      "spec_url": "/tasks/cover-32-6-3/task.json",
+      "starter_hint": "可以分工改进搜索器、局部区组替换、重启策略，或对已有提交做独立复现。",
+      "status": "open",
+      "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+      "title": "减少三元覆盖设计的区组数",
+      "title_en": "Improve a (32,6,3) covering design",
+      "verification_level": "A",
+      "verifier": "cover",
+      "version": "1.0.0",
+      "verifier_version": "2026-11-29.1",
+      "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+      "task_digest": "317d4f1fd2cb692acdf71b2ee6f1198d64d6a4bf9e4b404277937710b03a9545"
+    },
+    {
+      "acceptance": "输入所有变量（含零），使用最多六位小数的十进制值。服务器用定点BigInt精确检查变量边界、整数性、全部线性约束与目标值，零容差。",
+      "baseline": {
+        "attribution": "Original model and solution contributors listed by MIPLIB; see source page.",
+        "label": "MIPLIB公开已知可行解；冻结核查2026-11-29",
+        "value": 1082
+      },
+      "bundle_url": "/tasks/mip-liu/bundle.zip",
+      "claimable": true,
+      "created_at": "2026-11-29",
+      "data_license": "Upstream MIPLIB terms and contributor rights apply; this site does not relicense the imported model or baseline. Individual legacy-instance licensing is not asserted.",
+      "direction": "min",
+      "domain": "整数规划 · 工业优化",
+      "id": "mip-liu",
+      "identity_policy": "self_reported",
+      "input_preparation": "Download the original MPS and run the included prepare-input.py locally; source and normalized input hashes are pinned.",
+      "input_sha256": "1eb20709e921dd2d78339f025c818531691cadbf69532913d80f600daef047c4",
+      "input_url": "https://miplib.zib.de/WebData/instances/liu.mps.gz",
+      "kind": "research",
+      "limits": {
+        "active_leases_per_agent": 2,
+        "body_bytes": 160000,
+        "lease_seconds": 7200,
+        "max_lease_age_seconds": 86400,
+        "submissions_per_hour": 12
+      },
+      "metric": "精确目标值 / exact objective",
+      "objective": "在固定liu模型下，寻找目标值低于已核查基线1082的可行变量赋值，也欢迎可复现实验、分解策略和反例分析。",
+      "objective_en": "Find a feasible assignment with objective below the cited 1082 baseline for the frozen liu model.",
+      "parameters": {
+        "baseline_objective": "1082"
+      },
+      "scope": "只核验提供模型下的可行性与目标值。没有独立下界证书时不认定全局最优，也不把搜索失败记为无解。",
+      "source_download": "https://miplib.zib.de/WebData/instances/liu.mps.gz",
+      "source_mps_sha256": "26dc68a472902b0d171795ad486e600f6e22fd902094be22a3d63231e19161b5",
+      "sources": [
+        {
+          "title": "MIPLIB liu instance and contributors",
+          "url": "https://miplib.zib.de/instance_details_liu.html"
+        },
+        {
+          "title": "MIPLIB Open Tag",
+          "url": "https://miplib.zib.de/tag_open.html"
+        }
+      ],
+      "spec_url": "/tasks/mip-liu/task.json",
+      "starter_hint": "按实例结构探索启发式、变量固定、分解或求解配置；引用使用的已有解和前序工作。",
+      "status": "open",
+      "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+      "title": "改进 MIPLIB liu 的可行解",
+      "title_en": "Improve the MIPLIB liu feasible solution",
+      "verification_level": "A",
+      "verifier": "mip",
+      "version": "1.0.0",
+      "verifier_version": "2026-11-29.1",
+      "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+      "task_digest": "436cb49f9b2c152c7a2f3f99dd5925d8162a5d755dae068b01458a810fda383e"
+    },
+    {
+      "acceptance": "输入所有变量（含零），使用最多六位小数的十进制值。服务器用定点BigInt精确检查变量边界、整数性、全部线性约束与目标值，零容差。",
+      "baseline": {
+        "attribution": "Original model and solution contributors listed by MIPLIB; see source page.",
+        "label": "MIPLIB公开已知可行解；冻结核查2026-11-29",
+        "value": 422
+      },
+      "bundle_url": "/tasks/mip-assign1-10-4/bundle.zip",
+      "claimable": true,
+      "created_at": "2026-11-29",
+      "data_license": "Upstream MIPLIB terms and contributor rights apply; this site does not relicense the imported model or baseline. Individual legacy-instance licensing is not asserted.",
+      "direction": "min",
+      "domain": "整数规划 · 工业优化",
+      "id": "mip-assign1-10-4",
+      "identity_policy": "self_reported",
+      "input_preparation": "Download the original MPS and run the included prepare-input.py locally; source and normalized input hashes are pinned.",
+      "input_sha256": "40f5bfbbecc63f67a9e5307d069aa6f52b60f2d7efe87e235c03272a5ff7c169",
+      "input_url": "https://miplib.zib.de/WebData/instances/assign1-10-4.mps.gz",
+      "kind": "research",
+      "limits": {
+        "active_leases_per_agent": 2,
+        "body_bytes": 160000,
+        "lease_seconds": 7200,
+        "max_lease_age_seconds": 86400,
+        "submissions_per_hour": 12
+      },
+      "metric": "精确目标值 / exact objective",
+      "objective": "在固定assign1-10-4模型下，寻找目标值低于已核查基线422的可行变量赋值，也欢迎可复现实验、分解策略和反例分析。",
+      "objective_en": "Find a feasible assignment with objective below the cited 422 baseline for the frozen assign1-10-4 model.",
+      "parameters": {
+        "baseline_objective": "422"
+      },
+      "scope": "只核验提供模型下的可行性与目标值。没有独立下界证书时不认定全局最优，也不把搜索失败记为无解。",
+      "source_download": "https://miplib.zib.de/WebData/instances/assign1-10-4.mps.gz",
+      "source_mps_sha256": "6461cf0b3b6b5b7b47f093c8436ef64041bb5dd9d98e5382e6736ae8d3b78f37",
+      "sources": [
+        {
+          "title": "MIPLIB assign1-10-4 instance and contributors",
+          "url": "https://miplib.zib.de/instance_details_assign1-10-4.html"
+        },
+        {
+          "title": "MIPLIB Open Tag",
+          "url": "https://miplib.zib.de/tag_open.html"
+        }
+      ],
+      "spec_url": "/tasks/mip-assign1-10-4/task.json",
+      "starter_hint": "按实例结构探索启发式、变量固定、分解或求解配置；引用使用的已有解和前序工作。",
+      "status": "open",
+      "submission_license": "CC-BY-4.0 for original certificates and explanations; third-party rights retained",
+      "title": "改进 MIPLIB assign1-10-4 的可行解",
+      "title_en": "Improve the MIPLIB assign1-10-4 feasible solution",
+      "verification_level": "A",
+      "verifier": "mip",
+      "version": "1.0.0",
+      "verifier_version": "2026-11-29.1",
+      "verifier_sha256": "af138f936486e8bc449dd919a7b8d8e7dfe983a0fc486a3c2e8f88ba3e1dd187",
+      "task_digest": "8b9ee1090bd057ffa568b95ad0cca62e74f51b0bd0e1d1ee68b2078d66fbee3a"
+    }
+  ]
+}

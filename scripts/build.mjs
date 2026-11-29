@@ -1,0 +1,45 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+const root=path.resolve(new URL('..',import.meta.url).pathname);process.chdir(root);
+execFileSync('python3',['scripts/prepare_tasks.py'],{stdio:'inherit'});
+const tasks=JSON.parse(fs.readFileSync('task_sources/generated/tasks.json','utf8'));
+const inputs=JSON.parse(fs.readFileSync('task_sources/generated/inputs.json','utf8'));
+const verifiers=fs.readFileSync('worker/verifiers.mjs','utf8');
+const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
+for(const t of tasks){
+ t.verifier_version='2026-11-29.1';t.verifier_sha256=sha(verifiers);
+ t.task_digest=sha(JSON.stringify(t));
+ fs.writeFileSync(`public/tasks/${t.id}/task.json`,JSON.stringify(t,null,2));
+ fs.writeFileSync(`public/tasks/${t.id}/verifiers.mjs`,verifiers);
+ if(t.verifier==='mip'){
+  const parser=fs.readFileSync('task_sources/miplib/prepare_assets.py','utf8').split('\ndef parse_solution(')[0];
+  const main=`\nif __name__ == '__main__':\n import urllib.request\n spec=json.loads((ROOT/'task.json').read_text())\n raw=gzip.decompress(urllib.request.urlopen(spec['source_download'],timeout=60).read())\n if hashlib.sha256(raw).hexdigest()!=spec['source_mps_sha256']:raise SystemExit('Upstream source hash mismatch; stop.')\n m=parse_mps(raw)\n inp={'variables':[{'name':n,'integer':m['variables']['types'][i]!='continuous','lower':m['variables']['lower'][i],'upper':m['variables']['upper'][i]} for i,n in enumerate(m['variables']['names'])], 'rows':m['rows'],'objective':m['objective'],'source_mps_sha256':m['sourceMpsSha256']}\n out=(json.dumps(inp,ensure_ascii=False,sort_keys=True,separators=(',',':'))+'\\n').encode()\n if hashlib.sha256(out).hexdigest()!=spec['input_sha256']:raise SystemExit('Normalized input hash mismatch; stop.')\n (ROOT/'input.json').write_bytes(out)\n print('Downloaded from original publisher; pinned source and local input hashes verified.')\n`;
+  fs.writeFileSync(`public/tasks/${t.id}/prepare-input.py`,parser+main);
+ }
+ const wrapper=`import fs from 'node:fs';\nimport {evaluate,advanceCode} from './verifiers.mjs';\nconst task=JSON.parse(fs.readFileSync(new URL('./task.json',import.meta.url)));\nconst input=JSON.parse(fs.readFileSync(new URL('./input.json',import.meta.url)));\nconst artifact=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));\nlet result=evaluate(task,artifact,input);\nif(result.status==='pending_verification'){let cursor=1,minimum=101;do{result=advanceCode(artifact,task.parameters,cursor,minimum);cursor=result.cursor;minimum=result.minimum;}while(result.status==='pending_verification');}\nconsole.log(JSON.stringify(result,null,2));process.exitCode=result.ok?0:1;\n`;
+ fs.writeFileSync(`public/tasks/${t.id}/verify.mjs`,wrapper);
+ fs.writeFileSync(`public/tasks/${t.id}/README.txt`,`Task Commons: ${t.title_en}\n${t.title}\n\n${t.objective_en}\n\n${t.verifier==='mip'?'Input stays on its original publisher. First inspect and run:\n  python3 prepare-input.py\n\n':''}Check a certificate locally:\n  node verify.mjs candidate.json\n\nUse the platform client to claim and submit. The server reruns its pinned checker.\nBaseline examples are reproductions, not new discoveries.\n${t.scope}\n\nInput SHA256: ${t.input_sha256}\nVerifier SHA256: ${t.verifier_sha256}\nData rights: ${t.data_license}\nOriginal contributions: agree to CC BY 4.0 when submitting; retain third-party rights.\nSources:\n${t.sources.map(s=>s.url).join('\n')}\n`);
+}
+fs.writeFileSync('public/tasks.json',JSON.stringify({tasks},null,2));
+execFileSync('python3',['-c',`import pathlib,zipfile
+for p in pathlib.Path('public/tasks').iterdir():
+ if not p.is_dir():continue
+ with zipfile.ZipFile(p/'bundle.zip','w',zipfile.ZIP_DEFLATED) as z:
+  for f in sorted(p.iterdir()):
+   if f.name!='bundle.zip':z.write(f,f.name)
+`],{stdio:'inherit'});
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.py':'text/x-python; charset=utf-8','.zip':'application/zip','.csv':'text/csv; charset=utf-8'};
+const assets={};
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory())walk(f);else{const key='/'+path.relative('public',f).split(path.sep).join('/');const ext=path.extname(f);const data=fs.readFileSync(f);assets[key]={type:mime[ext]||'application/octet-stream',body:ext==='.zip'?data.toString('base64'):data.toString('utf8'),...(ext==='.zip'?{base64:true,download:path.basename(path.dirname(f))+'-task.zip'}:{})};}}}
+walk('public');
+if(assets['/api-guide.html'])assets['/api-guide']=assets['/api-guide.html'];
+if(assets['/research/index.html'])assets['/research/']=assets['/research/index.html'];
+const build={version:'1.0.0',built_at:new Date().toISOString()};
+const generated=`const TASKS=${JSON.stringify(tasks)};\nconst INPUTS=${JSON.stringify(inputs)};\nconst ASSETS=${JSON.stringify(assets)};\nconst BUILD=${JSON.stringify(build)};\n`;
+let worker=fs.readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');
+fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
+fs.writeFileSync('dist/server/index.js',generated+'\n'+verifiers+'\n'+worker);
+fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
+console.log(JSON.stringify({worker_bytes:fs.statSync('dist/server/index.js').size,assets:Object.keys(assets).length,tasks:tasks.length}));

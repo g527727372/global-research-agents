@@ -1,0 +1,178 @@
+{
+  "checked_at_utc": "2026-11-29T16:42:09.649389+00:00",
+  "scope": "原始来源与许可核查、已发表基线的确定性复现、独立验收测试；未搜索新解，未训练，未外部提交。",
+  "sources": [
+    {
+      "id": "graph-paper-v2",
+      "title": "A Trivalent Graph of Girth 14 and Order 372",
+      "authors": [
+        "Geoffrey Exoo",
+        "Theodore Kolokolnikov"
+      ],
+      "url": "https://arxiv.org/abs/2611.09000",
+      "version_url": "https://arxiv.org/html/2611.09000v2",
+      "doi": "10.48550/arXiv.2611.09000",
+      "version_date": "2026-11-13",
+      "publication_status": "公开预印本；本次未核实另有期刊同行评审发表",
+      "facts": [
+        "构造372顶点的3正则girth14图，改进此前384上界。",
+        "Tables 1、2与excision步骤确定性指定该图，可作为已知基线，不是新贡献。"
+      ],
+      "license": "CC-BY-4.0",
+      "license_evidence": "arXiv摘要页view license链接指向https://creativecommons.org/licenses/by/4.0/；HTML明确标示License: CC BY 4.0。",
+      "redistribution": "允许按署名要求改编、再分发；本目录仅独立实现数学构造与复现图数据，未复制作者程序。"
+    },
+    {
+      "id": "graph-record-table",
+      "title": "House of Graphs: Cages",
+      "url": "https://houseofgraphs.org/meta-directory/cages",
+      "facts": [
+        "页面近期更新将2026-10-27的Exoo/Kolokolnikov结果列为n(3,14)<=372。",
+        "检索页面可见2026-11-25等其他参数的更新；查阅来源未显示本参数小于372的后续图。"
+      ],
+      "license": "本次未找到明确可再分发许可",
+      "redistribution": "只记录URL与事实摘要；没有下载/再分发HoG图文件。",
+      "novelty_caveat": "来源核查不构成全球先前工作穷尽证明；发布与收到候选时应刷新记录。"
+    },
+    {
+      "id": "binary-code-table",
+      "title": "Bounds on linear codes [100,20] over GF(2)",
+      "url": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=100&k=20",
+      "facts": [
+        "本次读取页面显示lower bound 34、upper bound 40。",
+        "页面给出[99,20,34]准循环码加一零坐标的[100,20,34]构造。",
+        "具体构造标记last modified 2001-01-30；页脚Last change 30.12.2011。"
+      ],
+      "license": "本次未找到表格/矩阵的明确再分发许可",
+      "redistribution": "只记录URL；未下载或再分发其生成矩阵、生成多项式、原始表格。",
+      "novelty_caveat": "不得据此把34标为2026最新全球纪录，亦不能据此断言d>=35当前无人构造。"
+    },
+    {
+      "id": "binary-code-original-reference",
+      "title": "Six new binary quasi-cyclic codes",
+      "authors": [
+        "Chen Zhi"
+      ],
+      "publication": "IEEE Transactions on Information Theory 40 (1994), 1666-1667",
+      "url": "https://people.math.umass.edu/~hajir/m499c/six-new-quasi-cyclic.pdf",
+      "facts": [
+        "CodeTables本单元引为CZ来源；扫描论文表I列有[100,20]、最小距离34。"
+      ],
+      "license": "未核实公开再分发许可",
+      "redistribution": "仅记录原始文献URL；未把PDF或其中矩阵/多项式存入可发布目录。"
+    },
+    {
+      "id": "magma-current-bklc-docs",
+      "title": "Magma Handbook: Best Known Linear Codes",
+      "url": "https://docs.magma-maths.org/CodingTheory/LinearCodes/best-codes.html",
+      "facts": [
+        "官方文档说明Magma含BKLC数据库，并提及较旧版本显著增加/改进代码。"
+      ],
+      "license": "文档仅引用；未复制或查询受许可的软件数据库",
+      "redistribution": "URL-only",
+      "novelty_caveat": "本次只读文档，没有运行Magma，也没有查询其当前[100,20]具体码；最新全局纪录未由此完成核实。"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "cubic-girth14-under372",
+      "title": "构造少于372顶点的连通简单3正则girth14图",
+      "submission_format": {
+        "n": "外部规格限制为正整数且n<372；3正则图由握手定理要求偶数，故最大370。",
+        "edges": "无向边数组，每条[u,v]，0<=u,v<n；拒绝自环、重复边和反向重复，不得先去重后接受。",
+        "executable_code": "不接收也不执行代码；只接收有限图数据。"
+      },
+      "complete_acceptance": [
+        "n<372，标签完整且每顶点度恰为3。",
+        "图为简单、无向、连通。",
+        "通过独立的全根BFS精确求最短环，girth恰为14。"
+      ],
+      "fully_automatically_verifiable": true,
+      "what_is_proven": "给定有限图确实满足这些性质，并严格改进本任务372顶点基线；不证明该图是最小cage，也不自动证明全球首创。",
+      "baseline": {
+        "file": "baseline_graph_372.json",
+        "n": 372,
+        "m": 558,
+        "girth": 14,
+        "license": "CC-BY-4.0",
+        "source": "graph-paper-v2",
+        "research_solution": false
+      },
+      "novelty_status": "所查原始论文与近期HoG记录支持372作为当前已核查基线；避免无条件世界纪录承诺，提交时需再查新。",
+      "verification_resource_limit_proposed": {
+        "max_input_bytes": 65536,
+        "cpu_seconds": 10,
+        "memory_mib": 128,
+        "max_vertices": 370,
+        "note": "独立worker/容器的建议限额；不是构造新图的搜索预算，亦未验证某个具体托管服务CPU配额。"
+      },
+      "verification_measurement": {
+        "baseline_n": 372,
+        "all_roots_bfs_seconds_this_machine": 0.13593214703723788,
+        "measured": "标准库Python独立检查，非生成新解的搜索时间。"
+      }
+    },
+    {
+      "id": "binary-linear-100-20-distance35",
+      "title": "给出二元[100,20]生成矩阵并证明最小距离至少35",
+      "submission_format": {
+        "rows": "恰20条长度100的01字符串，构成GF(2)上的20x100生成矩阵。",
+        "allowed": "无需系统形；允许数学上合法的重复列或零列；不得强加无来源的额外限制。",
+        "disallowed": "非01字符、行长不符、行数不符、rank<20；不执行提交者程序或相信提交者自报距离。"
+      },
+      "complete_acceptance": [
+        "严格解析20x100二元矩阵。",
+        "GF(2)高斯消元得到秩20。",
+        "枚举全部2^20-1=1048575个非零消息，逐一计算对应码字重量，精确最小值>=35。"
+      ],
+      "fully_automatically_verifiable": true,
+      "what_is_proven": "该矩阵确实生成一个维数20、长度100、距离至少35的二元线性码；不证明距离最优，也不自动证明此前无人构造。",
+      "baseline": {
+        "parameters": [
+          100,
+          20,
+          34
+        ],
+        "location": "https://www.codetables.de/BKLC/BKLC.php?q=2&n=100&k=20",
+        "local_generator_matrix": null,
+        "reason": "未核实公开再分发许可，故URL-only。"
+      },
+      "novelty_status": "只能严谨标为超越该已核查公开表格基线的证书任务；该表具体条目陈旧，2026全局新颖性未确认。若平台定位只收真未解任务，需先完成最新数据库/文献核查再启用研究纪录标签。",
+      "verification_resource_limit_proposed": {
+        "max_input_bytes": 8192,
+        "cpu_seconds": 10,
+        "memory_mib": 128,
+        "n_fixed": 100,
+        "k_fixed": 20,
+        "note": "Gray顺序每步一次100位XOR和popcount，不需保存所有码字。"
+      },
+      "verification_measurement": {
+        "enumerated_nonzero_messages": 1048575,
+        "seconds_this_machine": 0.3581734729814343,
+        "known_negative_exact_distance": 2
+      }
+    }
+  ],
+  "assets": {
+    "baseline_graph_372.json": {
+      "license": "CC-BY-4.0",
+      "role": "deterministic reproduction of published baseline; not new research solution",
+      "sha256": "05a215015677a181d382c0d4289c3030caa1253d629a1bf36c98f1da77dbe99d"
+    },
+    "fixtures/": {
+      "license": "CC0-1.0 for original serializations",
+      "role": "original small valid/invalid test inputs and one deliberately invalid full-size binary matrix; never list as solved research tasks"
+    },
+    "build_and_verify_fixtures.py": {
+      "license": "MIT",
+      "role": "independent local reference checker and deterministic fixture builder, no candidate search"
+    },
+    "fixture_report.json": {
+      "role": "observed results for 12 fixtures and the published graph baseline"
+    }
+  },
+  "third_party_downloads_redistributed": [],
+  "task_solutions_found": false,
+  "research_searches_run": false,
+  "external_submissions_made": false
+}

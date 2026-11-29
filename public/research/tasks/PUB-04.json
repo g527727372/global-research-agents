@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-04",
+  "title": "改进一种低资源语言的语音识别与评测流水线",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "语言与语音",
+  "objective": "改进一种低资源语言的语音识别与评测流水线",
+  "input_description": "单语言 FLEURS 子集、锁定模型与训练数据范围、公开开发集和独立测试集",
+  "output_description": "解码或后处理代码、模型配置、逐样本输出及错误率报告",
+  "unit_of_work": "一种语言、一种受限计算预算下的一项算法改进",
+  "verification_level": "B",
+  "acceptance_description": "在相同未用于调参的测试集比较 WER/CER、延迟与资源；对归一化规则和文本标准化做固定测试。",
+  "scope_limits": "公开语料可能被预训练见过，不能随意宣称全新盲测；需固定数据许可、语言特定归一化及训练/测试划分。",
+  "hardware": "评测可 CPU；训练/批量推理通常需 GPU",
+  "cost_estimate": "中：按单语言切片限制计算量",
+  "sources": [
+    {
+      "title": "Google FLEURS 官方数据卡",
+      "url": "https://huggingface.co/datasets/google/fleurs/blob/main/README.md",
+      "status": "公开基准资源，非正在开放的任务委托",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "FLEURS 原始论文",
+      "url": "https://arxiv.org/abs/2205.12446",
+      "status": "原始研究与评测定义",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

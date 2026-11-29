@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "splat-compression",
+  "title": "三维场景表示压缩与渲染加速",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "三维视觉与图形",
+  "objective": "三维场景表示压缩与渲染加速",
+  "input_description": "授权场景、固定训练/留出图像、模型与评测硬件",
+  "output_description": "压缩或渲染代码、模型与复现实验配置",
+  "unit_of_work": "一个场景族的一个压缩或渲染模块",
+  "verification_level": "B",
+  "acceptance_description": "同时比较留出图像质量、独立几何参考（若有）、模型大小、显存和帧率。",
+  "scope_limits": "只提高训练视角分数不能证明几何更真；未拍摄区域只能作为待证假设。",
+  "hardware": "GPU",
+  "cost_estimate": "中至高",
+  "sources": [
+    {
+      "title": "INRIA 3D Gaussian Splatting reference",
+      "url": "https://github.com/graphdeco-inria/gaussian-splatting",
+      "status": "研究代码与基准",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

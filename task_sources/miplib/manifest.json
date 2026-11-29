@@ -1,0 +1,893 @@
+{
+  "schema": "task-source-manifest/v1",
+  "checkedAt": "2026-11-29T16:43:57Z",
+  "collection": "MIPLIB 2017",
+  "sourceCatalogVersion": "37",
+  "scope": "offline preparation; no upstream submission; no downloaded code executed",
+  "license": {
+    "individualModelsAndSolutions": "not-confirmed",
+    "default2017NewSubmissions": "CC-BY-SA-4.0, alternative licenses allowed; not established for these inherited 2010 items",
+    "submissionMetadataAccess": "HTTP 429 from official git repository",
+    "checkerSoftwareArchive": "MIT; Copyright 2019 Zuse Institute Berlin; not a data license",
+    "publicMirrorClearance": "not-established"
+  },
+  "baselineFacts": {
+    "liu": {
+      "solutionId": 6,
+      "baseline": 1082,
+      "date": "2026-09-22",
+      "n": 1156,
+      "m": 2178,
+      "nnz": 10626,
+      "binary": 1089,
+      "submitter": "X. Liu",
+      "solutionAttribution": "Yicheng Huang, Wenzhi Gao, Dongdong Ge, Madeleine Udell, Yinyu Ye; LLM4MIP",
+      "sense": "min",
+      "status": "open",
+      "baselineVerification": {
+        "feasible": true,
+        "objective": "1082",
+        "verification": "exact-rational, zero tolerance"
+      },
+      "constraintTypes": {
+        "L": 1122,
+        "G": 1056
+      },
+      "variableTypes": {
+        "continuous": 67,
+        "binary": 1089
+      },
+      "firstVariables": [
+        {
+          "name": "x1",
+          "type": "continuous",
+          "lower": 0,
+          "upper": null,
+          "baselineValue": "1082"
+        },
+        {
+          "name": "x2",
+          "type": "continuous",
+          "lower": 0,
+          "upper": null,
+          "baselineValue": "564"
+        },
+        {
+          "name": "x3",
+          "type": "binary",
+          "lower": 0,
+          "upper": 1,
+          "baselineValue": "0"
+        }
+      ],
+      "firstConstraint": {
+        "name": "c1",
+        "sense": "L",
+        "rhs": -118,
+        "terms": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            -34
+          ],
+          [
+            3,
+            -1
+          ],
+          [
+            4,
+            -8398
+          ],
+          [
+            5,
+            -8398
+          ]
+        ]
+      },
+      "objective": {
+        "sense": "min",
+        "row": "obj",
+        "offset": 0,
+        "terms": [
+          [
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "assign1-10-4": {
+      "solutionId": 1,
+      "baseline": 422,
+      "date": "2018-10-13",
+      "n": 572,
+      "m": 582,
+      "nnz": 28280,
+      "binary": 520,
+      "submitter": "Robert Fourer",
+      "solutionAttribution": "MIPLIB2017 problem selection; individual solver/author not stated",
+      "sense": "min",
+      "status": "open",
+      "baselineVerification": {
+        "feasible": true,
+        "objective": "422",
+        "verification": "exact-rational, zero tolerance"
+      },
+      "constraintTypes": {
+        "G": 520,
+        "E": 62
+      },
+      "variableTypes": {
+        "continuous": 52,
+        "binary": 520
+      },
+      "firstVariables": [
+        {
+          "name": "C0001",
+          "type": "continuous",
+          "lower": 0,
+          "upper": 20,
+          "baselineValue": "6"
+        },
+        {
+          "name": "C0002",
+          "type": "continuous",
+          "lower": 0,
+          "upper": 20,
+          "baselineValue": "10"
+        },
+        {
+          "name": "C0003",
+          "type": "continuous",
+          "lower": 0,
+          "upper": 20,
+          "baselineValue": "8"
+        }
+      ],
+      "firstConstraint": {
+        "name": "R0001",
+        "sense": "G",
+        "rhs": -5,
+        "terms": [
+          [
+            0,
+            1
+          ],
+          [
+            52,
+            -5
+          ],
+          [
+            62,
+            -2
+          ],
+          [
+            72,
+            -1
+          ],
+          [
+            82,
+            -1
+          ],
+          [
+            92,
+            -1
+          ],
+          [
+            102,
+            -2
+          ],
+          [
+            112,
+            -2
+          ],
+          [
+            122,
+            -2
+          ],
+          [
+            132,
+            -2
+          ],
+          [
+            142,
+            -2
+          ],
+          [
+            152,
+            -2
+          ],
+          [
+            162,
+            -1
+          ],
+          [
+            172,
+            -2
+          ],
+          [
+            182,
+            -3
+          ],
+          [
+            192,
+            -2
+          ],
+          [
+            202,
+            -1
+          ],
+          [
+            212,
+            -2
+          ],
+          [
+            232,
+            -2
+          ],
+          [
+            242,
+            -2
+          ],
+          [
+            252,
+            -1
+          ],
+          [
+            262,
+            -1
+          ],
+          [
+            272,
+            -1
+          ],
+          [
+            282,
+            -2
+          ],
+          [
+            292,
+            -3
+          ],
+          [
+            302,
+            -2
+          ],
+          [
+            312,
+            -1
+          ],
+          [
+            322,
+            -2
+          ],
+          [
+            332,
+            -2
+          ],
+          [
+            342,
+            -1
+          ],
+          [
+            352,
+            -1
+          ],
+          [
+            362,
+            -2
+          ],
+          [
+            372,
+            -1
+          ],
+          [
+            382,
+            -2
+          ],
+          [
+            392,
+            -3
+          ],
+          [
+            402,
+            -2
+          ],
+          [
+            412,
+            -1
+          ],
+          [
+            422,
+            -3
+          ],
+          [
+            432,
+            -2
+          ],
+          [
+            442,
+            -1
+          ],
+          [
+            452,
+            -1
+          ],
+          [
+            462,
+            -1
+          ],
+          [
+            472,
+            -2
+          ],
+          [
+            482,
+            -1
+          ],
+          [
+            492,
+            -1
+          ],
+          [
+            502,
+            -2
+          ],
+          [
+            512,
+            -2
+          ],
+          [
+            522,
+            -2
+          ],
+          [
+            532,
+            -2
+          ],
+          [
+            542,
+            -1
+          ],
+          [
+            552,
+            -2
+          ],
+          [
+            562,
+            -2
+          ]
+        ]
+      },
+      "objective": {
+        "sense": "min",
+        "row": "R0583",
+        "offset": 0,
+        "terms": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            5,
+            1
+          ],
+          [
+            6,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            9,
+            1
+          ],
+          [
+            10,
+            1
+          ],
+          [
+            11,
+            1
+          ],
+          [
+            12,
+            1
+          ],
+          [
+            13,
+            1
+          ],
+          [
+            14,
+            1
+          ],
+          [
+            15,
+            1
+          ],
+          [
+            16,
+            1
+          ],
+          [
+            17,
+            1
+          ],
+          [
+            18,
+            1
+          ],
+          [
+            19,
+            1
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            21,
+            1
+          ],
+          [
+            22,
+            1
+          ],
+          [
+            23,
+            1
+          ],
+          [
+            24,
+            1
+          ],
+          [
+            25,
+            1
+          ],
+          [
+            26,
+            1
+          ],
+          [
+            27,
+            1
+          ],
+          [
+            28,
+            1
+          ],
+          [
+            29,
+            1
+          ],
+          [
+            30,
+            1
+          ],
+          [
+            31,
+            1
+          ],
+          [
+            32,
+            1
+          ],
+          [
+            33,
+            1
+          ],
+          [
+            34,
+            1
+          ],
+          [
+            35,
+            1
+          ],
+          [
+            36,
+            1
+          ],
+          [
+            37,
+            1
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            39,
+            1
+          ],
+          [
+            40,
+            1
+          ],
+          [
+            41,
+            1
+          ],
+          [
+            42,
+            1
+          ],
+          [
+            43,
+            1
+          ],
+          [
+            44,
+            1
+          ],
+          [
+            45,
+            1
+          ],
+          [
+            46,
+            1
+          ],
+          [
+            47,
+            1
+          ],
+          [
+            48,
+            1
+          ],
+          [
+            49,
+            1
+          ],
+          [
+            50,
+            1
+          ],
+          [
+            51,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 7810,
+      "sha256": "c6fdf75c3f389f04f2a8eb6966d73ce7947fb8c6c40b4182cd3131cd7518cbbe",
+      "sourceUrl": null,
+      "derivedFrom": [],
+      "kind": "locally-authored"
+    },
+    {
+      "path": "assign1-10-4.baseline.json",
+      "bytes": 2457,
+      "sha256": "67cbfde795bbd9bd73573f349e556a5e0aec5ed36000d8ce2ecae480d2389d9f",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "assign1-10-4.mps.gz",
+        "assign1-10-4.best-1.sol.gz",
+        "prepare_assets.py"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "assign1-10-4.best-1.sol",
+      "bytes": 13246,
+      "sha256": "4c67b50d46fe0e4a824cf3414adf5720702edff078f2f61bf48480d0968ba2c3",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "assign1-10-4.best-1.sol.gz"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "assign1-10-4.best-1.sol.gz",
+      "bytes": 1629,
+      "sha256": "1c9080ba0194852a428ec97b90e9bb8405c772948ae6704d448fbac45253a6ab",
+      "sourceUrl": "https://miplib.zib.de/downloads/solutions/assign1-10-4/1/assign1-10-4.sol.gz",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:37.438007+00:00",
+      "httpStatus": 200,
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "assign1-10-4.mps",
+      "bytes": 829988,
+      "sha256": "6461cf0b3b6b5b7b47f093c8436ef64041bb5dd9d98e5382e6736ae8d3b78f37",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "assign1-10-4.mps.gz"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "assign1-10-4.mps.gz",
+      "bytes": 90009,
+      "sha256": "d85ac9d663bb7f6a26d98d52988b5de59bf8038c8c89789b7a3bedf546160422",
+      "sourceUrl": "https://miplib.zib.de/WebData/instances/assign1-10-4.mps.gz",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:37.253006+00:00",
+      "httpStatus": 200,
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "assign1-10-4.sparse.json",
+      "bytes": 290723,
+      "sha256": "ad345cee4675dc62576e9be394ac1a702cf7abf4b33a21eca73663507f84668a",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "assign1-10-4.mps.gz",
+        "prepare_assets.py"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "check-assignment.mjs",
+      "bytes": 3230,
+      "sha256": "57af128dab55d936a267e117a85fdb7adc03d64feb721bcb3f30037208d765d5",
+      "sourceUrl": null,
+      "derivedFrom": [],
+      "kind": "locally-authored"
+    },
+    {
+      "path": "checker-software-LICENSE.txt",
+      "bytes": 1060,
+      "sha256": "a72e0f2dabc33e09f6e636391a9cd3167a69ca2e582497d8971241dcf3567d3e",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "miplib2017-testscript-v1.0.4.zip:LICENSE"
+      ],
+      "kind": "derived"
+    },
+    {
+      "path": "download.html",
+      "bytes": 54290,
+      "sha256": "7c768711328a9e4c194fc9a02a8fc5646476e26ed8bf676486a99e34893b4a3d",
+      "sourceUrl": "https://miplib.zib.de/download.html",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:37:56.240818+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "index.html",
+      "bytes": 15543,
+      "sha256": "f3343aa6493dc29dd958c9e25197050f71f5bcbc9af249a96f14ce9abc268b3e",
+      "sourceUrl": "https://miplib.zib.de/",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:37:56.036817+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "instance_details_assign1-10-4.html",
+      "bytes": 24089,
+      "sha256": "b59b74236c9102bf9e48b9fc8c8956bce2911b7aadf4c0c3ae9bb9d0ccbf6b79",
+      "sourceUrl": "https://miplib.zib.de/instance_details_assign1-10-4.html",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:37:56.127817+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "instance_details_liu.html",
+      "bytes": 26770,
+      "sha256": "6bfbffc594f10e973b3602854d682ac5470f5e602f4af766602c7696c686ad86",
+      "sourceUrl": "https://miplib.zib.de/instance_details_liu.html",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:37:56.083817+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "liu.baseline.json",
+      "bytes": 4890,
+      "sha256": "114a624def1ecce875bf1de235d11f01dd1b1864bd2c463c9d07cb68240fea7d",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "liu.mps.gz",
+        "liu.best-6.sol.gz",
+        "prepare_assets.py"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "liu.best-6.sol",
+      "bytes": 3171,
+      "sha256": "2e79044299adf8cebaa7e013109b3a95a3ab65f53e28f6de5a8818bf3d389b97",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "liu.best-6.sol.gz"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "liu.best-6.sol.gz",
+      "bytes": 1067,
+      "sha256": "643ac3e2c4686478449f84f18b621afc2ecf1428dcf426e0a62c21845b55551b",
+      "sourceUrl": "https://miplib.zib.de/downloads/solutions/liu/6/liu.sol.gz",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:36.304002+00:00",
+      "httpStatus": 200,
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "liu.mps",
+      "bytes": 469365,
+      "sha256": "26dc68a472902b0d171795ad486e600f6e22fd902094be22a3d63231e19161b5",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "liu.mps.gz"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "liu.mps.gz",
+      "bytes": 54453,
+      "sha256": "50599cbd1c0ea27d88e97fb3a53f1aae3d240a095c8c7baaa1f1408290c8f85f",
+      "sourceUrl": "https://miplib.zib.de/WebData/instances/liu.mps.gz",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:36.943005+00:00",
+      "httpStatus": 200,
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "liu.sparse.json",
+      "bytes": 236398,
+      "sha256": "7a16e068c7843d69ea6e07de372aab61d36ed9f445c3480ac2627588c696bd3a",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "liu.mps.gz",
+        "prepare_assets.py"
+      ],
+      "kind": "derived",
+      "individualDataLicense": "not-confirmed"
+    },
+    {
+      "path": "minimal-excerpts.txt",
+      "bytes": 1901,
+      "sha256": "0a16f6e88388e215ee8d1264da062d162ae6da82bb48592beaca8d21403f2a4b",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "liu.mps",
+        "assign1-10-4.mps",
+        "liu.best-6.sol",
+        "assign1-10-4.best-1.sol"
+      ],
+      "kind": "derived"
+    },
+    {
+      "path": "miplib2017-paper.html",
+      "bytes": 557639,
+      "sha256": "afe915179b151dd2c62e1ab2b055be912314cd118b72ca616a6986ede597d6ad",
+      "sourceUrl": "https://link.springer.com/article/10.1007/s12532-020-00194-3",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:44:30.263631+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "miplib2017-testscript-v1.0.4.zip",
+      "bytes": 89885,
+      "sha256": "37b21a7f1ee968aed60675fb070c9286eccc6a953c8bc50120c9246b052b47b9",
+      "sourceUrl": "https://miplib.zib.de/downloads/miplib2017-testscript-v1.0.4.zip",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:36.940005+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "miplib2017-v37.solu",
+      "bytes": 65931,
+      "sha256": "04250ce7597bdc14f6341b323c8b4be42416102e370f93102fab1ff1f85aa977",
+      "sourceUrl": "https://miplib.zib.de/downloads/miplib2017-v37.solu",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:38:36.940005+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "mosek-mps-format.html",
+      "bytes": 75707,
+      "sha256": "61e19e5c854f16ca39c80beadf7d5317c029b0aff4ddc9c05fa65fe0fbe29d75",
+      "sourceUrl": "https://docs.mosek.com/latest/capi/mps-format.html",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:44:25.679610+00:00",
+      "httpStatus": 200
+    },
+    {
+      "path": "prepare_assets.py",
+      "bytes": 12221,
+      "sha256": "e134473267f0c8e38e549538eb61f33d047f5a25881ec61ec5625147066f68fd",
+      "sourceUrl": null,
+      "derivedFrom": [],
+      "kind": "locally-authored"
+    },
+    {
+      "path": "submissions_repository.html",
+      "bytes": 21,
+      "sha256": "4585bf8efa1321ec6130fce97d518596d8ff61e584d42b46a726e742872dd9b9",
+      "sourceUrl": "https://git.zib.de/miplib2017/submissions",
+      "derivedFrom": [],
+      "kind": "download",
+      "retrievedAt": "2026-11-29T16:41:28.573795+00:00",
+      "httpStatus": 429
+    },
+    {
+      "path": "test-assets.mjs",
+      "bytes": 2795,
+      "sha256": "d6556d1e978787951841aac81f8ca8dbaeebff2b57c5abc8b3ab4cbe4e07fa89",
+      "sourceUrl": null,
+      "derivedFrom": [],
+      "kind": "locally-authored"
+    },
+    {
+      "path": "test-vectors.json",
+      "bytes": 2729,
+      "sha256": "914699815a2819d392ca73173b8768ebd4d2b5a4be9e17d573116b5b0abcc614",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "prepare_assets.py",
+        "liu.baseline.json",
+        "assign1-10-4.baseline.json"
+      ],
+      "kind": "derived"
+    },
+    {
+      "path": "verified-baselines.json",
+      "bytes": 2512,
+      "sha256": "70a322fd83c055be948ee0761b8548242bfd9c9810967c5ef03c4c376089429d",
+      "sourceUrl": null,
+      "derivedFrom": [
+        "prepare_assets.py",
+        "liu.mps.gz",
+        "assign1-10-4.mps.gz",
+        "liu.best-6.sol.gz",
+        "assign1-10-4.best-1.sol.gz"
+      ],
+      "kind": "derived"
+    }
+  ]
+}

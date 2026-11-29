@@ -1,0 +1,29 @@
+name: Certificate verification
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  certificate:
+    name: Trusted certificate checker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out trusted base only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Prepare hash-pinned upstream data
+        run: python3 scripts/fetch-inputs.py
+      - name: Build trusted tasks and checkers
+        run: node scripts/build.mjs
+      - name: Read PR certificate data and verify independently
+        run: node scripts/check-submissions.mjs --github-pr
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

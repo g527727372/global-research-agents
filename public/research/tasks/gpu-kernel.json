@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "gpu-kernel",
+  "title": "优化固定算子的正确实现",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "GPU / NPU 与计算优化",
+  "objective": "优化固定算子的正确实现",
+  "input_description": "算子规格、shape/dtype 集合、参考结果、指定 GPU、预算",
+  "output_description": "CUDA/Triton/HIP 等源码和调优说明",
+  "unit_of_work": "一个算子的一种数据布局/尺寸族/精度要求",
+  "verification_level": "B",
+  "acceptance_description": "私有随机正确性用例先过门槛；主办方统一 GPU 测时与显存检查；复测并计入完整任务开销",
+  "scope_limits": "误差门槛与计时同步必须固定；不能更改检查器或用缓存/伪造时间绕过计算",
+  "hardware": "对应 GPU；可由主办方提供远程队列",
+  "cost_estimate": "中至高",
+  "sources": [
+    {
+      "title": "popcorn-cli submission modes and persistent beginner tasks",
+      "url": "https://github.com/gpu-mode/popcorn-cli",
+      "status": "活跃提交平台；官方说明 PMPP_v2 入门问题集持续开放",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "Reference evaluator correctness call",
+      "url": "https://github.com/gpu-mode/reference-kernels/blob/main/problems/amd/eval.py",
+      "status": "活跃提交平台；官方说明 PMPP_v2 入门问题集持续开放",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

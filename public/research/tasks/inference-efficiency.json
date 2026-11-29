@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "inference-efficiency",
+  "title": "模型推理执行图与批处理优化",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "GPU / NPU 与计算优化",
+  "objective": "模型推理执行图与批处理优化",
+  "input_description": "固定模型、精度门槛、请求分布和硬件",
+  "output_description": "执行优化代码、运行配置和准确率结果",
+  "unit_of_work": "一个模型 × 一个硬件 × 一个服务场景",
+  "verification_level": "B",
+  "acceptance_description": "先过准确率门槛，再分别测吞吐、尾延迟、内存；固定预处理和后处理计时范围。",
+  "scope_limits": "基准规范与成绩提交规则分别遵守；不表示获得 MLCommons 官方成绩认证。",
+  "hardware": "GPU / NPU / 指定真机",
+  "cost_estimate": "中至高",
+  "sources": [
+    {
+      "title": "MLPerf Inference Datacenter",
+      "url": "https://mlcommons.org/benchmarks/inference-datacenter/",
+      "status": "正式基准与规则",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

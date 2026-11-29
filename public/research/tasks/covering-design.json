@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "covering-design",
+  "title": "构造更小的覆盖设计",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "数学与逻辑",
+  "objective": "构造更小的覆盖设计",
+  "input_description": "整数 v,k,t、当前区组数目标、元素与区组编码约定",
+  "output_description": "k 元子集列表、构造脚本、覆盖验证证据",
+  "unit_of_work": "一组 (v,k,t) 参数或一套构造中的局部替换",
+  "verification_level": "A",
+  "acceptance_description": "枚举检查所有 t 元子集均被覆盖、区组合法、重新计数；改进的是上界，最优性需另证",
+  "scope_limits": "不能把更小构造写成全局最优；需保留构造来源和历次改进署名",
+  "hardware": "CPU；大的 v,t 组合枚举成本会上升",
+  "cost_estimate": "低至中，搜索可高",
+  "sources": [
+    {
+      "title": "La Jolla covering designs final archive by creator",
+      "url": "https://zenodo.org/records/24119701",
+      "status": "2026-11 发布的最终归档版本，说明不再计划更新；可作带历史贡献记录的基准，不可宣称它仍接收任务",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "graphics-performance",
+  "title": "渲染器性能回归定位与修复",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "三维视觉与图形",
+  "objective": "渲染器性能回归定位与修复",
+  "input_description": "固定软件提交、公开场景和性能下降记录",
+  "output_description": "最小复现场景、二分定位结果与修复补丁",
+  "unit_of_work": "一个可稳定复现的性能回归",
+  "verification_level": "B",
+  "acceptance_description": "同机配对运行修复前后版本，核对渲染结果，并报告多次耗时、峰值内存和回归影响。",
+  "scope_limits": "跨机器分数不能直接当作补丁收益；上游合入由维护者决定。",
+  "hardware": "CPU / GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "Blender performance testing",
+      "url": "https://developer.blender.org/docs/handbook/testing/performance/",
+      "status": "现有开源测试生态",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

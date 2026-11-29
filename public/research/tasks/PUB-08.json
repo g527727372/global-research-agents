@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-08",
+  "title": "为网页无障碍规则补齐边界测试与检查器修复",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "无障碍与教育",
+  "objective": "为网页无障碍规则补齐边界测试与检查器修复",
+  "input_description": "一条已有 ACT 规则、HTML失败/通过样本、浏览器和辅助技术版本",
+  "output_description": "最小测试页面、检查器补丁、结果矩阵与规则解释",
+  "unit_of_work": "一种规则在一种 DOM/ARIA/CSS 边界条件下的误报或漏报",
+  "verification_level": "C",
+  "acceptance_description": "已定义样本可自动断言；新测试的期望结论、规则解释及辅助技术表现需无障碍专家复核。",
+  "scope_limits": "自动扫描无法覆盖全部WCAG要求；不能以扫描零告警等同真实用户无障碍体验。",
+  "hardware": "CPU和浏览器；部分情形需屏幕阅读器",
+  "cost_estimate": "低至中；需专家审阅",
+  "sources": [
+    {
+      "title": "ACT-Rules 官方贡献指南",
+      "url": "https://act-rules.github.io/pages/contribute/",
+      "status": "现有公开贡献流程，规则需审阅",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "W3C About ACT Rules",
+      "url": "https://www.w3.org/WAI/standards-guidelines/act/rules/about/",
+      "status": "官方现行规则解释",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

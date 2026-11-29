@@ -1,0 +1,61 @@
+=== liu: REAL ORIGINAL EXCERPTS, INCOMPLETE, NOT RUNNABLE ===
+NAME           liu
+ROWS
+ N  obj
+ L  c1
+ G  c2
+ L  c3
+ G  c4
+... omitted ROWS ...
+COLUMNS
+    x1        obj                  1   c2113               -1
+    x1        c2114               -1   c2115               -1
+    x1        c2116               -1   c2117               -1
+    x1        c2118               -1   c2119               -1
+... omitted COLUMNS/RHS ...
+BOUNDS
+ UP bnd       x3                   1
+ UP bnd       x5                   1
+ UP bnd       x6                   1
+ UP bnd       x7                   1
+... omitted BOUNDS ...
+=== original solution first lines ===
+=obj= 1082
+x1 1082
+x2 564
+x4 258
+x5 1
+=== submission excerpt: first THREE values only; full vector required ===
+{"schema":"miplib-assignment/v1","instance":"liu","sourceMpsSha256":"26dc68a472902b0d171795ad486e600f6e22fd902094be22a3d63231e19161b5","values":["1082","564","0"]}
+Variable order for those 3 values: x1, x2, x3
+
+=== assign1-10-4: REAL ORIGINAL EXCERPTS, INCOMPLETE, NOT RUNNABLE ===
+NAME          assign1-10-4
+ROWS
+ G  R0001
+ G  R0002
+ G  R0003
+ G  R0004
+ G  R0005
+... omitted ROWS ...
+COLUMNS
+    C0001     R0001     1
+    C0001     R0002     1
+    C0001     R0003     1
+    C0001     R0004     1
+... omitted COLUMNS/RHS ...
+BOUNDS
+ UP BOUND     C0001     20
+ UP BOUND     C0002     20
+ UP BOUND     C0003     20
+ UP BOUND     C0004     20
+... omitted BOUNDS ...
+=== original solution first lines ===
+=obj=                422
+C0001                6
+C0002                10
+C0003                8
+C0004                8
+=== submission excerpt: first THREE values only; full vector required ===
+{"schema":"miplib-assignment/v1","instance":"assign1-10-4","sourceMpsSha256":"6461cf0b3b6b5b7b47f093c8436ef64041bb5dd9d98e5382e6736ae8d3b78f37","values":["6","10","8"]}
+Variable order for those 3 values: C0001, C0002, C0003
