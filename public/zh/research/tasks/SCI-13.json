@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-13",
+  "title": "气候次网格物理过程模拟器",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "气候环境与能源",
+  "objective": "气候次网格物理过程模拟器",
+  "input_description": "ClimSim公开低分辨率子集、固定训练/验证切分和输出变量",
+  "output_description": "预测模型、推理代码、误差与水/能量一致性报告",
+  "unit_of_work": "一类物理读出×一个低分辨率子集或模型结构",
+  "verification_level": "B",
+  "acceptance_description": "按官方MAE/RMSE/R²/CRPS等指标评测，加入守恒与分布外测试；离线合格后才进入长期耦合模拟",
+  "scope_limits": "离线回归分数不代表耦合气候模拟稳定，更不能等同真实气候因果结论；不建议作为首个无领域合作试点。",
+  "hardware": "精简基线CPU/单GPU；全量与耦合在线测试成本高",
+  "cost_estimate": "中—高",
+  "sources": [
+    {
+      "title": "ClimSim官方仓库",
+      "url": "https://github.com/leap-stc/ClimSim",
+      "status": "开放大规模气候模拟数据、基线、评测",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "ClimSim精简版Quickstart",
+      "url": "https://leap-stc.github.io/ClimSim/quickstart.html",
+      "status": "提供可复现的低分辨率子采样数据入口",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

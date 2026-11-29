@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-11",
-  "title": "离线发现并解释地图几何与道路拓扑疑点",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "开放数据与公共服务",
-  "objective": "离线发现并解释地图几何与道路拓扑疑点",
-  "input_description": "授权地理数据切片、质量检查规则、局部官方参考数据",
-  "output_description": "可复现问题清单、地图差异候选、检查器回归测试、待人工确认项",
-  "unit_of_work": "一个地理小区域的一类几何或标签疑点",
   "verification_level": "C",
-  "acceptance_description": "无效几何与特定图不变量可自动检查；现实道路连通性、桥隧层级、地物是否存在必须地图审阅或现场证据确认。",
-  "scope_limits": "不把路网图疑点直接当现实错误；首版不自动写OSM。导入还需遵守Import Guidelines和当地社区流程。",
-  "hardware": "普通CPU；区域级PostGIS可用中心机器",
-  "cost_estimate": "低至中",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Diagnose map geometry and road-topology issues",
+  "unit": "One licensed area and quality-rule family",
+  "input": "Geographic data, fixed rules and local references",
+  "output": "Reproducible issue list, candidate differences and regressions",
+  "verification": "Automate defined geometry/graph checks; map reviewers or field evidence confirm real features and connectivity.",
+  "limitations": "Graph anomalies are not automatically real-world errors. No automatic OSM writes; follow community/import procedures.",
+  "domain": "Open data & public services",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Automate defined geometry/graph checks; map reviewers or field evidence confirm real features and connectivity.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Osmose QA 后端",
       "url": "https://github.com/osmose-qa/osmose-backend",
-      "status": "现有开源地图质量分析器",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "github.com \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "OSM Automated Edits code of conduct",
       "url": "https://wiki.openstreetmap.org/wiki/Automated_Edits_code_of_conduct",
-      "status": "现行自动编辑规则，须事前讨论",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "OSM Automated Edits code of conduct",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

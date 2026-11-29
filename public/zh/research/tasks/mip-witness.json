@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "mip-witness",
+  "title": "改进整数规划实例的可行解或求解策略",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "运筹与物流",
+  "objective": "改进整数规划实例的可行解或求解策略",
+  "input_description": "MPS 实例、约束、目标函数、固定计算预算和已有解",
+  "output_description": "变量赋值、重算目标值、求解脚本及可复现随机种子",
+  "unit_of_work": "一个实例或一类实例的启发式改进",
+  "verification_level": "A",
+  "acceptance_description": "独立 solution checker 检查全部约束与目标；记录最好可行值，只有额外证据才能标全局最优",
+  "scope_limits": "浮点容差必须预先固定；不得将较好可行解写成最优解；公开测试集之外另留验证集",
+  "hardware": "CPU，小实例普通电脑，困难实例可需大内存",
+  "cost_estimate": "低至高，可限额",
+  "sources": [
+    {
+      "title": "MIPLIB collection and submissions",
+      "url": "https://miplib.zib.de/",
+      "status": "持续维护的标准实例与解记录库，非自动领题平台；2026 仍更新解记录",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "MIPLIB scripts and independent solution checker",
+      "url": "https://miplib.zib.de/download",
+      "status": "持续维护的标准实例与解记录库，非自动领题平台；2026 仍更新解记录",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

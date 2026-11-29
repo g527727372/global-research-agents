@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-05",
+  "title": "量子化学数据结构与来源校验",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "化学与材料",
+  "objective": "量子化学数据结构与来源校验",
+  "input_description": "固定的公开QCArchive记录快照、数据标准、单位与来源元数据",
+  "output_description": "校验器、失败样例、可复现修正建议及结构化检查报告",
+  "unit_of_work": "一种明确的数据不变量或一批冻结记录的质量检查",
+  "verification_level": "A",
+  "acceptance_description": "模式和单位检查、故意注入的错误检测、无误记录误报率、记录ID与来源追踪；数据改动由专家复核",
+  "scope_limits": "模式正确不等于化学结果正确。官网可托管自己的校验任务；不得描述为无人监督向OpenFF自动提交。",
+  "hardware": "CPU；数据快照可离线运行",
+  "cost_estimate": "低",
+  "sources": [
+    {
+      "title": "QCArchive官方架构与贡献文档",
+      "url": "https://docs.qcarchive.molssi.org/",
+      "status": "现有开源数据管理与分布式计算架构",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "OpenFF数据提交标准",
+      "url": "https://github.com/openforcefield/qca-dataset-submission/blob/master/STANDARDS.md",
+      "status": "现有人工审阅的贡献流程",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "OpenFF AI贡献政策",
+      "url": "https://raw.githubusercontent.com/openforcefield/qca-dataset-submission/master/AI_POLICY.md",
+      "status": "允许披露且人类逐行理解的AI辅助提交；禁止agent-only commits",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

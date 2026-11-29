@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "simd-parser",
-  "title": "加速 JSON/UTF-8 解析中的一个热点",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "软件与数据库",
-  "objective": "加速 JSON/UTF-8 解析中的一个热点",
-  "input_description": "精确输入语义、目标 CPU 指令集、合法/非法测试语料",
-  "output_description": "小范围 SIMD/算法补丁、回归测试与前后性能结果",
-  "unit_of_work": "一个解析阶段或一个 SIMD 实现",
+  "checked_at": "2026-11-29",
   "verification_level": "B",
-  "acceptance_description": "边界与随机语料对照、内存检查、固定架构上重复测速，兼顾非法输入拒绝",
-  "scope_limits": "跨架构结果分开；上游要求人理解并审阅全部 AI 产物，不能无监督直发 PR",
-  "hardware": "指定 x86/ARM CPU；无需 GPU",
-  "cost_estimate": "低至中",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Accelerate JSON or UTF-8 parsing hotspots",
+  "unit": "One parser component and CPU architecture",
+  "input": "Exact input semantics, instruction set and valid/invalid corpora",
+  "output": "A focused SIMD patch, regressions and timing evidence",
+  "verification": "Run boundary, random and memory checks, then repeat timing on fixed hardware.",
+  "limitations": "Report architectures separately and preserve invalid-input rejection. Upstream AI changes require human review.",
+  "domain": "Software & databases",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Run boundary, random and memory checks, then repeat timing on fixed hardware.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "simdjson testing and implementation structure",
       "url": "https://github.com/simdjson/simdjson/blob/master/HACKING.md",
-      "status": "活跃开源性能项目，明确欢迎有证据的性能优化并有人类责任要求",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "simdjson testing and implementation structure",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "simdjson AI usage policy",
       "url": "https://github.com/simdjson/simdjson/blob/master/AI_USAGE_POLICY.md",
-      "status": "活跃开源性能项目，明确欢迎有证据的性能优化并有人类责任要求",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "simdjson AI usage policy",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-09",
-  "title": "给开放知识图谱生成有证据的纠错与实体消歧建议",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "开放数据与公共服务",
-  "objective": "给开放知识图谱生成有证据的纠错与实体消歧建议",
-  "input_description": "一小组实体快照、约束报告、可访问的权威来源",
-  "output_description": "建议补丁、逐条来源证据、歧义和例外列表、可审阅的差异文件",
-  "unit_of_work": "一个实体的一条冲突事实或一组疑似重复实体",
   "verification_level": "C",
-  "acceptance_description": "数据格式、标识符和来源链接可自动检查；事实真假、同名实体及约束例外由人工复核。",
-  "scope_limits": "约束违规并不自动表示事实错误。首版只产出离线建议；Wikidata批量机器人写入需按平台批准流程。",
-  "hardware": "普通 CPU；可对公开小快照离线工作",
-  "cost_estimate": "低至中；信息检索与审阅为主",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Propose evidence-backed knowledge-graph corrections",
+  "unit": "One small entity set and ambiguity class",
+  "input": "Entity snapshots, constraint reports and authoritative sources",
+  "output": "Reviewable differences, citations, ambiguity and exception list",
+  "verification": "Check data formats, identifiers and links automatically; reviewers confirm facts and entity identities.",
+  "limitations": "A constraint violation is not necessarily false data. Keep proposals offline; bulk upstream writes follow approval processes.",
+  "domain": "Open data & public services",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Check data formats, identifiers and links automatically; reviewers confirm facts and entity identities.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Wikidata Property Constraints",
       "url": "https://www.wikidata.org/wiki/Help:Property_constraints_portal",
-      "status": "官方社区规则，明确约束可有例外",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Wikidata Property Constraints",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Wikidata Bots",
       "url": "https://www.wikidata.org/wiki/Wikidata:Bots",
-      "status": "官方机器人审批政策",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Wikidata Bots",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "dafny-contract",
+  "title": "为小程序补全循环不变量和正确性证明",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "程序验证与编译器",
+  "objective": "为小程序补全循环不变量和正确性证明",
+  "input_description": "Dafny 程序、固定前后置条件、可改动的证明区",
+  "output_description": "通过验证的程序与无未经许可信任项的审计记录",
+  "unit_of_work": "一个方法或一个循环的不变量与终止性证明",
+  "verification_level": "A",
+  "acceptance_description": "dafny verify 并显式覆盖依赖文件；dafny audit 检查 assume、axiom、跳过验证等限制；运行目标语言测试",
+  "scope_limits": "证明通过仅覆盖给定规格；不要改弱前后条件；旧 dafny-lang/libraries 已弃用，应使用发行版内标准库",
+  "hardware": "普通 CPU，8–16GB RAM",
+  "cost_estimate": "低至中",
+  "sources": [
+    {
+      "title": "Dafny reference and audit",
+      "url": "https://dafny.org/latest/DafnyRef/DafnyRef.html",
+      "status": "活跃工具链与标准库；旧独立 libraries 仓库已弃用",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "Dafny distribution standard libraries",
+      "url": "https://github.com/dafny-lang/dafny/blob/master/Source/DafnyStandardLibraries/README.md",
+      "status": "活跃工具链与标准库；旧独立 libraries 仓库已弃用",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

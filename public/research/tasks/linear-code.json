@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "linear-code",
-  "title": "寻找更好的小维数线性码构造",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "数学与逻辑",
-  "objective": "寻找更好的小维数线性码构造",
-  "input_description": "有限域 GF(q)、长度 n、维数 k、目标最小距离",
-  "output_description": "生成矩阵、构造说明、秩与最小距离验证脚本",
-  "unit_of_work": "一组 (q,n,k) 的构造或已有码的可复现变换",
+  "checked_at": "2026-11-29",
   "verification_level": "A",
-  "acceptance_description": "检查矩阵秩与码定义；小 k 全枚举非零码字验证距离；大规模必须给可核查的下界证明",
-  "scope_limits": "生成矩阵合法不代表声称的最小距离成立；构造只给距离下界，不自动证明最佳",
-  "hardware": "普通 CPU，小任务可限制二元 k≤16；大搜索另设档",
-  "cost_estimate": "低至中",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Find better small-dimension linear codes",
+  "unit": "One field and parameter set",
+  "input": "GF(q), length, dimension and target distance",
+  "output": "A generator matrix and rank/distance verification",
+  "verification": "Check the field and rank; enumerate all nonzero words for small dimensions or require a checkable distance bound.",
+  "limitations": "A valid matrix alone does not establish distance. A construction does not establish the best possible code.",
+  "domain": "Mathematics & logic",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Check the field and rank; enumerate all nonzero words for small dimensions or require a checkable distance bound.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "CodeTables by Markus Grassl",
       "url": "https://codetables.de/main.html",
-      "status": "持续维护的边界和构造数据库；本站可自建开放工具验收，不要求参与者购买 Magma",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "CodeTables by Markus Grassl",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Magma BKLC definitions and improvement reporting",
       "url": "https://docs.magma-maths.org/CodingTheory/LinearCodes/best-codes.html",
-      "status": "持续维护的边界和构造数据库；本站可自建开放工具验收，不要求参与者购买 Magma",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Magma BKLC definitions and improvement reporting",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "boolean-circuit",
-  "title": "在保持逻辑等价的同时减少电路门数或深度",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "芯片与电路",
-  "objective": "在保持逻辑等价的同时减少电路门数或深度",
-  "input_description": "组合电路/AIG、固定门库与目标约束",
-  "output_description": "新网表、综合脚本、等价检查与面积/深度结果",
-  "unit_of_work": "一个组合电路或一个局部逻辑锥",
+  "checked_at": "2026-11-29",
   "verification_level": "A",
-  "acceptance_description": "固定语义下独立等价检查；重算门数/逻辑深度；若称真实 PPA 需另做物理设计评估",
-  "scope_limits": "门数/逻辑层数不等于真实芯片功耗速度；顺序电路必须规定时钟、复位和状态对应关系",
-  "hardware": "普通 CPU，多数小任务无需 FPGA 或芯片",
-  "cost_estimate": "低至中",
+  "first_batch": true,
+  "priority": 3,
+  "compute_class": "cpu",
+  "title": "Reduce circuit size or depth while preserving semantics",
+  "unit": "One circuit or local logic cone",
+  "input": "A combinational circuit or AIG, fixed gate library and constraints",
+  "output": "An optimized netlist and equivalence evidence",
+  "verification": "Independently check equivalence and recount gates and depth.",
+  "limitations": "Gate count is not measured silicon power or speed. Sequential circuits need explicit clock, reset and state assumptions.",
+  "domain": "Chips & circuits",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Independently check equivalence and recount gates and depth.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "ABC official project introduction",
       "url": "https://people.eecs.berkeley.edu/~alanmi/abc/starting.htm",
-      "status": "持续维护的逻辑综合与形式验证工具；候选任务需本站定义",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "ABC official project introduction",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "ABC equivalence checking commands",
       "url": "https://people.eecs.berkeley.edu/~alanmi/abc/abc.htm",
-      "status": "持续维护的逻辑综合与形式验证工具；候选任务需本站定义",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "ABC equivalence checking commands",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-12",
-  "title": "修复公共交通 GTFS 数据的确定性合规缺陷",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "开放数据与公共服务",
-  "objective": "修复公共交通 GTFS 数据的确定性合规缺陷",
-  "input_description": "获准使用的GTFS ZIP、Canonical Validator报告、给定正确参考映射",
-  "output_description": "修复脚本、最小差异数据包、机器验证与时刻表保持报告",
-  "unit_of_work": "一个公交feed的一类包装、编码、排序、日期或可确定的主外键错误",
   "verification_level": "A",
-  "acceptance_description": "锁定GTFS规范和Validator，消除指定ERROR且不引入新问题；验证所有原始班次与时刻按给定规则保持。未知真实班次不允许推测修复。",
-  "scope_limits": "合规不保证现实公交准点或时刻正确；涉及实际服务变化、地理位置、可达性的任务须人工或运营方验收。",
-  "hardware": "普通CPU、Java；可中心评测",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Repair deterministic GTFS compliance errors",
+  "unit": "One authorized feed and repair rule",
+  "input": "GTFS ZIP, validator report and known-correct mapping",
+  "output": "Repair code, minimal differences and timetable-preservation report",
+  "verification": "Pin specification/validator, remove specified errors without adding others and preserve trips and times.",
+  "limitations": "Do not infer unknown services. Compliance does not prove punctuality or factual correctness; service changes require operator review.",
+  "domain": "Open data & public services",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Pin specification/validator, remove specified errors without adding others and preserve trips and times.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "GTFS官方：Validate",
       "url": "https://gtfs.org/getting-started/validate/",
-      "status": "官方现行工具指引",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "gtfs.org \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Canonical GTFS Validator Rules",
       "url": "https://gtfs-validator.mobilitydata.org/rules.html",
-      "status": "可机器执行的合规规则",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Canonical GTFS Validator Rules",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

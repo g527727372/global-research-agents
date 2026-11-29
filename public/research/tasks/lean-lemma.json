@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "lean-lemma",
-  "title": "为固定数学命题补全 Lean 证明",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "数学与逻辑",
-  "objective": "为固定数学命题补全 Lean 证明",
-  "input_description": "冻结的 Lean/mathlib 版本、完整 theorem 类型、可用依赖和禁用项",
-  "output_description": "可重放的 .lean 证明、依赖与公理清单",
-  "unit_of_work": "一个引理或一个主命题的独立子引理",
+  "checked_at": "2026-11-29",
   "verification_level": "A",
-  "acceptance_description": "Lean 内核检查；禁 sorry、额外 axiom、改弱命题和改验收器；另审查命题是否对应原数学问题",
-  "scope_limits": "可在本站任务仓自动迭代；mathlib 要求 Lean 专家监督、理解并披露 AI 使用，禁止无人理解地自动灌 PR",
-  "hardware": "普通 CPU，建议 16GB RAM；完整数学库可占多 GB",
-  "cost_estimate": "低至中",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Complete a Lean proof of a fixed theorem",
+  "unit": "One theorem and permitted dependencies",
+  "input": "Pinned Lean and mathlib versions, full statement and restrictions",
+  "output": "A replayable Lean proof and axiom/dependency list",
+  "verification": "Kernel-check the unchanged theorem, disallow sorry and unauthorized axioms, and review mathematical correspondence.",
+  "limitations": "Upstream mathlib contributions require appropriate human understanding, expert supervision and AI disclosure.",
+  "domain": "Mathematics & logic",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Kernel-check the unchanged theorem, disallow sorry and unauthorized axioms, and review mathematical correspondence.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "mathlib contribution and AI policy",
       "url": "https://leanprover-community.github.io/contribute/index.html",
-      "status": "持续维护的贡献生态；没有为本站保留或授权任何任务",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "mathlib contribution and AI policy",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "mathlib contribution workflow",
       "url": "https://leanprover-community.github.io/contribute/how-to-contribute.html",
-      "status": "持续维护的贡献生态；没有为本站保留或授权任何任务",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "mathlib contribution workflow",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "communication-decoder",
+  "title": "通信译码与信道估计算法优化",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "信息论与通信",
+  "objective": "通信译码与信道估计算法优化",
+  "input_description": "固定信道模型、码型、噪声条件与测试预算",
+  "output_description": "译码/估计算法代码与仿真结果",
+  "unit_of_work": "一个标准算法组件或一个信道情景族",
+  "verification_level": "B",
+  "acceptance_description": "固定计算预算，多种子比较误码率、吞吐、内存；置信区间和失败情景同时报告。",
+  "scope_limits": "只证明指定仿真条件下的表现；无线环境实测属于后续阶段。",
+  "hardware": "CPU / GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "Sionna PHY documentation",
+      "url": "https://nvlabs.github.io/sionna/phy/index.html",
+      "status": "开源通信仿真框架",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

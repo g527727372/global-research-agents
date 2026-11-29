@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-15",
+  "title": "公开科学论文的一图一表独立复现",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "科学复现与评测",
+  "objective": "公开科学论文的一图一表独立复现",
+  "input_description": "授权公开论文的方法描述、数据、目标图表及清晰预算",
+  "output_description": "独立代码、可执行环境、图表数值和成功/失败证据",
+  "unit_of_work": "一篇论文的一张图、一个表或一个关键数值结论",
+  "verification_level": "B",
+  "acceptance_description": "独立评审者重跑环境、核对数值容差/不确定性与方法一致性；能记录有证据的复现失败，不能只验图像外观",
+  "scope_limits": "重新运行原作者代码与独立复现应分开标识；统计结果可能需要多个随机种子，图像相似不充分。上游投稿受独立评审。",
+  "hardware": "按论文筛选CPU友好子任务；大模型/实验论文需更高预算",
+  "cost_estimate": "低—中",
+  "sources": [
+    {
+      "title": "ReScience C官方投稿及验收规则",
+      "url": "https://rescience.github.io/write/",
+      "status": "现有开放投稿与双评审复现机制；非自动接收任务池",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

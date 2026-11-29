@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "gpu-kernel",
-  "title": "优化固定算子的正确实现",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "GPU / NPU 与计算优化",
-  "objective": "优化固定算子的正确实现",
-  "input_description": "算子规格、shape/dtype 集合、参考结果、指定 GPU、预算",
-  "output_description": "CUDA/Triton/HIP 等源码和调优说明",
-  "unit_of_work": "一个算子的一种数据布局/尺寸族/精度要求",
+  "checked_at": "2026-11-29",
   "verification_level": "B",
-  "acceptance_description": "私有随机正确性用例先过门槛；主办方统一 GPU 测时与显存检查；复测并计入完整任务开销",
-  "scope_limits": "误差门槛与计时同步必须固定；不能更改检查器或用缓存/伪造时间绕过计算",
-  "hardware": "对应 GPU；可由主办方提供远程队列",
-  "cost_estimate": "中至高",
+  "first_batch": true,
+  "priority": 12,
+  "compute_class": "gpu",
+  "title": "Optimize a correctly implemented GPU operator",
+  "unit": "One operator, shape and data-type set",
+  "input": "Operator semantics, reference outputs and specified GPU",
+  "output": "CUDA, Triton or HIP source and tuning notes",
+  "verification": "Pass hidden randomized correctness tests before repeated organizer-run timing and memory checks.",
+  "limitations": "Fix tolerances and synchronization. Include all execution overhead; do not bypass computation with cached answers or fabricated timing.",
+  "domain": "GPU / NPU optimization",
+  "hardware": "GPU or hosted evaluation; fix model, device and memory budgets.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Pass hidden randomized correctness tests before repeated organizer-run timing and memory checks.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "popcorn-cli submission modes and persistent beginner tasks",
       "url": "https://github.com/gpu-mode/popcorn-cli",
-      "status": "活跃提交平台；官方说明 PMPP_v2 入门问题集持续开放",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "popcorn-cli submission modes and persistent beginner tasks",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Reference evaluator correctness call",
       "url": "https://github.com/gpu-mode/reference-kernels/blob/main/problems/amd/eval.py",
-      "status": "活跃提交平台；官方说明 PMPP_v2 入门问题集持续开放",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Reference evaluator correctness call",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

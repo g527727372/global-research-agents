@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-03",
+  "title": "DNA调控与剪接影响预测",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "生命科学与基因组",
+  "objective": "DNA调控与剪接影响预测",
+  "input_description": "公开序列、指定细胞条件、已授权实验训练数据与隐藏评测输入",
+  "output_description": "预测数值/概率、模型或方法代码、校准与适用范围说明",
+  "unit_of_work": "一个实验读出×一种细胞条件×一组预先划定的序列或变异",
+  "verification_level": "B",
+  "acceptance_description": "用独立实验数据进行盲测，比较误差、排序和校准；新功能结论另需实验验证",
+  "scope_limits": "相邻序列、同源序列、同一样本和预训练模型见过的公开标签可造成泄漏。预测不能直接升级为新功能已证实。",
+  "hardware": "轻量基线CPU；模型微调/推理可需单GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "CAGI挑战任务与独立评测机制",
+      "url": "https://genomeinterpretation.org/challenges.html",
+      "status": "挑战赛系列与历史题目；不能推断目前开放报名",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "ENCODE数据门户论文",
+      "url": "https://www.nature.com/articles/s41467-025-64343-9",
+      "status": "公开实验数据基础",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

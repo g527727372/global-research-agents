@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-13",
-  "title": "修复和迁移博物馆、图书馆的 IIIF 数字馆藏清单",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "文献与数字文化",
-  "objective": "修复和迁移博物馆、图书馆的 IIIF 数字馆藏清单",
-  "input_description": "授权IIIF Manifest、锁定API版本、图像尺寸/顺序/权利标识的参考清单",
-  "output_description": "Manifest转换或修复脚本、JSON-LD清单、资源与页序保持报告",
-  "unit_of_work": "一个数字对象的一种清单错误或一组版本迁移映射",
   "verification_level": "A",
-  "acceptance_description": "采用对应版本的规范和验证器，检查必须字段、资源可解析性、图像尺寸、页序及参考metadata保持；不凭AI补造作者、年代或版权。",
-  "scope_limits": "验证器README及在线例子含2.1，不应直接宣称其完整验证所有3.0语义；必要时按3.0规范补固定断言。文物身份和历史解释另需专家。",
-  "hardware": "普通CPU；链接可用性检查需联网",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Repair IIIF collection manifests",
+  "unit": "One API-version migration or manifest defect",
+  "input": "Authorized manifests and image/order/rights reference data",
+  "output": "Converter or repair, JSON-LD and resource-preservation report",
+  "verification": "Use version-appropriate rules for fields, resolution, dimensions, page order and metadata preservation.",
+  "limitations": "A 2.1 validator does not fully validate 3.0 semantics. Do not invent authors, dates or rights; interpretation needs experts.",
+  "domain": "Documents & digital culture",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Use version-appropriate rules for fields, resolution, dimensions, page order and metadata preservation.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "IIIF Presentation API 3.0",
       "url": "https://iiif.io/api/presentation/3.0/",
-      "status": "官方现行已发布规范",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "IIIF Presentation API 3.0",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "IIIF Presentation Validator",
       "url": "https://github.com/IIIF/presentation-validator",
-      "status": "官方验证器；须核对工具对具体API版本的支持",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "IIIF Presentation Validator",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "smt-proof",
+  "title": "补齐限定理论中 SMT 证明的可验证步骤",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "数学与逻辑",
+  "objective": "补齐限定理论中 SMT 证明的可验证步骤",
+  "input_description": "SMT-LIB 公式、限定理论、固定证明格式和独立检查器",
+  "output_description": "完整无 holes/未经许可 trust 步的 UNSAT 证明或可复现的检查器补丁",
+  "unit_of_work": "一个证明、一个重写规则或一个最小检查失败案例",
+  "verification_level": "A",
+  "acceptance_description": "独立 Alethe/其他指定检查器通过；禁止不支持步骤被默默跳过；错误案例进回归库",
+  "scope_limits": "并非所有 SMT 理论都有完整独立证明支持；独立检查器本身不自动等于已形式化证明正确",
+  "hardware": "普通 CPU；复杂公式可耗较多 RAM",
+  "cost_estimate": "低至中",
+  "sources": [
+    {
+      "title": "cvc5 Alethe output and support",
+      "url": "https://cvc5.github.io/docs-ci/docs-main/proofs/output_alethe.html",
+      "status": "活跃工具生态；具体任务由本站定义",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "cvc5 proof options",
+      "url": "https://cvc5.github.io/docs/latest/options.html",
+      "status": "活跃工具生态；具体任务由本站定义",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

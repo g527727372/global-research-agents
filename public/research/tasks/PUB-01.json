@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-01",
-  "title": "修复 Unicode 规范化、分词与双向排版的一致性缺陷",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "语言与语音",
-  "objective": "修复 Unicode 规范化、分词与双向排版的一致性缺陷",
-  "input_description": "锁定 Unicode 版本的官方测试数据、一个实现仓库、最小失败样例",
-  "output_description": "实现补丁、回归测试、与规范逐项对应的说明",
-  "unit_of_work": "一个算法实现中的一种失败模式；按版本和语言库分任务",
   "verification_level": "B",
-  "acceptance_description": "固定官方 conformance 测试的期望输出必须匹配，原测试全通过，新增随机/差分测试无回归；只验约定算法及版本，不宣称证明所有软件国际化正确。",
-  "scope_limits": "需锁定规范版本、实现承诺的 tailoring 和许可证；对真实字体显示效果的判断另设人工任务。",
-  "hardware": "普通 CPU；不需特殊设备",
-  "cost_estimate": "低：开发者电脑与模型额度",
+  "checked_at": "2026-11-29",
+  "first_batch": true,
+  "priority": 6,
+  "compute_class": "cpu",
+  "title": "Fix Unicode conformance defects",
+  "unit": "One algorithm, Unicode version and regression",
+  "input": "Official conformance data and a minimal failing input",
+  "output": "A patch, regression tests and specification references",
+  "verification": "Match pinned conformance outputs and rerun existing, randomized and differential tests.",
+  "limitations": "Pin tailoring and licenses. Algorithm conformance does not establish correct rendering in every font or application.",
+  "domain": "Language & speech",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Match pinned conformance outputs and rerun existing, randomized and differential tests.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Unicode UAX #44：官方算法测试数据",
       "url": "https://www.unicode.org/reports/tr44/",
-      "status": "官方现行规范及测试资源",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "www.unicode.org \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Unicode UAX #9：双向排版与一致性测试",
       "url": "https://unicode-org.github.io/unicode-reports/tr9/tr9.html",
-      "status": "官方现行规范",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "unicode-org.github.io \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

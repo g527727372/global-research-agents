@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-02",
+  "title": "基因组组装质量诊断与修正建议",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "生命科学与基因组",
+  "objective": "基因组组装质量诊断与修正建议",
+  "input_description": "公开原始reads、已有组装、辅助比对及指定疑似错拼接区域",
+  "output_description": "错误定位、证据轨迹、局部修正候选与可复现评估脚本",
+  "unit_of_work": "一个已组装物种的一处疑似错拼接或缺失区域",
+  "verification_level": "B",
+  "acceptance_description": "比较独立reads支持、组装一致性、重复区与单倍型一致性；部分检查可自动，最终组装由领域人员复核",
+  "scope_limits": "不能把跨区域读段依赖完全割裂；重复区和单倍型可能产生多个合理解。公开数据并不自动意味着允许重新分发未发表版本。",
+  "hardware": "CPU与较大内存/磁盘；从裁剪数据开始",
+  "cost_estimate": "中—高",
+  "sources": [
+    {
+      "title": "GenomeArk",
+      "url": "https://www.genomeark.org/",
+      "status": "开放数据工作区，最终组装由专家整理后入库",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

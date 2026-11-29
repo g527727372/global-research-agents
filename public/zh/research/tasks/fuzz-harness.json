@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "fuzz-harness",
+  "title": "为开源解析库增加有效 fuzz harness 或种子集",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "软件与数据库",
+  "objective": "为开源解析库增加有效 fuzz harness 或种子集",
+  "input_description": "授权库版本、目标 API、构建模板、现有覆盖率",
+  "output_description": "harness、种子/字典、构建配置、覆盖率对照",
+  "unit_of_work": "一个 API 或输入格式的一个 harness",
+  "verification_level": "B",
+  "acceptance_description": "构建与 smoke test；固定资源预算下提升有效覆盖率；避免 harness 自身错误并可重放发现",
+  "scope_limits": "只测试授权代码；OSS-Fuzz 接入要求维护者联系方式与项目资格；发现结果按项目披露流程处理",
+  "hardware": "CPU + 容器，构建镜像可占较多磁盘",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "OSS-Fuzz new project guide",
+      "url": "https://google.github.io/oss-fuzz/getting-started/new-project-guide/",
+      "status": "活跃持续测试平台；非任意仓库都能直接接入",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "OSS-Fuzz accepting projects",
+      "url": "https://google.github.io/oss-fuzz/getting-started/accepting-new-projects/",
+      "status": "活跃持续测试平台；非任意仓库都能直接接入",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

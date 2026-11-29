@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "robot-controller",
+  "title": "控制器在扰动与参数变化下的鲁棒性测试",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "机器人与控制",
+  "objective": "控制器在扰动与参数变化下的鲁棒性测试",
+  "input_description": "动力学模型、控制目标、扰动分布与固定评测预算",
+  "output_description": "控制器补丁、失败反例和批量评测脚本",
+  "unit_of_work": "一个控制器 × 一个参数范围",
+  "verification_level": "B",
+  "acceptance_description": "组织方留出参数与随机种子，报告成功率、约束违例、控制代价；若交付数学稳定性证书则另走形式验证。",
+  "scope_limits": "统计鲁棒性不等于全状态稳定性证明。",
+  "hardware": "CPU，可选 GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "MuJoCo documentation",
+      "url": "https://mujoco.readthedocs.io/",
+      "status": "仿真工具与文档",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

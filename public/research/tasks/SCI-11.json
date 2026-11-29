@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "SCI-11",
-  "title": "粒子物理公开数据分析重现与提速",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "物理与天文",
-  "objective": "粒子物理公开数据分析重现与提速",
-  "input_description": "固定CMS公开skim数据、官方选择规则及参考直方图/事件计数",
-  "output_description": "独立实现、cutflow、统计图数据及性能报告",
-  "unit_of_work": "一个衰变通道的一段选择流程或一张图的可复现实现",
   "verification_level": "B",
-  "acceptance_description": "固定输入下核对各级事件计数、质量分布与误差容差；符合选择语义后才比较耗时/内存",
-  "scope_limits": "任务是已发表分析流程的重现/优化；不能描述成重新发现或证明新粒子。统计显著性与物理结论由专家审核。",
-  "hardware": "官方ROOT快速示例的数据仅51MB，CPU可做；全量规模另设",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": true,
+  "priority": 10,
+  "compute_class": "cpu",
+  "title": "Reproduce and accelerate open particle-physics analyses",
+  "unit": "One analysis selection and reference plot",
+  "input": "Fixed CMS skim data, official selections and reference counts",
+  "output": "An implementation, cutflow, histogram data and performance report",
+  "verification": "Match event counts and distributions within fixed tolerances before comparing runtime and memory.",
+  "limitations": "This reproduces a published analysis; it does not discover a new particle. Physics and significance claims need expert review.",
+  "domain": "Physics & astronomy",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Match event counts and distributions within fixed tolerances before comparing runtime and memory.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "ROOT官方NanoAOD Higgs分析教程",
       "url": "https://root.cern.ch/doc/master/df103__NanoAODHiggsAnalysis_8C.html",
-      "status": "可用精简数据的开放分析示例",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "root.cern.ch \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "CERN官方Higgs四轻子分析记录",
       "url": "https://opendata.cern.ch/record/5500",
-      "status": "公开分析工作流与证据边界",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "opendata.cern.ch \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

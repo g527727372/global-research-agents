@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-15",
+  "title": "修复开源字体的技术质量与字形覆盖缺陷",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "文献与数字文化",
+  "objective": "修复开源字体的技术质量与字形覆盖缺陷",
+  "input_description": "授权字体源文件、FontBakery报告、明确字符覆盖和OpenType行为要求",
+  "output_description": "源文件补丁、可复现字体构建、测试报告和渲染对照",
+  "unit_of_work": "一个字体家族的一类metadata、编码映射、度量或字形行为问题",
+  "verification_level": "C",
+  "acceptance_description": "FontBakery指定检查、构建重现与既有文本整形回归可自动运行；笔形质量、排版可读性和语言书写习惯需设计者/母语读者审核。",
+  "scope_limits": "A类可另拆仅metadata/编码表的确定性修复；不能凭全绿质量检查宣称字体视觉设计完成。",
+  "hardware": "普通CPU；可用中心渲染环境",
+  "cost_estimate": "低至中；需要字体设计审阅",
+  "sources": [
+    {
+      "title": "FontBakery 官方仓库",
+      "url": "https://github.com/fonttools/fontbakery",
+      "status": "现有开源字体质量工具",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "FontBakery CLI Usage",
+      "url": "https://github.com/fonttools/fontbakery/blob/main/docs/source/user/USAGE.md",
+      "status": "官方命令行及JSON报告指南",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

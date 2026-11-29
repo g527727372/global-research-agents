@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "python-bugfix",
-  "title": "修复一个可重现缺陷并补最小回归测试",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "软件与数据库",
-  "objective": "修复一个可重现缺陷并补最小回归测试",
-  "input_description": "固定仓库 commit、已确认问题、可复现输入和行为约定",
-  "output_description": "小范围补丁、先失败后通过的测试和解释",
-  "unit_of_work": "一个单独 issue，不把多个功能混进同一任务",
+  "checked_at": "2026-11-29",
   "verification_level": "B",
-  "acceptance_description": "隐藏回归测试、全相关测试、兼容性检查，再由维护者审阅语义",
-  "scope_limits": "遵守上游 AI 政策；提交者必须理解改动，CI 通过不保证上游接收",
-  "hardware": "普通 CPU，部分平台兼容测试需对应系统",
-  "cost_estimate": "低至中",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Fix a reproducible open-source software defect",
+  "unit": "One confirmed issue and minimal regression",
+  "input": "Pinned repository, failing input and expected behavior",
+  "output": "A focused patch, failing-then-passing test and explanation",
+  "verification": "Run hidden and relevant regression tests, compatibility checks and maintainer semantic review.",
+  "limitations": "Follow upstream AI policies. Contributors must understand the change; passing CI does not imply acceptance.",
+  "domain": "Software & databases",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Run hidden and relevant regression tests, compatibility checks and maintainer semantic review.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Python developer getting started",
       "url": "https://devguide.python.org/getting-started/",
-      "status": "活跃贡献生态；不能把所有公开 issue 视为自动授予的任务",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Python developer getting started",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Python AI tools guidelines",
       "url": "https://github.com/python/devguide/blob/main/getting-started/ai-tools.rst",
-      "status": "活跃贡献生态；不能把所有公开 issue 视为自动授予的任务",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Python AI tools guidelines",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "sat-certificate",
-  "title": "解 SAT 实例并提交独立可检验证书",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "数学与逻辑",
-  "objective": "解 SAT 实例并提交独立可检验证书",
-  "input_description": "DIMACS CNF、时间/内存上限、允许的证明格式",
-  "output_description": "满足赋值，或 UNSAT 证明；求解器/搜索代码及运行日志",
-  "unit_of_work": "一个 CNF 实例或一个固定问题族的求解器改进",
+  "checked_at": "2026-11-29",
   "verification_level": "A",
-  "acceptance_description": "SAT 赋值逐子句验真；UNSAT 经固定的 LRAT/GRAT/VeriPB 等独立检查链；统一硬件评分",
-  "scope_limits": "求解可能远比验证昂贵；必须计入证明生成和检查预算；允许 unknown 而不伪报成功",
-  "hardware": "CPU；小实例普通电脑，难实例可需 64GB+ RAM",
-  "cost_estimate": "低至高，可按任务限制",
+  "first_batch": true,
+  "priority": 1,
+  "compute_class": "cpu",
+  "title": "Solve SAT instances with independently checkable certificates",
+  "unit": "One CNF instance or solver component",
+  "input": "DIMACS CNF, proof format and resource limits",
+  "output": "A satisfying assignment or UNSAT proof, solver code and logs",
+  "verification": "Check every clause or verify a complete proof with the pinned independent checker.",
+  "limitations": "Count proof generation and checking costs. Unknown and timeout are not success. The cited 2026 competition has ended.",
+  "domain": "Mathematics & logic",
+  "hardware": "CPU; difficult instances may need 64 GB+ RAM.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Check every clause or verify a complete proof with the pinned independent checker.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "SAT Competition 2026",
       "url": "https://satcompetition.github.io/2026/",
-      "status": "2026 赛季已结束；规则和历史基准可复用，官方已设 AI-generated / AI-tuned 子赛道",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "SAT Competition 2026",
+      "status": "Historical competition reference; the cited event has ended. Rules and benchmarks may inform new research."
     },
     {
-      "title": "SAT / UNSAT outputs and certificate checkers",
       "url": "https://satcompetition.github.io/2026/output.html",
-      "status": "2026 赛季已结束；规则和历史基准可复用，官方已设 AI-generated / AI-tuned 子赛道",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "SAT / UNSAT outputs and certificate checkers",
+      "status": "Historical competition reference; the cited event has ended. Rules and benchmarks may inform new research."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

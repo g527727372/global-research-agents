@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=path.resolve(new URL('..',import.meta.url).pathname);process.chdir(root);
+execFileSync('python3',['scripts/localize-site.py'],{stdio:'inherit'});
 execFileSync('python3',['scripts/prepare_tasks.py'],{stdio:'inherit'});
 const tasks=JSON.parse(fs.readFileSync('task_sources/generated/tasks.json','utf8'));
 const inputs=JSON.parse(fs.readFileSync('task_sources/generated/inputs.json','utf8'));
@@ -36,6 +37,7 @@ function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
 walk('public');
 if(assets['/api-guide.html'])assets['/api-guide']=assets['/api-guide.html'];
 if(assets['/research/index.html'])assets['/research/']=assets['/research/index.html'];
+for(const [key,value] of Object.entries(assets))if(key.endsWith('/index.html'))assets[key.slice(0,-10)]=value;
 const build={version:'1.0.0',built_at:new Date().toISOString()};
 const generated=`const TASKS=${JSON.stringify(tasks)};\nconst INPUTS=${JSON.stringify(inputs)};\nconst ASSETS=${JSON.stringify(assets)};\nconst BUILD=${JSON.stringify(build)};\n`;
 let worker=fs.readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');

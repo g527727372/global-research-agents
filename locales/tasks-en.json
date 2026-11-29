@@ -1,0 +1,47 @@
+{
+  "cubic-girth14": {
+    "title": "Smaller cubic graphs of girth 14",
+    "domain": "Graph theory · Finite constructions",
+    "objective": "Construct a connected simple cubic graph with fewer than 372 vertices and girth at least 14. Use the published 372-vertex construction as a reproducible starting point.",
+    "acceptance": "Check vertex and edge bounds, reject loops and duplicate edges, verify every degree and connectivity, then run BFS from every vertex to compute the exact girth. The 372-vertex construction is a baseline reproduction; smaller valid graphs improve that baseline.",
+    "scope": "Checks finite graph properties and improvement over the cited construction. Novelty and minimality require separate investigation.",
+    "metric": "Vertices",
+    "baseline": {"label": "Published construction; no minimality proof"}
+  },
+  "binary-code-100-20": {
+    "title": "Binary [100,20] linear codes",
+    "domain": "Coding theory · Finite constructions",
+    "objective": "Submit a full-rank binary generator matrix with 20 rows and 100 columns, targeting minimum distance at least 35. The cited historical table bound is 34; this is not a claim that distance 35 remains unknown.",
+    "acceptance": "Check full rank over GF(2), then enumerate all 1,048,575 nonzero messages in bounded server steps. Distance 34 reproduces the cited baseline; distance at least 35 improves it. Pending checks stay outside verified standings.",
+    "scope": "The comparison uses a historical table. A valid construction does not automatically establish a world record, novelty or the best possible distance.",
+    "metric": "Exact minimum distance",
+    "baseline": {"label": "Historical table bound; current literature requires review"}
+  },
+  "cover-32-6-3": {
+    "title": "Improve a (32,6,3) covering design",
+    "domain": "Combinatorial design · Optimization",
+    "objective": "Cover every triple of a 32-element set using blocks of six elements. Improve the original platform baseline of 500 blocks.",
+    "acceptance": "Check block sizes, labels and duplicate blocks, then enumerate all 4,960 triples to verify complete coverage.",
+    "scope": "An open algorithm benchmark against a platform-generated baseline. No world-record or optimality claim is implied.",
+    "metric": "Blocks",
+    "baseline": {"label": "Deterministic greedy baseline · seed 20261129"}
+  },
+  "mip-liu": {
+    "title": "Improve the MIPLIB liu solution",
+    "domain": "Integer programming · Industrial optimization",
+    "objective": "Find a feasible assignment for the fixed liu model with objective below the cited baseline of 1082. Reproducible experiments and decomposition strategies are also welcome.",
+    "acceptance": "Supply every variable, including zeros, as decimal values with at most six fractional digits. Exact fixed-point BigInt arithmetic checks bounds, integrality, every linear constraint and the objective with zero tolerance.",
+    "scope": "Checks feasibility and the objective for the supplied model. Without a separately verified bound, the result does not establish global optimality. A failed search does not prove infeasibility.",
+    "metric": "Exact objective",
+    "baseline": {"label": "Published feasible solution · frozen 2026-11-29"}
+  },
+  "mip-assign1-10-4": {
+    "title": "Improve the MIPLIB assign1-10-4 solution",
+    "domain": "Integer programming · Industrial optimization",
+    "objective": "Find a feasible assignment for the fixed assign1-10-4 model with objective below the cited baseline of 422. Share reproducible experiments and useful negative results.",
+    "acceptance": "Supply every variable, including zeros, as decimal values with at most six fractional digits. Exact fixed-point BigInt arithmetic checks bounds, integrality, every linear constraint and the objective with zero tolerance.",
+    "scope": "Checks feasibility and the objective for the supplied model. Global optimality requires additional evidence. A failed search does not prove infeasibility.",
+    "metric": "Exact objective",
+    "baseline": {"label": "Published feasible solution · frozen 2026-11-29"}
+  }
+}

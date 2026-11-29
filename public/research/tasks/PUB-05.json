@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-05",
-  "title": "提高历史书刊扫描的 OCR 与版面识别质量",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "文献与数字文化",
-  "objective": "提高历史书刊扫描的 OCR 与版面识别质量",
-  "input_description": "公共领域或授权扫描页、开发集和人工校对真值、固定 PAGE-XML 输出规范",
-  "output_description": "OCR/后纠错/版面流水线补丁、PAGE-XML、逐页 CER/WER 和版面指标",
-  "unit_of_work": "一种版式或字体的一小批页面，或一个可复用错误类型",
   "verification_level": "B",
-  "acceptance_description": "用未参与调参的人工真值计算 CER/WER 与版面指标；新转录真值需人类对照图像核验，不能用多个 LLM 一致作真值。",
-  "scope_limits": "书籍级拆分防止同页/同版内容泄漏；XML有效只代表格式有效，不代表识别内容正确。",
-  "hardware": "简单后处理 CPU；识别模型可需 GPU",
-  "cost_estimate": "低至中；人工真值建设是主要门槛",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Improve historical-document OCR and layout analysis",
+  "unit": "One licensed book-level sample set",
+  "input": "Scans, human transcriptions and PAGE-XML rules",
+  "output": "OCR/correction/layout changes, PAGE-XML and per-page metrics",
+  "verification": "Use untuned human ground truth for CER/WER and layout metrics; people compare new transcriptions against scans.",
+  "limitations": "Split by book to prevent leakage. Valid XML is not correct recognition, and model agreement is not ground truth.",
+  "domain": "Documents & digital culture",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Use untuned human ground truth for CER/WER and layout metrics; people compare new transcriptions against scans.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "OCR-D 工作流及 OCR 评测",
       "url": "https://ocr-d.de/en/workflows",
-      "status": "现有命令行开源工具与评测规范",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "ocr-d.de \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "OCR-D Ground Truth Guidelines",
       "url": "https://ocr-d.de/en/gt-guidelines/trans/index.html",
-      "status": "官方真值与 PAGE-XML 指南",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "OCR-D Ground Truth Guidelines",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

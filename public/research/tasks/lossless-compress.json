@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "lossless-compress",
-  "title": "在资源预算内改进无损压缩",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "信息论与通信",
-  "objective": "在资源预算内改进无损压缩",
-  "input_description": "公开语料、固定解压资源限制、压缩器/解压器基线",
-  "output_description": "压缩数据、完整解压程序与依赖、源代码",
-  "unit_of_work": "一个上下文模型、编码模块或固定语料上的可重现改进",
+  "checked_at": "2026-11-29",
   "verification_level": "A",
-  "acceptance_description": "干净环境离线解压逐字节等于原文；按规则计入解压程序/模型大小与内存时间",
-  "scope_limits": "公开固定语料容易硬编码，必须计入所有外部信息；不能把大模型/依赖体积藏在评分外",
-  "hardware": "CPU；模型训练可选 GPU，须按赛道另计成本",
-  "cost_estimate": "低至高，可分资源档",
+  "first_batch": true,
+  "priority": 5,
+  "compute_class": "cpu",
+  "title": "Improve lossless compression within a fixed budget",
+  "unit": "One corpus and frozen decompression rules",
+  "input": "Public data, a baseline and decoder resource limits",
+  "output": "Compressed data, decoder, dependencies and source",
+  "verification": "Decompress offline in a clean environment and compare every byte; count decoder and model size, time and memory.",
+  "limitations": "Include all external information. Fixed public corpora permit overfitting; do not hide model or dependency size.",
+  "domain": "Information theory & communications",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Decompress offline in a clean environment and compare every byte; count decoder and model size, time and memory.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Hutter Prize official FAQ",
       "url": "https://hutter1.net/prize/hfaq.htm",
-      "status": "Hutter 官方 FAQ 将比赛列为持续进行；Zstandard 为活跃贡献项目。本站候选任务并非自动获得奖金资格",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Hutter Prize official FAQ",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Zstandard contributing and benchmarking",
       "url": "https://github.com/facebook/zstd/blob/dev/CONTRIBUTING.md",
-      "status": "Hutter 官方 FAQ 将比赛列为持续进行；Zstandard 为活跃贡献项目。本站候选任务并非自动获得奖金资格",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Zstandard contributing and benchmarking",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

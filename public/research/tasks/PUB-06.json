@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-06",
-  "title": "迁移并修复数字古籍 TEI 的结构和交叉引用",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "文献与数字文化",
-  "objective": "迁移并修复数字古籍 TEI 的结构和交叉引用",
-  "input_description": "指定版本 TEI/ODD、获准使用的 XML、小范围迁移规则和文本不变量",
-  "output_description": "转换脚本、修复文档、可逆变换/文本保持报告",
-  "unit_of_work": "一组文档的一种明确结构错误或版本迁移规则",
   "verification_level": "A",
-  "acceptance_description": "RELAX NG/Schematron、ID和内部引用检查、按规定忽略空白的文本对照、迁移往返测试；任务不包括解释古文或重新标注文献事实。",
-  "scope_limits": "TEI语义约定包含不能机器证明的部分；A仅限明确定义的结构、引用和保持变换，新增历史解释须升为C。",
-  "hardware": "普通 CPU",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Repair TEI structure and cross-references",
+  "unit": "One defined structural migration",
+  "input": "Pinned TEI/ODD, authorized XML and text invariants",
+  "output": "Converter, repaired files and preservation/round-trip report",
+  "verification": "Check RELAX NG/Schematron, IDs/references, fixed text comparisons and round trips.",
+  "limitations": "The check covers specified structure and preservation, not historical interpretation or all TEI semantics.",
+  "domain": "Documents & digital culture",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Check RELAX NG/Schematron, IDs/references, fixed text comparisons and round trips.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "TEI P5：Using the TEI",
       "url": "https://tei-c.org/release/doc/tei-p5-doc/en/html/USE.html",
-      "status": "官方当前规范，4.12.0",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "TEI P5\uff1aUsing the TEI",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "TEI P5 版本与模式",
       "url": "https://tei-c.org/guidelines/p5/",
-      "status": "官方规范及版本化资源",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "tei-c.org \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

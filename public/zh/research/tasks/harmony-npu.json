@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "harmony-npu",
+  "title": "鸿蒙麒麟 NPU 自定义算子优化",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "GPU / NPU 与计算优化",
+  "objective": "鸿蒙麒麟 NPU 自定义算子优化",
+  "input_description": "固定鸿蒙设备与版本、AscendC 工程、算子语义、shape/dtype 和误差门槛",
+  "output_description": "自定义算子源码、tiling 配置和功能测试",
+  "unit_of_work": "一个算子 × 一个芯片 × 一组尺寸",
+  "verification_level": "B",
+  "acceptance_description": "独立参考比对；组织方在同机热状态受控条件下复测时间、内存与端到端调用开销。",
+  "scope_limits": "先确认目标设备自定义算子部署链路；算子级 CAModel 仿真不能替代真机最终测速。",
+  "hardware": "指定麒麟 NPU 真机",
+  "cost_estimate": "中；需组织方设备池",
+  "sources": [
+    {
+      "title": "HarmonyOS CANN Kit",
+      "url": "https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/cannkit-introduction",
+      "status": "官方接口与工具链",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "CAModel simulator",
+      "url": "https://developer.huawei.com/consumer/cn/doc/harmonyOS-guides/cannkit-simulator-performance-simulation/",
+      "status": "官方算子仿真文档",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

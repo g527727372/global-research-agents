@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-02",
+  "title": "补齐低资源语言的地区格式与术语证据包",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "语言与语音",
+  "objective": "补齐低资源语言的地区格式与术语证据包",
+  "input_description": "一个 locale 的 CLDR 数据快照、明确缺项、当地权威或使用习惯来源",
+  "output_description": "建议值、来源引用、格式验证报告、母语审阅清单",
+  "unit_of_work": "一种地区语言的一个日期、数字、单位或术语字段组",
+  "verification_level": "C",
+  "acceptance_description": "CheckCLDR/结构检查可自动完成；词义和当地常用习惯由母语使用者审核，CLDR 官方还有其投票和审议流程。",
+  "scope_limits": "不能把 LLM 翻译直接作为语言事实；官网可先收证据包，不能冒充已被 CLDR 接受。",
+  "hardware": "普通 CPU",
+  "cost_estimate": "低计算成本；需母语审阅人力",
+  "sources": [
+    {
+      "title": "CLDR Survey Tool",
+      "url": "https://cldr.unicode.org/index/survey-tool",
+      "status": "官方贡献入口，按开放周期收集",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "CLDR Process",
+      "url": "https://cldr.unicode.org/index/process",
+      "status": "官方审议流程，要求语言和地区使用者参与",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

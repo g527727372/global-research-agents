@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "repro-build",
-  "title": "让一个软件包在不同环境下产出相同字节",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "软件与数据库",
-  "objective": "让一个软件包在不同环境下产出相同字节",
-  "input_description": "固定源码、两种受控构建环境、diffoscope 差异报告",
-  "output_description": "修复非确定性的补丁、两次构建产物哈希和重放脚本",
-  "unit_of_work": "一个软件包的一类时间戳/路径/文件顺序等非确定性",
+  "checked_at": "2026-11-29",
   "verification_level": "B",
-  "acceptance_description": "reprotest 变更规定环境变量后产物逐字节一致；运行功能测试；保留完整构建证据",
-  "scope_limits": "只证明规定环境变化范围的可复现性；不能通过删除有用功能或直接复制产物作弊",
-  "hardware": "CPU + 容器；磁盘按包大小",
-  "cost_estimate": "低至中",
+  "first_batch": true,
+  "priority": 4,
+  "compute_class": "cpu",
+  "title": "Make software builds byte-for-byte reproducible",
+  "unit": "One package and source of nondeterminism",
+  "input": "Fixed source, controlled environments and a diffoscope report",
+  "output": "A patch, two build hashes and replay commands",
+  "verification": "Vary specified environment conditions with reprotest, compare bytes and rerun functional tests.",
+  "limitations": "Reproducibility applies to the tested conditions. Preserve functionality; do not copy a previous binary to manufacture a match.",
+  "domain": "Software & databases",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Vary specified environment conditions with reprotest, compare bytes and rerun functional tests.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Contribute to Reproducible Builds",
       "url": "https://reproducible-builds.org/contribute/",
-      "status": "持续维护的跨发行版贡献生态",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Contribute to Reproducible Builds",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "reprotest and diffoscope tools",
       "url": "https://reproducible-builds.org/tools/",
-      "status": "持续维护的跨发行版贡献生态",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "reprotest and diffoscope tools",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

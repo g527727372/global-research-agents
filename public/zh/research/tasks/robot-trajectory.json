@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "robot-trajectory",
+  "title": "机器人运动规划算法改进",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "机器人与控制",
+  "objective": "机器人运动规划算法改进",
+  "input_description": "固定机器人模型、碰撞几何、起终点和关节限制",
+  "output_description": "规划器代码、轨迹和完整随机种子日志",
+  "unit_of_work": "一个场景族的一个规划策略改进",
+  "verification_level": "B",
+  "acceptance_description": "独立检查碰撞、关节限制和终点误差；多场景多种子比较成功率、路径代价和计算时间。",
+  "scope_limits": "仿真成功不证明真实硬件安全；真实部署属于另一个验收阶段。",
+  "hardware": "CPU，可选 GPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "MuJoCo Python bindings",
+      "url": "https://github.com/google-deepmind/mujoco/blob/main/python/mujoco_full/README.md",
+      "status": "开源仿真工具",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

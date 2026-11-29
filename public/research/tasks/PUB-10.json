@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-10",
-  "title": "把开放公共数据整理为可验证的数据包",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "开放数据与公共服务",
-  "objective": "把开放公共数据整理为可验证的数据包",
-  "input_description": "授权CSV/JSON原始快照、给定Table Schema、明确单位和缺失值映射规则",
-  "output_description": "可重跑清洗脚本、Data Package元数据、规范化数据、逐行变更溯源",
-  "unit_of_work": "一个数据集的一类已定义编码、日期、单位、主外键或打包问题",
   "verification_level": "A",
-  "acceptance_description": "Schema和主外键验证、转换规则与已给金标准逐项比较、行数和数值守恒/回算不变量；不能删除难处理行或编造缺失事实。",
-  "scope_limits": "A只覆盖已指定的确定性转换；若需判断现实数据哪一项是真的，须另设C级审阅。",
-  "hardware": "普通CPU；大表可在中心评测机处理",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": true,
+  "priority": 7,
+  "compute_class": "cpu",
+  "title": "Turn open public data into a verifiable data package",
+  "unit": "One snapshot and deterministic conversion",
+  "input": "Licensed CSV or JSON, schema, units and missing-value rules",
+  "output": "A repeatable converter, metadata, normalized data and row provenance",
+  "verification": "Validate schemas and keys, compare fixed golden cases and check row/value preservation.",
+  "limitations": "Do not delete difficult rows or invent missing facts. Ambiguous real-world facts need expert review.",
+  "domain": "Open data & public services",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Validate schemas and keys, compare fixed golden cases and check row/value preservation.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Frictionless：Validating Data",
       "url": "https://framework.frictionlessdata.io/docs/guides/validating-data.html",
-      "status": "现有命令行与Python验证工具",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Frictionless\uff1aValidating Data",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Table Schema",
       "url": "https://specs.frictionlessdata.io/table-schema/",
-      "status": "官方数据规范，任务须固定采用版本",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Table Schema",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

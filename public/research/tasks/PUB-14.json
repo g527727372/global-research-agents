@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "PUB-14",
-  "title": "为编程教育练习生成跨语言一致的测试与参考实现",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "无障碍与教育",
-  "objective": "为编程教育练习生成跨语言一致的测试与参考实现",
-  "input_description": "一个练习的canonical-data.json、选定语言框架、公开接口和固定参考输出",
-  "output_description": "测试生成器/测试文件、参考解、故意错误实现及检出报告",
-  "unit_of_work": "一道练习的一种语言实现或一种测试缺口",
   "verification_level": "B",
-  "acceptance_description": "生成用例按UUID与标准输入输出一一对应；参考解通过、指定错误变体失败、生成结果可重复。教学表述和课程适配仍由维护者审阅。",
-  "scope_limits": "公开样例全通过不证明任意实现全输入正确；任务限定标准用例映射及指定错误检出，不能修改预期答案来凑通过。上游接受仍由维护者决定。",
-  "hardware": "普通CPU及目标语言运行时",
-  "cost_estimate": "低",
+  "checked_at": "2026-11-29",
+  "first_batch": true,
+  "priority": 9,
+  "compute_class": "cpu",
+  "title": "Generate consistent programming exercise tests across languages",
+  "unit": "One exercise and language framework",
+  "input": "Canonical cases, public interfaces and reference outputs",
+  "output": "Generated tests, reference solutions and faulty variants",
+  "verification": "Preserve case IDs and expected outputs; reference solutions pass and specified faulty variants fail reproducibly.",
+  "limitations": "Samples do not prove arbitrary implementations correct. Do not change expected answers to pass; upstream acceptance requires review.",
+  "domain": "Accessibility & education",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Preserve case IDs and expected outputs; reference solutions pass and specified faulty variants fail reproducibly.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Suggested pilot; release conditions still need to be prepared.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Exercism Problem Specifications",
       "url": "https://github.com/exercism/problem-specifications",
-      "status": "现有开源练习规格与标准测试数据，合并需审阅",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Exercism Problem Specifications",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Exercism Test Generators",
       "url": "https://exercism.org/docs/building/tooling/test-generators.md",
-      "status": "官方测试生成器开发指南",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Exercism Test Generators",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "eda-equivalence",
+  "title": "数字电路等价实现与反例修复",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "芯片与电路",
+  "objective": "数字电路等价实现与反例修复",
+  "input_description": "原始 RTL、允许修改的模块、形式化假设与时钟复位规范",
+  "output_description": "优化后的 Verilog/SystemVerilog 与等价检查记录",
+  "unit_of_work": "一个电路模块或一个失败的等价分区",
+  "verification_level": "A",
+  "acceptance_description": "组织方固定约束后独立运行形式化等价检查；UNKNOWN、超时和仅有界通过不算完整证明；检查假设是否使结论空洞成立。",
+  "scope_limits": "结论只覆盖所声明的数字模型与假设；不得修改组织方断言来通过。",
+  "hardware": "CPU",
+  "cost_estimate": "低至中",
+  "sources": [
+    {
+      "title": "YosysHQ SBY reference",
+      "url": "https://github.com/YosysHQ/sby/blob/main/docs/source/reference.rst",
+      "status": "工具与验证规范",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

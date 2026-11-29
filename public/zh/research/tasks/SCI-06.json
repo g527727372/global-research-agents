@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "SCI-06",
+  "title": "分子力场基准误差分析与回归测试",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "化学与材料",
+  "objective": "分子力场基准误差分析与回归测试",
+  "input_description": "公开且固定的分子构象、量子化学参考结果与现有力场版本",
+  "output_description": "能量/几何误差报告、可复现脚本、最小回归案例",
+  "unit_of_work": "一个已有力场版本×一个冻结分子子集×一类误差指标",
+  "verification_level": "B",
+  "acceptance_description": "按固定参考计算几何/相对能量误差，交叉验证数据与参数不重叠，测试脚本与独立实现一致；参数改进需更广泛验证",
+  "scope_limits": "只做已有良性分子数据的数值评估，不将任务扩展到危险分子设计；通过计算基准不等于实验性质成立。上游AI政策要求人类负责。",
+  "hardware": "CPU，较大批次可集群；首批使用已有参考结果避免重新QM计算",
+  "cost_estimate": "低—中",
+  "sources": [
+    {
+      "title": "OpenFF公开数据",
+      "url": "https://openforcefield.org/data/",
+      "status": "公开数据及计算来源",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "OpenFF软件生态",
+      "url": "https://openforcefield.org/software/",
+      "status": "开放力场拟合与基准工具",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

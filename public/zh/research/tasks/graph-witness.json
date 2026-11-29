@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "graph-witness",
+  "title": "搜索满足精确条件的图或猜想反例",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "数学与逻辑",
+  "objective": "搜索满足精确条件的图或猜想反例",
+  "input_description": "顶点数/度/围长等可计算约束，或固定猜想及检查脚本",
+  "output_description": "边表/邻接矩阵、生成器、各项性质的独立检查结果",
+  "unit_of_work": "一组参数的一个候选图；必要时把搜索空间拆为有记录的分片",
+  "verification_level": "A",
+  "acceptance_description": "独立重算所有图性质；图同构去重；如涉及昂贵负性质需额外可核验证书",
+  "scope_limits": "反例与穷举无解证明不同；搜索失败不算不存在；先用规模可核验任务",
+  "hardware": "普通 CPU 可起步，搜索可能需集群；证据通常很小",
+  "cost_estimate": "低至高，可设置搜索限额",
+  "sources": [
+    {
+      "title": "House of Graphs database and contribution description",
+      "url": "https://houseofgraphs.org/",
+      "status": "持续运营的图数据库，允许注册用户贡献图；不等于现成开放悬赏",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "House of Graphs 2.0 paper",
+      "url": "https://arxiv.org/abs/2210.17253",
+      "status": "持续运营的图数据库，允许注册用户贡献图；不等于现成开放悬赏",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

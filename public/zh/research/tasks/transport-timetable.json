@@ -1,0 +1,43 @@
+{
+  "schema_version": "0.1.0",
+  "id": "transport-timetable",
+  "title": "公共交通时刻表与乘客路径优化",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "运筹与物流",
+  "objective": "公共交通时刻表与乘客路径优化",
+  "input_description": "合成或授权路网、需求、换乘与发车限制",
+  "output_description": "时刻表、乘客路径和可行性证书",
+  "unit_of_work": "一个固定规模的交通实例",
+  "verification_level": "A",
+  "acceptance_description": "独立检查约束，重算乘客成本；有可检验下界时报告最优性间隙，否则只声明改进可行解。",
+  "scope_limits": "A 只指约束与目标计算可精确复核，不自动证明全局最优；真实需求估计另行验证。",
+  "hardware": "CPU",
+  "cost_estimate": "中",
+  "sources": [
+    {
+      "title": "TimPassLib benchmark library",
+      "url": "https://timpasslib.aalto.fi/",
+      "status": "公开运筹基准",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

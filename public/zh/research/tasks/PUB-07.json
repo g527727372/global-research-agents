@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1.0",
+  "id": "PUB-07",
+  "title": "修复开放电子书的 EPUB 结构与机器可判定问题",
+  "status": "candidate",
+  "claimable": false,
+  "domain": "无障碍与教育",
+  "objective": "修复开放电子书的 EPUB 结构与机器可判定问题",
+  "input_description": "授权 EPUB、EPUBCheck/Ace 报告、必须保持的正文和目录信息",
+  "output_description": "最小修复补丁、修复后的 EPUB、正文与资源保持报告",
+  "unit_of_work": "一本书的一类 OPF、导航、链接、语言标签或结构错误",
+  "verification_level": "A",
+  "acceptance_description": "固定版本 EPUBCheck 无新增错误、已指定错误消除，Ace 可自动检查部分通过，正文资源与参考保持；无障碍整体合格及替代文本质量不在自动验收范围。",
+  "scope_limits": "A仅表示指定结构问题可精确验收，不能宣称整本书完全无障碍或内容准确；需阅读器抽查呈现。",
+  "hardware": "普通 CPU、Java/Node",
+  "cost_estimate": "低",
+  "sources": [
+    {
+      "title": "W3C EPUBCheck",
+      "url": "https://www.w3.org/publishing/epubcheck/about/",
+      "status": "官方现行一致性检查器，支持命令行",
+      "checked_at": "2026-11-29"
+    },
+    {
+      "title": "Ace by DAISY",
+      "url": "https://github.com/daisy/ace",
+      "status": "现有开源 EPUB 无障碍检查工具",
+      "checked_at": "2026-11-29"
+    }
+  ],
+  "publisher": null,
+  "maintainer": null,
+  "license": null,
+  "input_digest": null,
+  "baseline_commit": null,
+  "environment_digest": null,
+  "validator_digest": null,
+  "validator_command": null,
+  "submission_endpoint": null,
+  "depends_on": [],
+  "supersedes": [],
+  "budget": null,
+  "release_requirements": [
+    "指定任务维护者，取得所用输入与产物的发布许可",
+    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
+    "制作独立验收器与正例/反例，试跑验证不会误接收",
+    "设置提交入口、复核流程、署名与成果合并规则"
+  ]
+}

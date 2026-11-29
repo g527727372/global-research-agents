@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "SCI-12",
-  "title": "天气预报模型评测与数据适配组件",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "气候环境与能源",
-  "objective": "天气预报模型评测与数据适配组件",
-  "input_description": "固定区域/时段的预报、ERA5或观测参考、变量与网格定义",
-  "output_description": "数据适配器、统一评分、缺失与单位校验报告",
-  "unit_of_work": "一个模型/一种观测源×一个变量×固定时空切片",
   "verification_level": "B",
-  "acceptance_description": "以WeatherBench-X接口重算RMSE/概率指标，按时间、区域、提前量分层；独立参考脚本核对单位、插值、时间对齐",
-  "scope_limits": "不能用历史评测成绩保证未来预报；时间对齐、再分析与真实观测区别、极端天气性能须明确。",
-  "hardware": "小切片CPU；全球高分辨率评估存储/带宽/计算较高",
-  "cost_estimate": "低—中",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Build weather-evaluation and data-adapter components",
+  "unit": "One region, period and forecast variable",
+  "input": "Forecasts, ERA5/observations, grids and definitions",
+  "output": "Adapters, scores, unit/missing-data checks",
+  "verification": "Recompute WeatherBench-X metrics by time, region and lead time; independently check units, interpolation and alignment.",
+  "limitations": "Past scores do not guarantee future forecasts. Distinguish reanalysis from observations and report extremes separately.",
+  "domain": "Climate, environment & energy",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Recompute WeatherBench-X metrics by time, region and lead time; independently check units, interpolation and alignment.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "WeatherBench-X官方仓库",
       "url": "https://github.com/google-research/weatherbenchX",
-      "status": "WeatherBench2评测代码的继任者，仍支持活跃WeatherBench基准",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "github.com \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "WeatherBench2官方README",
       "url": "https://github.com/google-research/weatherbench2/blob/main/README.md",
-      "status": "开放数据、模型评测与社区贡献；推荐迁移到X",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "github.com \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

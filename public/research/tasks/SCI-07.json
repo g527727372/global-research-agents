@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "SCI-07",
-  "title": "材料性质与晶体稳定性预测基准",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "化学与材料",
-  "objective": "材料性质与晶体稳定性预测基准",
-  "input_description": "官方固定版本的材料训练数据、结构/组分输入与测试划分",
-  "output_description": "预测文件、模型代码/权重、运行环境和资源报告",
-  "unit_of_work": "一个性质子任务或一种模型在冻结测试集上的实现",
   "verification_level": "B",
-  "acceptance_description": "遵循官方交叉验证与合规训练数据约束；按回归/分类任务报告误差、F1或校准，并记录计算成本",
-  "scope_limits": "训练集混入测试结构会抬高分数；模型预测或DFT标签不能证明材料可合成、可规模生产。",
-  "hardware": "小型性质任务CPU；晶体模型通常单GPU，全面高通量评估成本更高",
-  "cost_estimate": "中",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Benchmark material-property predictions",
+  "unit": "One official dataset and split",
+  "input": "Fixed materials data, structures/compositions and rules",
+  "output": "Predictions, model code/weights and resource records",
+  "verification": "Follow official cross-validation and training-data rules; report task-appropriate error, F1/calibration and compute cost.",
+  "limitations": "Avoid test-structure leakage. Predictions and DFT labels do not establish synthesis or scalable production.",
+  "domain": "Chemistry & materials",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Follow official cross-validation and training-data rules; report task-appropriate error, F1/calibration and compute cost.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "Materials Project Matbench",
       "url": "https://docs.materialsproject.org/services/ml-and-ai-applications/matbench",
-      "status": "现有向所有研究者开放模型结果提交的基准",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Materials Project Matbench",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "Matbench Discovery",
       "url": "https://docs.materialsproject.org/services/ml-and-ai-applications/matbench-discovery",
-      "status": "材料发现计算基准；非材料实物验证",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "Matbench Discovery",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }

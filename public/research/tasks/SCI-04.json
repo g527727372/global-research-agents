@@ -1,49 +1,44 @@
 {
-  "schema_version": "0.1.0",
   "id": "SCI-04",
-  "title": "单细胞数据批次整合方法组件",
-  "status": "candidate",
-  "claimable": false,
-  "domain": "生命科学与基因组",
-  "objective": "单细胞数据批次整合方法组件",
-  "input_description": "多个批次的AnnData矩阵、指定接口与公开训练标签",
-  "output_description": "整合后的特征矩阵/embedding/图、方法组件及日志",
-  "unit_of_work": "一种方法在一个固定数据集版本上的组件实现或改进",
   "verification_level": "B",
-  "acceptance_description": "沿用OpenProblems方法接口，分别测批次去除与生物差异保留，报告多个数据集、控制方法、时间和峰值内存",
-  "scope_limits": "不能仅追求批次混合而消掉真实生物信号；需多个数据集和独立标签。外部提交遵守上游流程。",
-  "hardware": "小数据子集CPU；完整矩阵内存可能很大，部分方法用GPU",
-  "cost_estimate": "中",
+  "checked_at": "2026-11-29",
+  "first_batch": false,
+  "priority": null,
+  "compute_class": "cpu",
+  "title": "Build single-cell batch-integration components",
+  "unit": "One method component and data interface",
+  "input": "AnnData matrices, batches, interface and public training labels",
+  "output": "Integrated features, embedding or graph, component and logs",
+  "verification": "Use OpenProblems interfaces; compare batch removal and biological-signal retention across datasets with time and memory.",
+  "limitations": "Do not remove real biology to maximize batch mixing. External contributions follow upstream review.",
+  "domain": "Life sciences & genomics",
+  "hardware": "CPU; fix time and memory budgets before release.",
+  "cost": "Set an explicit budget in the release package.",
+  "acceptance": "Use OpenProblems interfaces; compare batch removal and biological-signal retention across datasets with time and memory.",
+  "status": "candidate",
+  "status_label": "Candidate \u00b7 awaiting release package",
+  "claimable": false,
+  "is_existing_claimable_task": false,
+  "collaboration": "Divide research approaches, share evidence and independently reproduce contributions.",
+  "recommendation": "Expansion candidate; confirm resources, data and domain review before release.",
+  "release_requirements": [
+    "Name a maintainer and confirm input/output publication rights.",
+    "Freeze data, specification, dependencies and compute/model budgets.",
+    "Build an independent validator with positive and negative examples; test it before release.",
+    "Provide submission, review, attribution, deduplication and dispute procedures."
+  ],
   "sources": [
     {
-      "title": "OpenProblems任务结构",
       "url": "https://www.openproblems.bio/documentation/reference/task-structure/",
-      "status": "现有开放任务/方法/指标组件生态",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "www.openproblems.bio \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     },
     {
-      "title": "批次整合任务官方仓库",
       "url": "https://github.com/openproblems-bio/task_batch_integration",
-      "status": "持续基准任务与贡献接口",
-      "checked_at": "2026-11-29"
+      "checked_at": "2026-11-29",
+      "title": "github.com \u2014 reference documentation",
+      "status": "Reference reviewed on 2026-11-29. Confirm current availability and upstream terms before participating."
     }
-  ],
-  "publisher": null,
-  "maintainer": null,
-  "license": null,
-  "input_digest": null,
-  "baseline_commit": null,
-  "environment_digest": null,
-  "validator_digest": null,
-  "validator_command": null,
-  "submission_endpoint": null,
-  "depends_on": [],
-  "supersedes": [],
-  "budget": null,
-  "release_requirements": [
-    "指定任务维护者，取得所用输入与产物的发布许可",
-    "冻结数据、规格、依赖与预算；定义可改区域和不变量",
-    "制作独立验收器与正例/反例，试跑验证不会误接收",
-    "设置提交入口、复核流程、署名与成果合并规则"
   ]
 }
