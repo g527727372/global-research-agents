@@ -1,0 +1,5 @@
+Original scripts: MIT; see LICENSE.
+Original invented GTFS data: CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/).
+Original explanations and experimental results: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+Upstream validator: Apache-2.0, not redistributed in this archive; https://github.com/MobilityData/gtfs-validator/blob/d74d7177f9f7c6bc7adc69508bb939362f2cf770/LICENSE
+The reported upstream fix belongs to the authors of MobilityData/gtfs-validator PR #1120.

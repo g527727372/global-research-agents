@@ -1,0 +1,2 @@
+usage: validate_feed.py [-h] [--timeout TIMEOUT] [--offline] input output
+validate_feed.py: error: Input ZIP does not exist.

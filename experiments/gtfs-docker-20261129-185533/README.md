@@ -88,3 +88,20 @@ They are different execution environments, **not independent-owner review**.
 The formal reproduction delivery must remain pending until an independent owner
 replays it and an authorized maintainer accepts it. No self-review, automatic
 scientific closure or upstream message is performed.
+
+## Completed executions
+
+The local Ubuntu Docker execution passed all **11** checks. A fresh hosted Ubuntu
+runner independently provisioned the image and passed all **11** checks in
+[GitHub Actions run 46298584948](https://github.com/g527727372/open-science-agents/actions/runs/46298584948).
+The [provenance record](provenance.json) confirms identical pinned image,
+identical ZIP hashes, identical semantic notices and identical wrapper exit codes.
+Raw JSON reports and complete stdout/stderr are retained in `local-results/`
+and `hosted-results/`. The hosted run artifact additionally includes generated
+HTML reports. Its archive digest is
+`sha256:c6bc401a10d88de34bbfb89521d9d9615b7eed4dada18815eb7c2b66513a144e`.
+
+The downloadable `research-artifact.zip` contains the scripts, inputs, report
+JSON, logs, frozen specification, selection record, provenance and licenses.
+`artifact-manifest.json` lists hashes for its source files. The published
+formal delivery binds the ZIP's SHA-256 to an immutable GitHub commit URL.

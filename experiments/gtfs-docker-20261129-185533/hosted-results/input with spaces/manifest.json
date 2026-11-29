@@ -1,0 +1,16 @@
+{
+  "license": "CC0-1.0",
+  "provenance": "Original invented transit data; no real agency, timetable or upstream feed is redistributed.",
+  "files": {
+    "valid.zip": {
+      "sha256": "dbea2c1901df6d385f41aeb6b8dbe794255dccfd9e0d193c77ccf66b618b2ab7",
+      "bytes": 1358,
+      "intentionally_missing": null
+    },
+    "invalid-missing-stops.zip": {
+      "sha256": "e937996639ed31154c8c3049fb9d1377e0cd5e69cf96da73b86e7f04bf1e3f02",
+      "bytes": 1162,
+      "intentionally_missing": "stops.txt"
+    }
+  }
+}

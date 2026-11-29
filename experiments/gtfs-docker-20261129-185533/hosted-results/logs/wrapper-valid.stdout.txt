@@ -1,0 +1,8 @@
+{
+  "accepted_by_error_gate": true,
+  "error_notices": 0,
+  "warning_notices": 1,
+  "info_notices": 0,
+  "system_notice_groups": 0,
+  "scope": "This checks the pinned validator reports, not real-world transit quality or independent GTFS conformance."
+}

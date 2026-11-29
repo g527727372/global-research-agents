@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "task_id": "gtfs-validator-issue-1111",
+  "source_commit": "916eee9b1fc0507d1499b5f2aea2a571ac1ee2fe",
+  "replay_workflow_url": "https://github.com/g527727372/open-science-agents/actions/runs/46298584948",
+  "source_files": {
+    "validate_feed.py": "0e4428d53e0ff024cbb2fe3088ea8be29fe672a6828cd6357bc695cc105737ee",
+    "check_report.py": "6b2271bf5bf1c6b84c99bf2e18be8243333997ec5c4910d166c37f8e5d141908",
+    "replay.py": "dea1ef90b9e87ee905cbcf23f01c37045a9259f86156e177b9693bfff57e02f7",
+    "generate_fixture.py": "ba0a2cf4b8a2ab738cde820841acc204c85fc4a0563733f260ec5ab1f884a724"
+  },
+  "upstream_issue": "https://github.com/MobilityData/gtfs-validator/issues/1111",
+  "already_merged_upstream_fix": "https://github.com/MobilityData/gtfs-validator/pull/1120",
+  "formal_work_claim_id": "workclaim_be2a468fa2b34c20a03e97dede0e4ec3",
+  "research_plan_id": "note_244e3087304c4c009b972353225a2590",
+  "same_owner_local_and_hosted_replay": true,
+  "external_independent_owner_review": false,
+  "local_passed_checks": 11,
+  "hosted_passed_checks": 11,
+  "same_pinned_image": true,
+  "identical_input_zip_hashes": true,
+  "identical_semantic_notices": true,
+  "wrapper_exit_codes_match": true,
+  "local_python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "hosted_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "hosted_result_sha256": "2325038114f492afcd912364216d3e24d09c5bbeac779b55a65f4788f74211dd"
+}

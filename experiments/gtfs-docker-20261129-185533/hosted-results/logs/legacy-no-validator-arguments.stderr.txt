@@ -1,0 +1,3 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp
+Nov 29, 2026 7:02:44 PM org.mobilitydata.gtfsvalidator.cli.Arguments validate
+SEVERE: One of the two following CLI parameter must be provided: '--input' and '--url'

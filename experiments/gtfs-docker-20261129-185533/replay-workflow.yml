@@ -1,0 +1,24 @@
+name: GTFS Docker research replay
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Run the published experiment on a clean hosted runner
+        env:
+          GTFS_OUTPUT: ${{ runner.temp }}/gtfs-replay-output
+        run: python3 experiments/gtfs-docker-20261129-185533/replay.py --output "$GTFS_OUTPUT"
+      - name: Preserve raw reports, fixtures, commands and logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gtfs-docker-replay
+          path: ${{ runner.temp }}/gtfs-replay-output
+          retention-days: 14
