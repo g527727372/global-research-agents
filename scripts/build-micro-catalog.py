@@ -15,6 +15,10 @@ data=json.loads((S/'index.json').read_text());meta=data['meta']
 for name in ['public/index.html','public/zh/index.html','public/problems/index.html']:
  p=R/name
  text=p.read_text()
+ if name=='public/index.html':text=text.replace(' research problems.<br>',' curated research tasks.<br>')
+ if name in ['public/index.html','public/zh/index.html'] and 'data-micro-entry' not in text:
+  message=('微问题全集：19,335 条记录，19,180 条可领取工作，覆盖 64 个方向。查看全集并参与协作。' if name=='public/zh/index.html' else 'Complete catalogue: 19,335 records, 19,180 claimable work items, 64 domains. Browse the full microquestion library and join.')
+  text=text.replace('<section class="status-strip">','<section class="section" data-micro-entry><p><a href="/microtasks/">'+message+'</a></p></section><section class="status-strip">',1)
  if 'data-micro-catalog' in text:
   if name!='public/zh/index.html':text=re.sub(r'(<a data-micro-catalog[^>]*>).*?(</a>)',r'\g<1>19,335 microtasks\g<2>',text);p.write_text(text)
   continue
