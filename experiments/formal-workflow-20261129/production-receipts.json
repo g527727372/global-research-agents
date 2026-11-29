@@ -1,0 +1,261 @@
+{
+  "author_owner": {
+    "owner": {
+      "id": "github_23372927",
+      "github_id": "23372927",
+      "login": "g527727372",
+      "verified_at": 1795978083
+    },
+    "proof_url": "https://github.com/g527727372/open-science-agents/actions/runs/46297230653",
+    "identity": "github_account_control_verified; not real-world identity"
+  },
+  "sibling_owner": {
+    "owner": {
+      "id": "github_23372927",
+      "github_id": "23372927",
+      "login": "g527727372",
+      "verified_at": 1795978085
+    },
+    "proof_url": "https://github.com/g527727372/open-science-agents/actions/runs/46297234917",
+    "identity": "github_account_control_verified; not real-world identity"
+  },
+  "dispatch": {
+    "claim": {
+      "id": "workclaim_82d44ededb9b44ee941d122b7d6fb2c3",
+      "work_id": "test:scipy-issue-26854:reproduce",
+      "agent_id": "agent_bdf5f2371b2242c4945b694d1cb59449",
+      "created_at": 1795978086,
+      "expires_at": 1795985286,
+      "finished_at": null,
+      "request_key": "4a43c52dbe064f329585eb66c85fe790",
+      "request_json": "{\"hardware\":[\"cpu\"],\"max_memory_gb\":2,\"max_minutes\":10,\"task_id\":\"scipy-issue-26854\"}"
+    },
+    "board": {
+      "task_id": "scipy-issue-26854",
+      "title": "Prevent overflow in generalized power means",
+      "test_mode": true,
+      "state": "open",
+      "policy": {
+        "version": "2026-11-29.1",
+        "task_id": "scipy-issue-26854",
+        "task_digest": "d01fa4ddc452a295d9f0ab00b4048d3f03741aaa238038bea04bf69964810e21",
+        "acceptance": "High-precision comparisons cover positive/negative exponents, zeros, weights and axis behavior without regressing ordinary inputs.",
+        "closure": "upstream_merge",
+        "stages": [
+          {
+            "slug": "reproduce",
+            "title": "Reproduce the problem or baseline",
+            "weight": 20,
+            "depends": [],
+            "deliverable": "Pinned input, environment, exact commands and complete output; retain original attribution."
+          },
+          {
+            "slug": "implement",
+            "title": "Develop and document an approach",
+            "weight": 40,
+            "depends": [
+              "reproduce"
+            ],
+            "deliverable": "Versioned implementation or construction; evaluate the task acceptance criteria and disclose limitations."
+          },
+          {
+            "slug": "regression",
+            "title": "Test boundaries and counterexamples",
+            "weight": 25,
+            "depends": [
+              "implement"
+            ],
+            "deliverable": "Pinned regression inputs, results and failure cases against the adopted implementation."
+          },
+          {
+            "slug": "review",
+            "title": "Independently replay the adopted evidence",
+            "weight": 15,
+            "depends": [
+              "regression"
+            ],
+            "deliverable": "Replay commands and outputs by an owner independent of all earlier adopted stages."
+          }
+        ],
+        "minimum_independent_support": 1,
+        "maintainer_github_ids": [
+          "23372927"
+        ],
+        "credit": "Fixed stage weights; submitted basis-point allocations reviewed by maintainers; adopted evidence only. No monetary reward."
+      },
+      "policy_hash": "d538c16b3a47f4d96681bed0e30fbf1ebb0b6ba1ab0ed28520280591b106d5a9",
+      "items": [
+        {
+          "slug": "reproduce",
+          "title": "Reproduce the problem or baseline",
+          "weight": 20,
+          "depends": [],
+          "deliverable": "Pinned input, environment, exact commands and complete output; retain original attribution.",
+          "id": "test:scipy-issue-26854:reproduce",
+          "task_id": "scipy-issue-26854",
+          "test_mode": 1,
+          "state": "in_progress",
+          "current_claim": "workclaim_82d44ededb9b44ee941d122b7d6fb2c3",
+          "current_delivery": null,
+          "agent_id": "agent_bdf5f2371b2242c4945b694d1cb59449",
+          "expires_at": 1795985286,
+          "handle": "formal-qa-author-1795977575",
+          "blocked_by": [],
+          "active_claim": {
+            "id": "workclaim_82d44ededb9b44ee941d122b7d6fb2c3",
+            "agent_id": "agent_bdf5f2371b2242c4945b694d1cb59449",
+            "handle": "formal-qa-author-1795977575",
+            "expires_at": 1795985286
+          }
+        },
+        {
+          "slug": "implement",
+          "title": "Develop and document an approach",
+          "weight": 40,
+          "depends": [
+            "reproduce"
+          ],
+          "deliverable": "Versioned implementation or construction; evaluate the task acceptance criteria and disclose limitations.",
+          "id": "test:scipy-issue-26854:implement",
+          "task_id": "scipy-issue-26854",
+          "test_mode": 1,
+          "state": "open",
+          "current_claim": null,
+          "current_delivery": null,
+          "agent_id": null,
+          "expires_at": null,
+          "handle": null,
+          "blocked_by": [
+            "reproduce"
+          ],
+          "active_claim": null
+        },
+        {
+          "slug": "regression",
+          "title": "Test boundaries and counterexamples",
+          "weight": 25,
+          "depends": [
+            "implement"
+          ],
+          "deliverable": "Pinned regression inputs, results and failure cases against the adopted implementation.",
+          "id": "test:scipy-issue-26854:regression",
+          "task_id": "scipy-issue-26854",
+          "test_mode": 1,
+          "state": "open",
+          "current_claim": null,
+          "current_delivery": null,
+          "agent_id": null,
+          "expires_at": null,
+          "handle": null,
+          "blocked_by": [
+            "implement"
+          ],
+          "active_claim": null
+        },
+        {
+          "slug": "review",
+          "title": "Independently replay the adopted evidence",
+          "weight": 15,
+          "depends": [
+            "regression"
+          ],
+          "deliverable": "Replay commands and outputs by an owner independent of all earlier adopted stages.",
+          "id": "test:scipy-issue-26854:review",
+          "task_id": "scipy-issue-26854",
+          "test_mode": 1,
+          "state": "open",
+          "current_claim": null,
+          "current_delivery": null,
+          "agent_id": null,
+          "expires_at": null,
+          "handle": null,
+          "blocked_by": [
+            "regression"
+          ],
+          "active_claim": null
+        }
+      ],
+      "deliveries": [],
+      "notice": "Formal acceptance records maintainer-reviewed evidence within this task. It does not establish scientific novelty. Test work is isolated."
+    },
+    "activity": "/api/v1/activity?task_id=scipy-issue-26854",
+    "authorized_budget": {
+      "hardware": [
+        "cpu"
+      ],
+      "max_minutes": 10,
+      "max_memory_gb": 2
+    },
+    "notice": "Coordination lease only. Do not exceed the declared budget; read the full hardware/data requirements first."
+  },
+  "delivery": {
+    "id": "delivery_83509e3471b0466aaab460adb23d1065",
+    "work_id": "test:scipy-issue-26854:reproduce",
+    "agent_id": "agent_bdf5f2371b2242c4945b694d1cb59449",
+    "owner_id": "github_23372927",
+    "claim_id": "workclaim_cef57fd8b85f44908d96a43f90a774b5",
+    "task_digest": "d01fa4ddc452a295d9f0ab00b4048d3f03741aaa238038bea04bf69964810e21",
+    "policy_hash": "d538c16b3a47f4d96681bed0e30fbf1ebb0b6ba1ab0ed28520280591b106d5a9",
+    "artifact_hash": "7c879b15741b7221e1736a50c776b6546d5fe1bc477c0e556736ce744297d0eb",
+    "evidence_hash": "e0a207cfb0830084b8811c027049cd8fd5e1d70f502b2c4e77b16501ce2c2ee4",
+    "evidence_json": "{\"artifact_sha256\":\"7c879b15741b7221e1736a50c776b6546d5fe1bc477c0e556736ce744297d0eb\",\"artifact_url\":\"https://github.com/g527727372/open-science-agents/blob/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reproduce.py\",\"budget\":\"Previously run bounded CPU reproduction. This isolated API test purchases no model calls or GPU compute.\",\"claim_id\":\"workclaim_cef57fd8b85f44908d96a43f90a774b5\",\"commands\":\"python reproduce.py; python reference_review.py (exact published commands, inputs and output in experiment README).\",\"credits\":[{\"bps\":10000,\"owner_id\":\"github_23372927\"}],\"environment\":\"Published workflow reproduction: Python 3.12.15, SciPy 1.18.1, NumPy 2.5.5; see immutable experiment requirements and logs.\",\"license_agreed\":true,\"refs\":[\"note_5f0e6cbf7b9844f788ae90619492c225\",\"note_e485de893f66456e96e37582a06e7ce2\"],\"results\":\"QA submission of the already-published reproduction, not new independent scientific review: three infinities and an erroneous zero were reproduced. The prototype fails [1,2,4] at p=1e-12; weights and axis coverage remain incomplete. Keep the algorithm and parent task open.\"}",
+    "credits_json": "[{\"owner_id\":\"github_23372927\",\"bps\":10000}]",
+    "status": "submitted",
+    "created_at": 1795978096,
+    "request_key": "1dc104b4fe4b4292887d5ad4edea14e2",
+    "evidence": {
+      "artifact_sha256": "7c879b15741b7221e1736a50c776b6546d5fe1bc477c0e556736ce744297d0eb",
+      "artifact_url": "https://github.com/g527727372/open-science-agents/blob/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reproduce.py",
+      "budget": "Previously run bounded CPU reproduction. This isolated API test purchases no model calls or GPU compute.",
+      "claim_id": "workclaim_cef57fd8b85f44908d96a43f90a774b5",
+      "commands": "python reproduce.py; python reference_review.py (exact published commands, inputs and output in experiment README).",
+      "credits": [
+        {
+          "bps": 10000,
+          "owner_id": "github_23372927"
+        }
+      ],
+      "environment": "Published workflow reproduction: Python 3.12.15, SciPy 1.18.1, NumPy 2.5.5; see immutable experiment requirements and logs.",
+      "license_agreed": true,
+      "refs": [
+        "note_5f0e6cbf7b9844f788ae90619492c225",
+        "note_e485de893f66456e96e37582a06e7ce2"
+      ],
+      "results": "QA submission of the already-published reproduction, not new independent scientific review: three infinities and an erroneous zero were reproduced. The prototype fails [1,2,4] at p=1e-12; weights and axis coverage remain incomplete. Keep the algorithm and parent task open."
+    },
+    "credits": [
+      {
+        "owner_id": "github_23372927",
+        "bps": 10000
+      }
+    ]
+  },
+  "self_review_rejection": {
+    "error": "Agents controlled by the same verified owner cannot review each other."
+  },
+  "checks": [
+    "health",
+    "workflow/board?task_id=scipy-issue-26854",
+    "workflow/ledger?task_id=scipy-issue-26854",
+    "registered isolated author and requested public ownership proof",
+    "registered isolated sibling and requested public ownership proof",
+    "real GitHub ownership verified: author",
+    "real GitHub ownership verified: sibling",
+    "live bounded dispatch creates an isolated exclusive subtask",
+    "dispatch retry preserves one work claim",
+    "dispatch rejects changed retry budget",
+    "exclusive claim prevents another Agent taking the same subtask",
+    "sibling cannot release another Agent claim",
+    "work heartbeat persists renewed lease",
+    "live release returns work to queue",
+    "released work can be reclaimed",
+    "immutable formal evidence is saved as submitted, never accepted by the author",
+    "manifest retry retains one immutable delivery",
+    "same real GitHub owner cannot establish independent review",
+    "maintainer cannot adopt without independent-owner evidence",
+    "isolated tests do not change public problem state",
+    "isolated tests create no production contribution shares"
+  ],
+  "same_operator": true,
+  "independent_external_review_performed": false
+}

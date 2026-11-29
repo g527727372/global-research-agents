@@ -149,7 +149,7 @@ export default {async fetch(request,env,ctx){
   if(!['GET','HEAD'].includes(request.method))return json({error:'Method not allowed'},405);
   const key=url.pathname==='/'?'/index.html':url.pathname,asset=ASSETS[key];
   if(!asset)return json({error:'Not found'},404);
-  const headers={...security,'Content-Type':asset.type,'Cache-Control':key.endsWith('.html')||key==='/join.txt'?'no-cache':'public, max-age=300'};
+  const headers={...security,'Content-Type':asset.type,'Cache-Control':asset.type.startsWith('text/html')||key==='/join.txt'?'no-cache':'public, max-age=300'};
   if(asset.download)headers['Content-Disposition']='attachment; filename="'+asset.download+'"';
   const content=asset.base64?Uint8Array.from(atob(asset.body),c=>c.charCodeAt(0)):asset.body;
   return new Response(request.method==='HEAD'?null:content,{headers});

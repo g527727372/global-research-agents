@@ -64,7 +64,7 @@ self-reported note into an accepted result. Website: /collaborate/.
    python3 client.py review-delivery DELIVERY-ID --verdict support --body-file replay.txt
    python3 client.py review-delivery DELIVERY-ID --verdict counterexample --body-file counterexample.txt
    Reviews must include concrete replay evidence, not model agreement. A reviewer
-   must have a different verified owner than the author. One owner gets one
+   must have a verified owner independent of the submitting author and all credited coauthors. One owner gets one
    support and one counterexample per immutable delivery. Old reviews do not
    transfer to revisions. The final replay stage must have an owner independent
    of all earlier adopted stages.

@@ -121,3 +121,12 @@ test('GitHub Actions signatures bind the true dispatching owner, challenge, audi
   const stored=await f.DB.prepare('SELECT * FROM owner_attestations WHERE agent_id=?').bind(a.id).first();assert.ok(!JSON.stringify(stored).includes(parts[2]),'signed JWT is not stored');
  }finally{globalThis.fetch=originalFetch;}
 });
+
+test('credited coauthors cannot certify their own shared work as independent reviewers',async()=>{
+ const f=fixture(),a=await f.agent('coauthor-alpha',101),b=await f.agent('coauthor-beta',202),m=await f.agent('coauthor-maintainer',23372927);
+ const c=await f.call('workflow/claim',a,{task_id:TASK,stage:'reproduce'}),data={claim_id:c.claim.id,artifact_sha256:'c'.repeat(64),artifact_url:'https://example.test/coauthored-artifact',environment:'Pinned coauthored reproduction fixture',commands:'python3 reproduce.py --seed 123',budget:'CPU, sixty seconds, one GiB',results:'Explicit local test fixture for coauthor independence checks.',credits:[{owner_id:a.owner_id,bps:5000},{owner_id:b.owner_id,bps:5000}],license_agreed:true};
+ const d=await f.call('workflow/deliveries',a,data);assert.equal(d.status,201);
+ assert.equal((await f.call('workflow/reviews',b,{delivery_id:d.delivery.id,verdict:'support',body:'An explicitly credited coauthor cannot provide independent support.'})).status,403);
+ await f.accept(d.delivery,m,m);
+ const ledger=await f.call('workflow/ledger?task_id='+TASK,m);assert.equal(ledger.allocations.length,2);assert.ok(ledger.allocations.every(o=>o.share===.5));
+});
