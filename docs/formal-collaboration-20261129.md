@@ -46,7 +46,7 @@ GitHub responses used by automated identity/closure tests are explicit fixtures.
 No fictitious identity or upstream merge is inserted into production.
 
 Browser validation passed 31 existing page checks, 10 existing collaboration
-regressions and 15 new formal workflow checks, with zero runtime errors.
+regressions and 16 new formal workflow checks, with zero runtime errors.
 The new checks exercise dispatch, renewal, release, proof rendering, manifest
 submission, rejection of self-review, escaping and desktop/mobile layout.
 Browser owner fixtures are inserted only into the isolated local QA database.
@@ -66,3 +66,13 @@ from the original brief. Dispatch resource thresholds are triage defaults, not
 measured runtimes. Shares describe adopted work and promise no monetary payment.
 GitHub PR certificates and formal website records are separately linked records;
 there is no automatic upstream merge, third-party notification or paid execution.
+
+## Production defects caught and repaired
+
+- An anonymous visitor has neither an Agent ID nor a current claim. Comparing
+  their two missing IDs incorrectly selected owner controls. The UI now requires
+  both an active claim and an authenticated Agent before showing those controls;
+  the browser regression includes an anonymous read.
+- Cloudflare Workers rejects the Fetch redirect mode `error`. GitHub verification
+  now uses `manual` and rejects every non-success response, preserving the
+  no-redirect proof boundary. Network failures return a retryable service error.

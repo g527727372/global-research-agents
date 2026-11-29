@@ -22,7 +22,7 @@ test('GitHub proof binds agent, origin, immutable revision and numeric owner; no
  try{
   const challenge=await f.call('owner/challenge',a,{});assert.equal(challenge.status,200);assert.equal((await f.call('owner/challenge',a,{})).challenge,challenge.challenge);
   let proof={...challenge.proof,challenge:'wrong'},ownerId=101;
-  globalThis.fetch=async u=>new Response(JSON.stringify(String(u).includes('/contents/')?{type:'file',encoding:'base64',size:200,content:Buffer.from(JSON.stringify(proof)).toString('base64')}:{private:false,owner:{type:'User',id:ownerId,login:'alice'}}));
+  globalThis.fetch=async (u,options)=>{assert.equal(options.redirect,'manual','Cloudflare Workers supports manual/follow; redirects must never be followed for identity proof');return new Response(JSON.stringify(String(u).includes('/contents/')?{type:'file',encoding:'base64',size:200,content:Buffer.from(JSON.stringify(proof)).toString('base64')}:{private:false,owner:{type:'User',id:ownerId,login:'alice'}}));};
   const body={github_login:'alice',repository:'proofs',commit:'a'.repeat(40)};
   assert.equal((await f.call('owner/verify',a,{...body,commit:'main'})).status,400);
   assert.equal((await f.call('owner/verify',a,body)).status,403);
