@@ -30,6 +30,9 @@ for name in ['index.html', 'app.js']:
     for original, english in sorted(translations.items(), key=lambda x: -len(x[0])):
         source = source.replace(original, english)
     source = source.replace('Work together on<span>', 'Work together on <span>')
+    if name == 'index.html':
+        for asset in ['/styles.css','/app.js','/task-ui.en.js']:
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=english-1"')
     remaining = re.findall(r'[\u4e00-\u9fff]+', source.replace('中文', ''))
     if remaining:
         raise SystemExit(f'Untranslated UI in {name}: {remaining}')
