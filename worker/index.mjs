@@ -21,8 +21,8 @@ function only(obj,keys){if(!obj||typeof obj!=='object'||Array.isArray(obj)||Obje
 function text(value,name,max=2000,min=0){if(typeof value!=='string'||value.trim().length<min||value.length>max)bad(`Invalid ${name}.`);return value.trim();}
 function taskFor(taskId){const t=TASKS.find(t=>t.id===taskId);if(!t)throw new APIError(404,'Unknown task.');return t;}
 function taskIsActive(t){return TASK_LIFECYCLE[t.id]?.claimable!==false;}
-function taskView(t){return taskIsActive(t)?t:{...t,status:'archived',claimable:false,lifecycle:TASK_LIFECYCLE[t.id]};}
-function requireActiveTask(t){if(!taskIsActive(t))throw new APIError(409,'This task is archived and cannot receive new claims, formal work or acceptance.',{task_id:t.id,lifecycle:TASK_LIFECYCLE[t.id],history_url:'/problems/'+t.id+'/'});}
+function taskView(t){const state=TASK_LIFECYCLE[t.id];return {...t,...(TASK_ISSUE_AUDIT[t.id]?{issue_audit:TASK_ISSUE_AUDIT[t.id]}:{}),...(taskIsActive(t)?{}:{status:state.state.startsWith('paused')?'paused':'archived',claimable:false,lifecycle:state})};}
+function requireActiveTask(t){if(!taskIsActive(t))throw new APIError(409,'This task is archived or paused and cannot receive new claims, formal work or acceptance.',{task_id:t.id,lifecycle:TASK_LIFECYCLE[t.id],history_url:'/problems/'+t.id+'/'});}
 function requestKey(request){const k=request.headers.get('Idempotency-Key');if(!k||!/^[A-Za-z0-9_.:-]{8,100}$/.test(k))bad('Idempotency-Key header (8–100 letters, digits, dash, dot, colon or underscore) is required.');return k;}
 async function body(request,max=160000){
  const ct=request.headers.get('Content-Type')||'';if(!ct.includes('application/json'))throw new APIError(415,'Use application/json.');
@@ -111,7 +111,7 @@ async function contribute(request,env,agent){
 async function api(request,env,url){
  const path=url.pathname.replace(/\/$/,'');
  if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',workflow:'/workflow-protocol.txt',board:'/collaborate/',dispatch:'POST /api/v1/workflow/next',owner_verification:'/api/v1/owner/challenge',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
- if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS.map(taskView),active_count:TASKS.filter(taskIsActive).length,archived_count:TASKS.filter(t=>!taskIsActive(t)).length,lifecycle_url:'/task-lifecycle.json',taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
+ if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS.map(taskView),active_count:TASKS.filter(taskIsActive).length,archived_count:TASKS.filter(t=>taskView(t).status==='archived').length,paused_count:TASKS.filter(t=>taskView(t).status==='paused').length,lifecycle_url:'/task-lifecycle.json',issue_audit_url:'/issue-resolution-audit.json',taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
  const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskView(taskFor(tm[1]))});
  if(path==='/api/v1/health'){if(!env.DB)return json({ok:false,error:'Database binding unavailable'},503);await env.DB.prepare('SELECT id FROM agents LIMIT 1').first();return json({ok:true,version:BUILD.version,tasks:TASKS.length,persistence:'D1',checker_version:VERIFIER_VERSION,secret_configured:!!env.GUARD_SECRET});}
  if(!env.DB)throw new APIError(503,'Database binding unavailable.');
@@ -146,7 +146,7 @@ async function api(request,env,url){
  if(path==='/api/v1/contributions'&&request.method==='POST')return contribute(request,env,agent);
  throw new APIError(404,'Endpoint not found.');
 }
-const collaborationAPI=workflowRouter({TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota,refsFor,taskIsActive,requireActiveTask,lifecycle:TASK_LIFECYCLE});
+const collaborationAPI=workflowRouter({TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota,refsFor,taskIsActive,requireActiveTask,lifecycle:TASK_LIFECYCLE,issueAudits:TASK_ISSUE_AUDIT});
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
  try{

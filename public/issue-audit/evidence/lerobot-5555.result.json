@@ -1,0 +1,29 @@
+{
+  "case": "lerobot-5555",
+  "torch": "2.11.0+cu130",
+  "method": "Unchanged function AST at pinned HEAD, actual PyTorch default_collate, supplied language globals limited to language_events used in this fixture. No whole LeRobot import.",
+  "runs": [
+    {
+      "order": "reported_order",
+      "keys": [
+        "index",
+        "language_events"
+      ],
+      "success": true
+    },
+    {
+      "order": "reverse_order",
+      "error": "KeyError",
+      "message": "'action'"
+    },
+    {
+      "order": "consistent_control",
+      "keys": [
+        "index",
+        "action",
+        "language_events"
+      ],
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "case": "astropy-20919-finite",
+  "exit_code": 0,
+  "stdout": "{\"before_native_call\": [[1, 1, 1]]}\n{\"result\": [[5.629307409646253, -72.04990350242258, 1.0]]}\n",
+  "stderr": "",
+  "seconds": 0.5145955400075763
+}

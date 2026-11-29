@@ -1,3 +1,9 @@
+Paused: scope/design needs confirmation — NOT CLAIMABLE
+Current scPRINT code does not apply the requested HVG selection; a model-author comment explains that full AnnData is intentional. The open issue is not enough to classify this as an accepted defect. Pause pending upstream agreement on preprocessing requirements. No model inference or scientific-score comparison was run.
+Source: https://github.com/openproblems-bio/task_batch_integration/issues/81
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Audit scPRINT feature-selection consistency
 
 Determine whether scPRINT honors the same highly variable gene selection setting as comparable methods.

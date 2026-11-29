@@ -1,0 +1,7 @@
+{
+  "case": "astropy-20897",
+  "exit_code": 0,
+  "stdout": "{\"tabledata\": {\"values\": [1.5, 2.5, 3.5], \"mask\": [false, false, false]}, \"binary\": {\"values\": [1.5, NaN, 3.5], \"mask\": [false, true, false]}, \"binary2\": {\"values\": [1.5, NaN, 3.5], \"mask\": [false, true, false]}}\n",
+  "stderr": "",
+  "seconds": 0.3274540380225517
+}

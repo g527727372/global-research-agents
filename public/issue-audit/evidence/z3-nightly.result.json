@@ -1,0 +1,33 @@
+{
+  "version": "Z3 version 5.4.2 - 64 bit\n",
+  "runs": [
+    {
+      "case": "z3-11347-0.smt2",
+      "exit_code": 0,
+      "seconds": 0.011831945041194558,
+      "stdout": "sat\n",
+      "stderr": ""
+    },
+    {
+      "case": "z3-11843-0.smt2",
+      "exit_code": 0,
+      "seconds": 0.013615058967843652,
+      "stdout": "sat\n",
+      "stderr": ""
+    },
+    {
+      "case": "z3-11876-0.smt2",
+      "exit_code": 0,
+      "seconds": 0.019280741980765015,
+      "stdout": "unsat\nunsat\n",
+      "stderr": ""
+    },
+    {
+      "case": "z3-11876-1.smt2",
+      "exit_code": -11,
+      "seconds": 0.08153923403006047,
+      "stdout": "unsat\n",
+      "stderr": ""
+    }
+  ]
+}

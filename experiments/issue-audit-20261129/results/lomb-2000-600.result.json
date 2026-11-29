@@ -1,0 +1,7 @@
+{
+  "case": "lomb-2000-600",
+  "exit_code": 0,
+  "stdout": "{\"n\": 2000, \"m\": 600, \"traced_peak_bytes\": 67268168, \"seconds\": 0.20325792802032083, \"finite\": true, \"shape\": [600]}\n",
+  "stderr": "",
+  "seconds": 0.8063110079965554
+}

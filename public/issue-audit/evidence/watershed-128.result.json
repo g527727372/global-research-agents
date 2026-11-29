@@ -1,0 +1,7 @@
+{
+  "case": "watershed-128",
+  "exit_code": 0,
+  "stdout": "{\"False\": {\"seconds\": 0.0017461429815739393, \"maxrss_kib\": 71660, \"shape\": [128, 128]}}\n{\"False\": {\"seconds\": 0.0017461429815739393, \"maxrss_kib\": 71660, \"shape\": [128, 128]}, \"True\": {\"seconds\": 0.6338298239861615, \"maxrss_kib\": 106364, \"shape\": [128, 128]}}\n",
+  "stderr": "",
+  "seconds": 0.9018119849497452
+}

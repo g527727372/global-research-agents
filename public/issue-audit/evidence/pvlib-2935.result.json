@@ -1,0 +1,7 @@
+{
+  "case": "pvlib-2935",
+  "exit_code": 0,
+  "stdout": "{\"released_dst\": {\"success\": true, \"size\": 2}, \"released_kimber\": {\"success\": true, \"size\": 720}, \"head_dst\": {\"error\": \"NotImplementedError\", \"message\": \"algorithm does not yet support unequal time intervals. consider resampling your data and checking for gaps from missing periods, leap days, etc.\"}, \"head_utc_control\": {\"success\": true, \"result\": [1.0, 10]}}\n",
+  "stderr": "",
+  "seconds": 0.6192456830176525
+}

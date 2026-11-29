@@ -1,0 +1,212 @@
+[
+  {
+    "seed": 0,
+    "seconds": 0.012301417998969555,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 1,
+    "seconds": 0.015000675979536027,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 2,
+    "seconds": 0.01111127098556608,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 3,
+    "seconds": 0.011226525995880365,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 4,
+    "seconds": 0.01104678399860859,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 5,
+    "seconds": 0.012160931015387177,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 6,
+    "seconds": 0.01040987198939547,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 7,
+    "seconds": 0.015203287999611348,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 8,
+    "seconds": 0.012582259019836783,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 9,
+    "seconds": 0.014574624015949667,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 10,
+    "seconds": 0.010210552951321006,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 11,
+    "seconds": 0.01486130798002705,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 12,
+    "seconds": 0.015236428997013718,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 13,
+    "seconds": 0.015093353053089231,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 14,
+    "seconds": 0.012660519976634532,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 15,
+    "seconds": 0.010412971023470163,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 16,
+    "seconds": 0.010461761034093797,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 17,
+    "seconds": 0.012295079999603331,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 18,
+    "seconds": 0.012195245013572276,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 19,
+    "seconds": 0.011236691032536328,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 20,
+    "seconds": 0.010711364971939474,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 21,
+    "seconds": 0.011354735994245857,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 22,
+    "seconds": 0.009918169002048671,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 23,
+    "seconds": 0.014542020973749459,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 24,
+    "seconds": 0.012148664973210543,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 25,
+    "seconds": 0.015050482004880905,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 26,
+    "seconds": 0.014519267017021775,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 27,
+    "seconds": 0.014209537010174245,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 28,
+    "seconds": 0.01831271400442347,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 29,
+    "seconds": 0.010809958970639855,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

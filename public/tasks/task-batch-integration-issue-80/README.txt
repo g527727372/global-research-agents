@@ -1,3 +1,9 @@
+Paused: scope/design needs confirmation — NOT CLAIMABLE
+Split PR #88 merged, but later merged PR #113 intentionally recombined Scanorama and repaired row/gene ordering. Repeating the old split request conflicts with current upstream design. This is a superseded design request, not a claim that the originally requested split remains implemented.
+Source: https://github.com/openproblems-bio/task_batch_integration/issues/80
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Separate Scanorama feature and embedding evaluations
 
 Separate the two output representations so their scores can be interpreted independently.

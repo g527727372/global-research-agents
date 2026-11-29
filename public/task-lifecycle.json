@@ -4,14 +4,72 @@
     "gtfs-validator-issue-1111": {
       "state": "archived_upstream_fixed",
       "claimable": false,
-      "checked_at": "2026-11-29",
-      "reason": "Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.",
-      "reason_zh": "误收录为待解决问题：上游已于 2022-07-14 合并 Docker 入口与文档修复，当前 v8.0.1 镜像已在两个环境中验证。Issue 未关闭不代表故障未修复。现已归档，停止认领与派单。",
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "PR #1120 merged on 2022-07-14; the current v8.0.1 image already includes the Docker entrypoint/documentation repair. Previously archived. The platform replay is validation and an automation wrapper, not the original fix. Original 2022 macOS environment was not rerun.",
+      "reason_zh": "上游 2022 年已修复，当前 v8.0.1 已验证，保持归档。",
       "fix_url": "https://github.com/MobilityData/gtfs-validator/pull/1120",
       "fix_merged_at": "2022-07-14T20:58:39Z",
-      "evidence_url": "https://github.com/g527727372/open-science-agents/tree/6de0578264c5c3768a2fc75c60196c1cd1e05aa1/experiments/gtfs-docker-20261129-185533",
+      "evidence_url": "/issue-audit/#gtfs-validator-issue-1111",
       "attribution": "Original fix: MobilityData/gtfs-validator PR #1120 authors. The platform operator performed a current-release reproduction and automation audit, not the original repair.",
-      "history_policy": "Preserve original specifications, notes and pending deliveries. Curation archive is not scientific acceptance, independent review, task closure credit or a new solution."
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded.",
+      "label": "Already fixed in release",
+      "source_url": "https://github.com/MobilityData/gtfs-validator/issues/1111"
+    },
+    "task-batch-integration-issue-80": {
+      "state": "paused_scope_review",
+      "label": "Paused: scope/design needs confirmation",
+      "claimable": false,
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "Split PR #88 merged, but later merged PR #113 intentionally recombined Scanorama and repaired row/gene ordering. Repeating the old split request conflicts with current upstream design. This is a superseded design request, not a claim that the originally requested split remains implemented.",
+      "reason_zh": "拆分 PR 曾合并，但后续 #113 明确合回；暂停旧任务，先确认现行设计。",
+      "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/80",
+      "evidence_url": "/issue-audit/#task-batch-integration-issue-80",
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+    },
+    "task-batch-integration-issue-81": {
+      "state": "paused_scope_review",
+      "label": "Paused: scope/design needs confirmation",
+      "claimable": false,
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "Current scPRINT code does not apply the requested HVG selection; a model-author comment explains that full AnnData is intentional. The open issue is not enough to classify this as an accepted defect. Pause pending upstream agreement on preprocessing requirements. No model inference or scientific-score comparison was run.",
+      "reason_zh": "模型作者说明全基因输入是现行设计；暂停认领，待上游明确预处理要求。",
+      "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/81",
+      "evidence_url": "/issue-audit/#task-batch-integration-issue-81",
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+    },
+    "task-batch-integration-issue-46": {
+      "state": "archived_upstream_implemented",
+      "label": "Already implemented upstream",
+      "claimable": false,
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "Current main already declares shuffle_integration as a feature control and writes a corrected_counts feature matrix. The original broad request is already represented in code. Source-level confirmation; the complete Viash benchmark pipeline was not run. A more specific missing negative control needs a new scope before reopening.",
+      "reason_zh": "主分支已有返回特征矩阵的负对照实现，原宽泛任务归档；未运行完整基准。",
+      "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+      "evidence_url": "/issue-audit/#task-batch-integration-issue-46",
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+    },
+    "z3-issue-11843": {
+      "state": "paused_scope_review",
+      "label": "Paused: not reproduced on current build",
+      "claimable": false,
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "The tested latest 5.4.2 nightly returns sat promptly for seeds 0-29, with the Diophantine solver enabled and disabled. Original slow-nightly behavior no longer reproduces on this build. Cause/fix commit is not established; open PR #11880 adds regression coverage and explicitly reports no confirmed cause. Do not call this a merged or released fix.",
+      "reason_zh": "最新 nightly 在 60 个种子／参数组合均快速返回 sat；暂停旧修复题，原因和修复提交未定。",
+      "source_url": "https://github.com/Z3Prover/z3/issues/11843",
+      "evidence_url": "/issue-audit/#z3-issue-11843",
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+    },
+    "colmap-issue-5077": {
+      "state": "archived_upstream_fixed",
+      "label": "Fixed on mainline; release still affected",
+      "claimable": false,
+      "checked_at": "2026-11-29T19:21:31.895431+00:00",
+      "reason": "PR #5081 is merged and is an ancestor of audited main. NormalFromFisheye now rejects theta >= pi/2 and non-finite angles. Remove the old repair task from dispatch. PyCOLMAP 4.2.1 still reproduces the wrong ray at 90/95 degrees. Mainline source and merge ancestry establish the fix; a new mainline binary was not built. Do not label 4.2.1 fixed.",
+      "reason_zh": "主分支已合并修复；发布版 4.2.1 仍可复现，旧修复任务已归档。",
+      "source_url": "https://github.com/colmap/colmap/issues/5077",
+      "evidence_url": "/issue-audit/#colmap-issue-5077",
+      "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded.",
+      "fix_url": "https://github.com/colmap/colmap/pull/5081"
     }
   }
 }

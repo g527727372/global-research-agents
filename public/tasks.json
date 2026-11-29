@@ -293,7 +293,7 @@
       "bundle_url": "/tasks/task-batch-integration-issue-80/bundle.zip",
       "category_id": "genomics",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -337,7 +337,7 @@
       ],
       "spec_url": "/tasks/task-batch-integration-issue-80/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "paused",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "分离 Scanorama 特征与嵌入评测",
@@ -361,7 +361,66 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "6ae451685e1ce516f9a081c9d73b374a44a33befbcd15ac35dce1b3523491247"
+      "task_digest": "6ae451685e1ce516f9a081c9d73b374a44a33befbcd15ac35dce1b3523491247",
+      "issue_audit": {
+        "task_id": "task-batch-integration-issue-80",
+        "title": "Separate Scanorama feature and embedding evaluations",
+        "issue_url": "https://github.com/openproblems-bio/task_batch_integration/issues/80",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2025-08-29T06:46:05Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2.0.0",
+          "publishedAt": "2025-02-11T13:26:04Z",
+          "url": "https://github.com/openproblems-bio/task_batch_integration/releases/tag/v2.0.0",
+          "tagCommit": {
+            "oid": "be3be5bee2cee72a16edb89ddbe89f081e3e4616"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/openproblems-bio/task_batch_integration/pull/88",
+            "number": 88,
+            "title": "Split Scanorama into two methods, correcting misleading score",
+            "merged": true,
+            "mergedAt": "2026-08-12T18:54:32Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "openproblems-bio/task_batch_integration"
+            }
+          }
+        ],
+        "outcome": "paused_design",
+        "summary": "Split PR #88 merged, but later merged PR #113 intentionally recombined Scanorama and repaired row/gene ordering. Repeating the old split request conflicts with current upstream design.",
+        "limits": "This is a superseded design request, not a claim that the originally requested split remains implemented.",
+        "probe_files": [],
+        "source_paths": [
+          "src/methods/scanorama/config.vsh.yaml",
+          "src/methods/scanorama/script.py"
+        ],
+        "claimable": false,
+        "summary_zh": "拆分 PR 曾合并，但后续 #113 明确合回；暂停旧任务，先确认现行设计。",
+        "label": "Paused: scope/design needs confirmation",
+        "report_url": "/issue-audit/#task-batch-integration-issue-80",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scanorama/config.vsh.yaml",
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scanorama/script.py"
+        ]
+      },
+      "lifecycle": {
+        "state": "paused_scope_review",
+        "label": "Paused: scope/design needs confirmation",
+        "claimable": false,
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "Split PR #88 merged, but later merged PR #113 intentionally recombined Scanorama and repaired row/gene ordering. Repeating the old split request conflicts with current upstream design. This is a superseded design request, not a claim that the originally requested split remains implemented.",
+        "reason_zh": "拆分 PR 曾合并，但后续 #113 明确合回；暂停旧任务，先确认现行设计。",
+        "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/80",
+        "evidence_url": "/issue-audit/#task-batch-integration-issue-80",
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+      }
     },
     {
       "acceptance": "Compare full-feature and selected-feature runs; test argument propagation and preserve the declared default.",
@@ -372,7 +431,7 @@
       "bundle_url": "/tasks/task-batch-integration-issue-81/bundle.zip",
       "category_id": "genomics",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -416,7 +475,7 @@
       ],
       "spec_url": "/tasks/task-batch-integration-issue-81/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "paused",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "核查 scPRINT 特征选择一致性",
@@ -442,7 +501,66 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "8786147be7a5dad82b2900a65212387a27e2dbdde815a0b0a6db6351bfbaf422"
+      "task_digest": "8786147be7a5dad82b2900a65212387a27e2dbdde815a0b0a6db6351bfbaf422",
+      "issue_audit": {
+        "task_id": "task-batch-integration-issue-81",
+        "title": "Audit scPRINT feature-selection consistency",
+        "issue_url": "https://github.com/openproblems-bio/task_batch_integration/issues/81",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2025-08-29T13:58:46Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2.0.0",
+          "publishedAt": "2025-02-11T13:26:04Z",
+          "url": "https://github.com/openproblems-bio/task_batch_integration/releases/tag/v2.0.0",
+          "tagCommit": {
+            "oid": "be3be5bee2cee72a16edb89ddbe89f081e3e4616"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/openproblems-bio/task_batch_integration/pull/71",
+            "number": 71,
+            "title": "Update scprint",
+            "merged": true,
+            "mergedAt": "2025-09-29T15:19:16Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "openproblems-bio/task_batch_integration"
+            }
+          }
+        ],
+        "outcome": "paused_design",
+        "summary": "Current scPRINT code does not apply the requested HVG selection; a model-author comment explains that full AnnData is intentional. The open issue is not enough to classify this as an accepted defect.",
+        "limits": "Pause pending upstream agreement on preprocessing requirements. No model inference or scientific-score comparison was run.",
+        "probe_files": [],
+        "source_paths": [
+          "src/methods/scprint/script.py",
+          "src/methods/scprint/config.vsh.yaml"
+        ],
+        "claimable": false,
+        "summary_zh": "模型作者说明全基因输入是现行设计；暂停认领，待上游明确预处理要求。",
+        "label": "Paused: scope/design needs confirmation",
+        "report_url": "/issue-audit/#task-batch-integration-issue-81",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scprint/script.py",
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scprint/config.vsh.yaml"
+        ]
+      },
+      "lifecycle": {
+        "state": "paused_scope_review",
+        "label": "Paused: scope/design needs confirmation",
+        "claimable": false,
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "Current scPRINT code does not apply the requested HVG selection; a model-author comment explains that full AnnData is intentional. The open issue is not enough to classify this as an accepted defect. Pause pending upstream agreement on preprocessing requirements. No model inference or scientific-score comparison was run.",
+        "reason_zh": "模型作者说明全基因输入是现行设计；暂停认领，待上游明确预处理要求。",
+        "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/81",
+        "evidence_url": "/issue-audit/#task-batch-integration-issue-81",
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+      }
     },
     {
       "acceptance": "Load a pinned V2 model, test dictionary paths and produce a smoke-run report; never mix V1 and V2 scores.",
@@ -523,7 +641,42 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "b4f5096b45aea206e0a26380ed946108acef597decff8ad25d41b40b120a6fd1"
+      "task_digest": "b4f5096b45aea206e0a26380ed946108acef597decff8ad25d41b40b120a6fd1",
+      "issue_audit": {
+        "task_id": "task-batch-integration-issue-110",
+        "title": "Migrate the Geneformer benchmark adapter to V2",
+        "issue_url": "https://github.com/openproblems-bio/task_batch_integration/issues/110",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-08-21T06:23:38Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2.0.0",
+          "publishedAt": "2025-02-11T13:26:04Z",
+          "url": "https://github.com/openproblems-bio/task_batch_integration/releases/tag/v2.0.0",
+          "tagCommit": {
+            "oid": "be3be5bee2cee72a16edb89ddbe89f081e3e4616"
+          }
+        },
+        "related_prs": [],
+        "outcome": "source_confirmed_unresolved",
+        "summary": "Current geneformer code still pins 42dbf0ae and exposes 95M model names; the requested V2 104M migration is absent. Merged PR #106 fixes downloads for the old model, not this migration.",
+        "limits": "A feature/migration request, not a newly reproduced runtime bug. No model download, GPU inference or benchmark-score comparison was performed.",
+        "probe_files": [],
+        "source_paths": [
+          "src/methods/geneformer/config.vsh.yaml",
+          "src/methods/geneformer/script.py"
+        ],
+        "claimable": true,
+        "label": "Current source confirms remaining work",
+        "report_url": "/issue-audit/#task-batch-integration-issue-110",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/geneformer/config.vsh.yaml",
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/geneformer/script.py"
+        ]
+      }
     },
     {
       "acceptance": "Defaults remain documented; publish configuration tests, peak memory, training duration and either a completed run or a bounded failure.",
@@ -604,7 +757,54 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "8eb1809f9b072c8e6f37c95ad32bd7a9ef8711a4c7454ba2b4b203e317b19298"
+      "task_digest": "8eb1809f9b072c8e6f37c95ad32bd7a9ef8711a4c7454ba2b4b203e317b19298",
+      "issue_audit": {
+        "task_id": "task-batch-integration-issue-111",
+        "title": "Make scGPT fine-tuning fit a declared GPU budget",
+        "issue_url": "https://github.com/openproblems-bio/task_batch_integration/issues/111",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-08-21T06:23:39Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2.0.0",
+          "publishedAt": "2025-02-11T13:26:04Z",
+          "url": "https://github.com/openproblems-bio/task_batch_integration/releases/tag/v2.0.0",
+          "tagCommit": {
+            "oid": "be3be5bee2cee72a16edb89ddbe89f081e3e4616"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/openproblems-bio/task_batch_integration/pull/118",
+            "number": 118,
+            "title": "Expose scGPT fine-tuning epochs and batch size",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "openproblems-bio/task_batch_integration"
+            }
+          }
+        ],
+        "outcome": "source_confirmed_unresolved",
+        "summary": "Current scgpt_finetuned still hardcodes epochs=15 and batch_size=64 and does not expose those config arguments. The missing budget-control part remains.",
+        "limits": "Source-level confirmation only. The reported T4 OOM and any lower-memory training setting were not rerun.",
+        "probe_files": [],
+        "source_paths": [
+          "src/methods/scgpt_finetuned/script.py",
+          "src/methods/scgpt_finetuned/config.vsh.yaml"
+        ],
+        "claimable": true,
+        "label": "Current source confirms remaining work",
+        "report_url": "/issue-audit/#task-batch-integration-issue-111",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scgpt_finetuned/script.py",
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scgpt_finetuned/config.vsh.yaml"
+        ]
+      }
     },
     {
       "acceptance": "Document the chosen control, test shape/labels and show how downstream metrics compare against an integrated output.",
@@ -615,7 +815,7 @@
       "bundle_url": "/tasks/task-batch-integration-issue-46/bundle.zip",
       "category_id": "genomics",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -659,7 +859,7 @@
       ],
       "spec_url": "/tasks/task-batch-integration-issue-46/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "archived",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "实现特征矩阵负对照",
@@ -683,7 +883,54 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "4ddc2c5450b3940e906f355e72558dd7c9e1ca604c1864134519eb660d3703ce"
+      "task_digest": "4ddc2c5450b3940e906f355e72558dd7c9e1ca604c1864134519eb660d3703ce",
+      "issue_audit": {
+        "task_id": "task-batch-integration-issue-46",
+        "title": "Implement a feature-matrix negative control",
+        "issue_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2025-01-24T12:33:08Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b3da9d64e97045127b1abcc4e9b319af71da9069",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2.0.0",
+          "publishedAt": "2025-02-11T13:26:04Z",
+          "url": "https://github.com/openproblems-bio/task_batch_integration/releases/tag/v2.0.0",
+          "tagCommit": {
+            "oid": "be3be5bee2cee72a16edb89ddbe89f081e3e4616"
+          }
+        },
+        "related_prs": [],
+        "outcome": "already_implemented",
+        "summary": "Current main already declares shuffle_integration as a feature control and writes a corrected_counts feature matrix. The original broad request is already represented in code.",
+        "limits": "Source-level confirmation; the complete Viash benchmark pipeline was not run. A more specific missing negative control needs a new scope before reopening.",
+        "probe_files": [],
+        "source_paths": [
+          "src/control_methods/shuffle_integration/config.vsh.yaml",
+          "src/control_methods/shuffle_integration/script.py"
+        ],
+        "claimable": false,
+        "summary_zh": "主分支已有返回特征矩阵的负对照实现，原宽泛任务归档；未运行完整基准。",
+        "label": "Already implemented upstream",
+        "report_url": "/issue-audit/#task-batch-integration-issue-46",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/shuffle_integration/config.vsh.yaml",
+          "https://github.com/openproblems-bio/task_batch_integration/blob/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/shuffle_integration/script.py"
+        ]
+      },
+      "lifecycle": {
+        "state": "archived_upstream_implemented",
+        "label": "Already implemented upstream",
+        "claimable": false,
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "Current main already declares shuffle_integration as a feature control and writes a corrected_counts feature matrix. The original broad request is already represented in code. Source-level confirmation; the complete Viash benchmark pipeline was not run. A more specific missing negative control needs a new scope before reopening.",
+        "reason_zh": "主分支已有返回特征矩阵的负对照实现，原宽泛任务归档；未运行完整基准。",
+        "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+        "evidence_url": "/issue-audit/#task-batch-integration-issue-46",
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+      }
     },
     {
       "acceptance": "Test NaN/infinity, signs and valid defaults; propose field-specific validation consistent with documented semantics.",
@@ -762,7 +1009,52 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "3bc257163ef410bcfdf3441ba28fe8da09c228691d3fb3d5b30653401595e708"
+      "task_digest": "3bc257163ef410bcfdf3441ba28fe8da09c228691d3fb3d5b30653401595e708",
+      "issue_audit": {
+        "task_id": "qcfractal-issue-1069",
+        "title": "Validate numerical controls for NEB calculations",
+        "issue_url": "https://github.com/MolSSI/QCFractal/issues/1069",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-10-30T06:52:52Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "4ec1ed623f82536076c069dd65a4eb132969d9ed",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.71",
+          "publishedAt": "2026-10-08T23:34:31Z",
+          "url": "https://github.com/MolSSI/QCFractal/releases/tag/v0.71",
+          "tagCommit": {
+            "oid": "dadd3e339d760ef7fa51cb8a137950cc72a49c05"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/MolSSI/QCFractal/pull/1073",
+            "number": 1073,
+            "title": "Validate NEBKeywords numerical controls are finite and positive",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "MolSSI/QCFractal"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "qcportal 0.71: NEBKeywords accepts NaN, infinity and negative force/cycle controls. Corresponding PRs #1073/#1075/#1074 remain unmerged.",
+        "limits": "Constructor validation was exercised; remote server submission and a real molecular simulation were not executed.",
+        "probe_files": [
+          "qc-1069.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#qcfractal-issue-1069",
+        "evidence_urls": [
+          "/issue-audit/evidence/qc-1069.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "A focused test matrix separates valid periodic-range conventions from invalid grids; existing valid specifications still round-trip.",
@@ -841,7 +1133,52 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "e30d48abfcd67f5c909b7d92aa82281ce5ac1c2eb471da94e9d31a0bd97eb54d"
+      "task_digest": "e30d48abfcd67f5c909b7d92aa82281ce5ac1c2eb471da94e9d31a0bd97eb54d",
+      "issue_audit": {
+        "task_id": "qcfractal-issue-1070",
+        "title": "Validate torsion-drive grids and atom indices",
+        "issue_url": "https://github.com/MolSSI/QCFractal/issues/1070",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-10-30T06:52:53Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "4ec1ed623f82536076c069dd65a4eb132969d9ed",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.71",
+          "publishedAt": "2026-10-08T23:34:31Z",
+          "url": "https://github.com/MolSSI/QCFractal/releases/tag/v0.71",
+          "tagCommit": {
+            "oid": "dadd3e339d760ef7fa51cb8a137950cc72a49c05"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/MolSSI/QCFractal/pull/1075",
+            "number": 1075,
+            "title": "Validate TorsiondriveKeywords scan domains on submission only",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "MolSSI/QCFractal"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "qcportal 0.71: TorsiondriveKeywords accepts zero/negative grid spacing and repeated dihedral atom indices. Corresponding PRs #1073/#1075/#1074 remain unmerged.",
+        "limits": "Constructor validation was exercised; remote server submission and a real molecular simulation were not executed.",
+        "probe_files": [
+          "qc-1070.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#qcfractal-issue-1070",
+        "evidence_urls": [
+          "/issue-audit/evidence/qc-1070.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Cover empty lists, negative/repeated indices and valid distance/angle/dihedral controls, with compatibility tests.",
@@ -920,7 +1257,52 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "865d320661fd2639acdd0848eb92e25e245336208e4a69ba209d198f4219bc09"
+      "task_digest": "865d320661fd2639acdd0848eb92e25e245336208e4a69ba209d198f4219bc09",
+      "issue_audit": {
+        "task_id": "qcfractal-issue-1071",
+        "title": "Validate grid-optimization scan dimensions",
+        "issue_url": "https://github.com/MolSSI/QCFractal/issues/1071",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-10-30T06:52:55Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "4ec1ed623f82536076c069dd65a4eb132969d9ed",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.71",
+          "publishedAt": "2026-10-08T23:34:31Z",
+          "url": "https://github.com/MolSSI/QCFractal/releases/tag/v0.71",
+          "tagCommit": {
+            "oid": "dadd3e339d760ef7fa51cb8a137950cc72a49c05"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/MolSSI/QCFractal/pull/1074",
+            "number": 1074,
+            "title": "Validate ScanDimension steps are non-empty and indices are valid",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "MolSSI/QCFractal"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "qcportal 0.71: ScanDimension accepts empty steps and repeated/negative atom indices. Corresponding PRs #1073/#1075/#1074 remain unmerged.",
+        "limits": "Constructor validation was exercised; remote server submission and a real molecular simulation were not executed.",
+        "probe_files": [
+          "qc-1071.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#qcfractal-issue-1071",
+        "evidence_urls": [
+          "/issue-audit/evidence/qc-1071.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Derive reference conversions, add precision regression tests and document whether horsepower naming or value should change.",
@@ -1001,7 +1383,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "3e657ce03ddfbe518d72b9321c11ede8c616227ee4d11437c5e69bdcd9a1d6a5"
+      "task_digest": "3e657ce03ddfbe518d72b9321c11ede8c616227ee4d11437c5e69bdcd9a1d6a5",
+      "issue_audit": {
+        "task_id": "astropy-issue-20965",
+        "title": "Audit exact imperial unit conversions in Astropy",
+        "issue_url": "https://github.com/astropy/astropy/issues/20965",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-28T17:06:14Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "7cd83da4e2e07acce1a254d051a827e0abe564c8",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v8.0.3",
+          "publishedAt": "2026-11-18T11:38:39Z",
+          "url": "https://github.com/astropy/astropy/releases/tag/v8.0.3",
+          "tagCommit": {
+            "oid": "b31ef844b284a16ce40ad44468de233ccf8be052"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/astropy/astropy/pull/20966",
+            "number": 20966,
+            "title": "Derive the imperial slug from exact definitions and document horsepower as mechanical",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "astropy/astropy"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "Astropy 8.0.3 gives 4.448221676586188 N/lbf instead of the exact-definition reference 4.4482216152605. The related PR #20966 was closed without merge.",
+        "limits": "The numerical conversion was measured; the horsepower documentation wording was inspected separately.",
+        "probe_files": [
+          "astropy-20965.result.json"
+        ],
+        "source_paths": [
+          "astropy/units/imperial.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#astropy-issue-20965",
+        "evidence_urls": [
+          "/issue-audit/evidence/astropy-20965.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/astropy/astropy/blob/7cd83da4e2e07acce1a254d051a827e0abe564c8/astropy/units/imperial.py"
+        ]
+      }
     },
     {
       "acceptance": "Run the minimal fixture in an isolated process; valid coordinates remain correct and NaN input no longer terminates Python.",
@@ -1084,7 +1515,42 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "34d30e025d4d434f1da668d7189597537dba79212a6bc01d6d95b90985b037e5"
+      "task_digest": "34d30e025d4d434f1da668d7189597537dba79212a6bc01d6d95b90985b037e5",
+      "issue_audit": {
+        "task_id": "astropy-issue-20919",
+        "title": "Prevent a NaN crash on tabular WCS axes",
+        "issue_url": "https://github.com/astropy/astropy/issues/20919",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-19T18:44:29Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "7cd83da4e2e07acce1a254d051a827e0abe564c8",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v8.0.3",
+          "publishedAt": "2026-11-18T11:38:39Z",
+          "url": "https://github.com/astropy/astropy/releases/tag/v8.0.3",
+          "tagCommit": {
+            "oid": "b31ef844b284a16ce40ad44468de233ccf8be052"
+          }
+        },
+        "related_prs": [],
+        "outcome": "reproduced_unresolved",
+        "summary": "Astropy 8.0.3 exits with SIGSEGV (-11) for a NaN coordinate on the packaged -TAB axis fixture. The finite-coordinate control succeeds.",
+        "limits": "Each native call ran in its own subprocess with core dumps disabled. No patch or upstream acceptance is claimed.",
+        "probe_files": [
+          "astropy-20919-nan.result.json",
+          "astropy-20919-finite.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#astropy-issue-20919",
+        "evidence_urls": [
+          "/issue-audit/evidence/astropy-20919-nan.result.json",
+          "/issue-audit/evidence/astropy-20919-finite.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Round-trip masked/unmasked cells across TABLEDATA, BINARY and BINARY2, documenting format-specific limits.",
@@ -1166,7 +1632,78 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "6d23dde8ede5b846db411f5e563992efa3d72583f82e0f3469c4e1ba9b2a497e"
+      "task_digest": "6d23dde8ede5b846db411f5e563992efa3d72583f82e0f3469c4e1ba9b2a497e",
+      "issue_audit": {
+        "task_id": "astropy-issue-20897",
+        "title": "Preserve variable-length VOTable masks",
+        "issue_url": "https://github.com/astropy/astropy/issues/20897",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-18T19:21:41Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "7cd83da4e2e07acce1a254d051a827e0abe564c8",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v8.0.3",
+          "publishedAt": "2026-11-18T11:38:39Z",
+          "url": "https://github.com/astropy/astropy/releases/tag/v8.0.3",
+          "tagCommit": {
+            "oid": "b31ef844b284a16ce40ad44468de233ccf8be052"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/astropy/astropy/pull/20907",
+            "number": 20907,
+            "title": "Keep element masks of variable-length arrays when writing VOTable TABLEDATA",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "astropy/astropy"
+            }
+          },
+          {
+            "url": "https://github.com/astropy/astropy/pull/20929",
+            "number": 20929,
+            "title": "Preserve element masks of variable-length arrays in VOTable TABLEDATA output",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "astropy/astropy"
+            }
+          },
+          {
+            "url": "https://github.com/astropy/astropy/pull/20935",
+            "number": 20935,
+            "title": "Fix VOTable variable-length array mask round-tripping in TABLEDATA output",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "astropy/astropy"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "Astropy 8.0.3 loses an internal masked element in TABLEDATA output; BINARY and BINARY2 preserve it in the control. PR #20935 remains unmerged; #20907/#20929 were closed without merge.",
+        "limits": "",
+        "probe_files": [
+          "astropy-20897.result.json"
+        ],
+        "source_paths": [
+          "astropy/io/votable/tree.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#astropy-issue-20897",
+        "evidence_urls": [
+          "/issue-audit/evidence/astropy-20897.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/astropy/astropy/blob/7cd83da4e2e07acce1a254d051a827e0abe564c8/astropy/io/votable/tree.py"
+        ]
+      }
     },
     {
       "acceptance": "Compare a declared parameter grid against high-precision arithmetic; report absolute/relative errors, monotonicity and branch continuity.",
@@ -1248,7 +1785,44 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "50ec44a8cad45c6fbb1e26403d0b7391c9193f46769cf92697f9b2037cf71ba4"
+      "task_digest": "50ec44a8cad45c6fbb1e26403d0b7391c9193f46769cf92697f9b2037cf71ba4",
+      "issue_audit": {
+        "task_id": "scipy-issue-26737",
+        "title": "Stabilize the ex-Gaussian CDF at large K",
+        "issue_url": "https://github.com/scipy/scipy/issues/26737",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-26T23:48:46Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "01341838a0b856845ec232f138ab476673132266",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v1.18.1",
+          "publishedAt": "2026-08-21T23:52:53Z",
+          "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1",
+          "tagCommit": {
+            "oid": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+          }
+        },
+        "related_prs": [],
+        "outcome": "reproduced_unresolved",
+        "summary": "SciPy 1.18.1 exponnorm.cdf at K=1e20 produces a negative CDF for x=-10 and zero for x=1. No merged repair was found in the collected issue history.",
+        "limits": "",
+        "probe_files": [
+          "scipy-26737.result.json"
+        ],
+        "source_paths": [
+          "scipy/stats/_continuous_distns.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scipy-issue-26737",
+        "evidence_urls": [
+          "/issue-audit/evidence/scipy-26737.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scipy/scipy/blob/01341838a0b856845ec232f138ab476673132266/scipy/stats/_continuous_distns.py"
+        ]
+      }
     },
     {
       "acceptance": "Pin random seeds and versions; compare numerical output, peak RSS and runtime over a size sweep.",
@@ -1330,7 +1904,69 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "d0fdfb5a239b4ae3328dd50c89ff37b27d832460fba1f763517102e512d886fe"
+      "task_digest": "d0fdfb5a239b4ae3328dd50c89ff37b27d832460fba1f763517102e512d886fe",
+      "issue_audit": {
+        "task_id": "scipy-issue-26748",
+        "title": "Reduce Lomb–Scargle peak memory",
+        "issue_url": "https://github.com/scipy/scipy/issues/26748",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-21T16:17:34Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "01341838a0b856845ec232f138ab476673132266",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v1.18.1",
+          "publishedAt": "2026-08-21T23:52:53Z",
+          "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1",
+          "tagCommit": {
+            "oid": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scipy/scipy/pull/26754",
+            "number": 26754,
+            "title": "fix(signal): limit Lomb-Scargle temporary memory",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          },
+          {
+            "url": "https://github.com/hannorein/rebound/pull/953",
+            "number": 953,
+            "title": "Trace v5 tiger",
+            "merged": true,
+            "mergedAt": "2026-11-26T14:47:32Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "hannorein/rebound"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "SciPy 1.18.1 traced peak allocations rise from 16,835,368 bytes (1000 x 300) to 67,268,168 bytes (2000 x 600), consistent with the reported product-sized temporary allocations. PR #26754 was closed without merge.",
+        "limits": "Bounded allocation measurements, not an exhaustive complexity proof. A merged reference in hannorein/rebound is in another repository and is not a SciPy fix.",
+        "probe_files": [
+          "lomb-1000-300.result.json",
+          "lomb-2000-600.result.json"
+        ],
+        "source_paths": [
+          "scipy/signal/_spectral_py.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scipy-issue-26748",
+        "evidence_urls": [
+          "/issue-audit/evidence/lomb-1000-300.result.json",
+          "/issue-audit/evidence/lomb-2000-600.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scipy/scipy/blob/01341838a0b856845ec232f138ab476673132266/scipy/signal/_spectral_py.py"
+        ]
+      }
     },
     {
       "acceptance": "High-precision comparisons cover positive/negative exponents, zeros, weights and axis behavior without regressing ordinary inputs.",
@@ -1412,7 +2048,78 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "d01fa4ddc452a295d9f0ab00b4048d3f03741aaa238038bea04bf69964810e21"
+      "task_digest": "d01fa4ddc452a295d9f0ab00b4048d3f03741aaa238038bea04bf69964810e21",
+      "issue_audit": {
+        "task_id": "scipy-issue-26854",
+        "title": "Prevent overflow in generalized power means",
+        "issue_url": "https://github.com/scipy/scipy/issues/26854",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-28T23:38:14Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "01341838a0b856845ec232f138ab476673132266",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v1.18.1",
+          "publishedAt": "2026-08-21T23:52:53Z",
+          "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1",
+          "tagCommit": {
+            "oid": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scipy/scipy/pull/26868",
+            "number": 26868,
+            "title": "BUG: stats.pmean: prevent overflow/underflow by scaling with extrema factor",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          },
+          {
+            "url": "https://github.com/scipy/scipy/pull/26874",
+            "number": 26874,
+            "title": "BUG: stats.pmean: scale input by max/min to avoid overflow/underflow",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          },
+          {
+            "url": "https://github.com/scipy/scipy/pull/26877",
+            "number": 26877,
+            "title": "BUG: stats.pmean: scale input by max/min to avoid overflow/underflow",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "SciPy 1.18.1 pmean overflows to infinity or underflows to zero on the bounded fixtures; scaled references are finite and positive. PRs #26868/#26877 are open; #26874 was closed without merge.",
+        "limits": "",
+        "probe_files": [
+          "scipy-26854.result.json"
+        ],
+        "source_paths": [
+          "scipy/stats/_stats_py.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scipy-issue-26854",
+        "evidence_urls": [
+          "/issue-audit/evidence/scipy-26854.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scipy/scipy/blob/01341838a0b856845ec232f138ab476673132266/scipy/stats/_stats_py.py"
+        ]
+      }
     },
     {
       "acceptance": "Test single/even/odd bins across integer dtypes in 1D, 2D and nD; compare against a safe reference.",
@@ -1494,7 +2201,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "c35c31a6f1e940b976bddfd86979dc9bf1ee75d93340a2b7d2b766dac7af0503"
+      "task_digest": "c35c31a6f1e940b976bddfd86979dc9bf1ee75d93340a2b7d2b766dac7af0503",
+      "issue_audit": {
+        "task_id": "scipy-issue-26839",
+        "title": "Avoid integer overflow in binned medians",
+        "issue_url": "https://github.com/scipy/scipy/issues/26839",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-28T11:04:38Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "01341838a0b856845ec232f138ab476673132266",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v1.18.1",
+          "publishedAt": "2026-08-21T23:52:53Z",
+          "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1",
+          "tagCommit": {
+            "oid": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scipy/scipy/pull/26891",
+            "number": 26891,
+            "title": "BUG: stats: fix integer overflow in binned_statistic median for integer dtypes",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "SciPy 1.18.1 returns median -28 for int8 values [100,100]; float input returns the expected 100. PR #26891 is open, not merged.",
+        "limits": "",
+        "probe_files": [
+          "scipy-26839.result.json"
+        ],
+        "source_paths": [
+          "scipy/stats/_binned_statistic.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scipy-issue-26839",
+        "evidence_urls": [
+          "/issue-audit/evidence/scipy-26839.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scipy/scipy/blob/01341838a0b856845ec232f138ab476673132266/scipy/stats/_binned_statistic.py"
+        ]
+      }
     },
     {
       "acceptance": "Agree whether to reject or return a defined empty-system solution; test repeated calls, dimensions and normal systems.",
@@ -1576,7 +2332,52 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "d353c43f684319f8a5501d9bb94b277311f72909aa75dd9f58c766528e9c74b6"
+      "task_digest": "d353c43f684319f8a5501d9bb94b277311f72909aa75dd9f58c766528e9c74b6",
+      "issue_audit": {
+        "task_id": "scipy-issue-26860",
+        "title": "Define safe NNLS behavior for empty systems",
+        "issue_url": "https://github.com/scipy/scipy/issues/26860",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-28T16:34:04Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "01341838a0b856845ec232f138ab476673132266",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v1.18.1",
+          "publishedAt": "2026-08-21T23:52:53Z",
+          "url": "https://github.com/scipy/scipy/releases/tag/v1.18.1",
+          "tagCommit": {
+            "oid": "e4e854eaa8f18d807cd3496028e257e36caa93cc"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scipy/scipy/pull/26871",
+            "number": 26871,
+            "title": "BUG: optimize.nnls: return zeros for a zero-row design matrix",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scipy/scipy"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "SciPy 1.18.1 nnls with a zero-row matrix returns nonzero/uninitialized-looking coefficients and residual values across repeated calls.",
+        "limits": "The empty matrix admits a zero objective; arbitrary nonzero residuals demonstrate the defect. No memory contents beyond this tiny synthetic call were inspected.",
+        "probe_files": [
+          "scipy-26860.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scipy-issue-26860",
+        "evidence_urls": [
+          "/issue-audit/evidence/scipy-26860.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Equivalent timestamps expressed in different units yield equivalent interpolation; cover out-of-range values and NaT semantics.",
@@ -1659,7 +2460,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "d4783c9d776b0dc436d055b0f8384f131cd49d4e03e075453beb7d84998ae6a9"
+      "task_digest": "d4783c9d776b0dc436d055b0f8384f131cd49d4e03e075453beb7d84998ae6a9",
+      "issue_audit": {
+        "task_id": "xarray-issue-11946",
+        "title": "Fix mixed-resolution datetime interpolation",
+        "issue_url": "https://github.com/pydata/xarray/issues/11946",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-27T07:22:16Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "44814839645bc895b7898a7655583fd2ce89ef1f",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2026.09.0",
+          "publishedAt": "2026-09-29T23:05:24Z",
+          "url": "https://github.com/pydata/xarray/releases/tag/v2026.09.0",
+          "tagCommit": {
+            "oid": "2f3339b20e6ea0e856a0b89a2c75b00ad275f080"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/pydata/xarray/pull/11947",
+            "number": 11947,
+            "title": "fix(interp): convert datetime coordinates using common unit in _floatize_x",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "pydata/xarray"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "xarray 2026.9.0 interpolation between microsecond source times and nanosecond targets returns NaNs, or [500,2500,4500] with extrapolation. The same-unit control returns [0.5,2.5,4.5].",
+        "limits": "",
+        "probe_files": [
+          "xarray-11946.result.json"
+        ],
+        "source_paths": [
+          "xarray/core/missing.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#xarray-issue-11946",
+        "evidence_urls": [
+          "/issue-audit/evidence/xarray-11946.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/pydata/xarray/blob/44814839645bc895b7898a7655583fd2ce89ef1f/xarray/core/missing.py"
+        ]
+      }
     },
     {
       "acceptance": "Equal and unequal nested attributes give deterministic comparisons, including NumPy arrays and existing scalar cases.",
@@ -1741,7 +2591,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "159df3b7047522dbf9029a354aa0418b02194846d44ee4db1544c0e61cc69b52"
+      "task_digest": "159df3b7047522dbf9029a354aa0418b02194846d44ee4db1544c0e61cc69b52",
+      "issue_audit": {
+        "task_id": "xarray-issue-11777",
+        "title": "Compare nested array-valued dataset attributes",
+        "issue_url": "https://github.com/pydata/xarray/issues/11777",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-24T18:28:13Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "44814839645bc895b7898a7655583fd2ce89ef1f",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v2026.09.0",
+          "publishedAt": "2026-09-29T23:05:24Z",
+          "url": "https://github.com/pydata/xarray/releases/tag/v2026.09.0",
+          "tagCommit": {
+            "oid": "2f3339b20e6ea0e856a0b89a2c75b00ad275f080"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/pydata/xarray/pull/11782",
+            "number": 11782,
+            "title": "fix: support dicts of numpy arrays in equivalent for attrs comparison",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "pydata/xarray"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "xarray 2026.9.0 identical() raises an ambiguous array truth-value ValueError for equivalent nested dictionary attributes containing NumPy arrays.",
+        "limits": "",
+        "probe_files": [
+          "xarray-11777.result.json"
+        ],
+        "source_paths": [
+          "xarray/core/utils.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#xarray-issue-11777",
+        "evidence_urls": [
+          "/issue-audit/evidence/xarray-11777.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/pydata/xarray/blob/44814839645bc895b7898a7655583fd2ce89ef1f/xarray/core/utils.py"
+        ]
+      }
     },
     {
       "acceptance": "Compare timezone-aware and declared UTC controls across spring/fall transitions; preserve the documented physical time spacing.",
@@ -1822,7 +2721,69 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "63ff8bbe55b18f2c0d425c974714034e8b0cb10dc8227f64dfe384791db3a597"
+      "task_digest": "63ff8bbe55b18f2c0d425c974714034e8b0cb10dc8227f64dfe384791db3a597",
+      "issue_audit": {
+        "task_id": "pvlib-python-issue-2935",
+        "title": "Handle daylight-saving transitions in solar models",
+        "issue_url": "https://github.com/pvlib/pvlib-python/issues/2935",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-18T17:43:35Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b8a02a404ca3dc1bcb32437f3138d4d749c53f96",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.16.1",
+          "publishedAt": "2026-09-26T09:22:04Z",
+          "url": "https://github.com/pvlib/pvlib-python/releases/tag/v0.16.1",
+          "tagCommit": {
+            "oid": "ba161f9962f7a95fb8bd052fe646ba8234e99d95"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/pvlib/pvlib-python/pull/2937",
+            "number": 2937,
+            "title": "Fix sample interval calculation on DST transitions and kimber on tz-naive data",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "pvlib/pvlib-python"
+            }
+          },
+          {
+            "url": "https://github.com/pvlib/pvlib-python/pull/2943",
+            "number": 2943,
+            "title": "Fix kimber cleaning threshold and grace period resolution dependence",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "pvlib/pvlib-python"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "The exact current-main sample-interval helper rejects an evenly spaced DST-spanning index; the same data converted to UTC passes. PR #2937 is open and unmerged.",
+        "limits": "pvlib 0.16.1 passes the DST and timezone-naive kimber controls. This is a mainline regression; the public release must not be described as failing these cases. Current-head kimber was not executed.",
+        "probe_files": [
+          "pvlib-2935.result.json"
+        ],
+        "source_paths": [
+          "pvlib/tools.py",
+          "pvlib/soiling.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#pvlib-python-issue-2935",
+        "evidence_urls": [
+          "/issue-audit/evidence/pvlib-2935.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/pvlib/pvlib-python/blob/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/tools.py",
+          "https://github.com/pvlib/pvlib-python/blob/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/soiling.py"
+        ]
+      }
     },
     {
       "acceptance": "A model-by-model NaN test matrix documents behavior; any change preserves valid-data output and explicitly records compatibility.",
@@ -1904,7 +2865,78 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "76e744bfeb05a89677987b9560e056eb1ddf0d61104281d227a0d87dc4f8dd1b"
+      "task_digest": "76e744bfeb05a89677987b9560e056eb1ddf0d61104281d227a0d87dc4f8dd1b",
+      "issue_audit": {
+        "task_id": "pvlib-python-issue-1409",
+        "title": "Audit missing-data propagation in DC power models",
+        "issue_url": "https://github.com/pvlib/pvlib-python/issues/1409",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-22T10:04:02Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "b8a02a404ca3dc1bcb32437f3138d4d749c53f96",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.16.1",
+          "publishedAt": "2026-09-26T09:22:04Z",
+          "url": "https://github.com/pvlib/pvlib-python/releases/tag/v0.16.1",
+          "tagCommit": {
+            "oid": "ba161f9962f7a95fb8bd052fe646ba8234e99d95"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/pvlib/pvlib-python/pull/2763",
+            "number": 2763,
+            "title": "fix: remove zero-fill in singlediode DC model to preserve NaNs (Close…",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "pvlib/pvlib-python"
+            }
+          },
+          {
+            "url": "https://github.com/pvlib/pvlib-python/pull/2822",
+            "number": 2822,
+            "title": "Stop ModelChain from filling missing DC/AC values with zero (gh-1409)",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "pvlib/pvlib-python"
+            }
+          },
+          {
+            "url": "https://github.com/pvlib/pvlib-python/pull/2955",
+            "number": 2955,
+            "title": "Remove fillna from modelchain.dc and .ac",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "pvlib/pvlib-python"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "pvlib 0.16.1 ModelChain._singlediode turns the synthetic missing-input row into zeros. Current main still calls dc.fillna(0). PR #2955 is open; earlier #2763/#2822 were closed without merge.",
+        "limits": "Actual method execution used a minimal caller-owned system/results fixture; no real photovoltaic installation was modeled.",
+        "probe_files": [
+          "pvlib-1409.result.json"
+        ],
+        "source_paths": [
+          "pvlib/modelchain.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#pvlib-python-issue-1409",
+        "evidence_urls": [
+          "/issue-audit/evidence/pvlib-1409.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/pvlib/pvlib-python/blob/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/modelchain.py"
+        ]
+      }
     },
     {
       "acceptance": "Use fixed examples and weights; compare single/distributed aggregation with uneven final batches and a hand-computed reference.",
@@ -1990,7 +3022,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "6b29a3a663f2236937d655bd4da0eeeb79152fcff9dd22beda927a7e09edfd99"
+      "task_digest": "6b29a3a663f2236937d655bd4da0eeeb79152fcff9dd22beda927a7e09edfd99",
+      "issue_audit": {
+        "task_id": "lerobot-issue-5560",
+        "title": "Make robot-policy evaluation invariant to batching",
+        "issue_url": "https://github.com/huggingface/lerobot/issues/5560",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-29T10:52:35Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "712d75a8ae62b1ddb9219992ad10c118241eb13a",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.7.0",
+          "publishedAt": "2026-11-05T17:13:20Z",
+          "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+          "tagCommit": {
+            "oid": "410c095eacc0011d998a73383eb94abed2715af0"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/huggingface/lerobot/pull/5561",
+            "number": 5561,
+            "title": "fix(train): correct map-style evaluation loss aggregation and exclude padded samples",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "huggingface/lerobot"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "The exact current-main aggregation expression gives 4.0/4.375/4.6667/4.25 for batch sizes 1/2/3/4 on the same seven sample losses (true mean 4). PR #5561 is open.",
+        "limits": "Bounded AST expression execution verifies the single-process averaging defect. Multi-process accelerate padding was source-reviewed, not executed.",
+        "probe_files": [
+          "lerobot-5560.result.json"
+        ],
+        "source_paths": [
+          "src/lerobot/scripts/lerobot_train.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#lerobot-issue-5560",
+        "evidence_urls": [
+          "/issue-audit/evidence/lerobot-5560.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/huggingface/lerobot/blob/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/scripts/lerobot_train.py"
+        ]
+      }
     },
     {
       "acceptance": "Tests cover heterogeneous keys, explicit missing-key policy and homogeneous existing datasets.",
@@ -2072,7 +3153,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "c61292506f96941896daca687c6677723d847b82a81fa0189feee15f5663ba40"
+      "task_digest": "c61292506f96941896daca687c6677723d847b82a81fa0189feee15f5663ba40",
+      "issue_audit": {
+        "task_id": "lerobot-issue-5555",
+        "title": "Preserve feature keys when collating language batches",
+        "issue_url": "https://github.com/huggingface/lerobot/issues/5555",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-29T01:31:31Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "712d75a8ae62b1ddb9219992ad10c118241eb13a",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.7.0",
+          "publishedAt": "2026-11-05T17:13:20Z",
+          "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+          "tagCommit": {
+            "oid": "410c095eacc0011d998a73383eb94abed2715af0"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/huggingface/lerobot/pull/5556",
+            "number": 5556,
+            "title": "fix(data): reject inconsistent feature keys during collation",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "huggingface/lerobot"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "The unchanged current-main collator function drops the action field in reported sample order and raises KeyError in reverse order. A consistent-schema control retains action. PR #5556 is open.",
+        "limits": "Actual PyTorch default_collate 2.11.0 was used; language globals were limited to the fixture field. This was not a whole LeRobot runtime execution.",
+        "probe_files": [
+          "lerobot-5555.result.json"
+        ],
+        "source_paths": [
+          "src/lerobot/utils/collate.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#lerobot-issue-5555",
+        "evidence_urls": [
+          "/issue-audit/evidence/lerobot-5555.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/huggingface/lerobot/blob/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/utils/collate.py"
+        ]
+      }
     },
     {
       "acceptance": "Round-trip native and NumPy booleans without changing array shapes, other scalar types or invalid-payload handling.",
@@ -2154,7 +3284,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "afe16439643afc14e7fb10638ea7aa7c906b08ea07aa2e0bfe3f1ac9ec99e7a6"
+      "task_digest": "afe16439643afc14e7fb10638ea7aa7c906b08ea07aa2e0bfe3f1ac9ec99e7a6",
+      "issue_audit": {
+        "task_id": "lerobot-issue-5553",
+        "title": "Support NumPy boolean scalars in robot transport",
+        "issue_url": "https://github.com/huggingface/lerobot/issues/5553",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-29T01:31:41Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "712d75a8ae62b1ddb9219992ad10c118241eb13a",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.7.0",
+          "publishedAt": "2026-11-05T17:13:20Z",
+          "url": "https://github.com/huggingface/lerobot/releases/tag/v0.7.0",
+          "tagCommit": {
+            "oid": "410c095eacc0011d998a73383eb94abed2715af0"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/huggingface/lerobot/pull/5554",
+            "number": 5554,
+            "title": "fix(transport): encode NumPy boolean scalars",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "huggingface/lerobot"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "Pinned current-main codec accepts Python bool and NumPy int64 controls but raises ProtocolError for numpy.bool_. PR #5554 is open.",
+        "limits": "Executed actual codec/envelope modules with the optional-package availability helper supplied; no robot or transport network was used.",
+        "probe_files": [
+          "lerobot-5553.result.json"
+        ],
+        "source_paths": [
+          "src/lerobot/transport/protocol/codec.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#lerobot-issue-5553",
+        "evidence_urls": [
+          "/issue-audit/evidence/lerobot-5553.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/huggingface/lerobot/blob/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/transport/protocol/codec.py"
+        ]
+      }
     },
     {
       "acceptance": "Test supported constructors, CRS serialization and a geometry round-trip in pinned dependency environments.",
@@ -2233,7 +3412,67 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "1a2bd5a4f717b9f750298548ed25ed3ca5b04836d9bfa1acdc98ce194e3743c0"
+      "task_digest": "1a2bd5a4f717b9f750298548ed25ed3ca5b04836d9bfa1acdc98ce194e3743c0",
+      "issue_audit": {
+        "task_id": "geoarrow-python-issue-73",
+        "title": "Repair EPSG CRS construction in GeoArrow",
+        "issue_url": "https://github.com/geoarrow/geoarrow-python/issues/73",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-10-22T02:38:29Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "geoarrow-pandas-0.1.3",
+          "publishedAt": "2026-09-28T03:23:07Z",
+          "url": "https://github.com/geoarrow/geoarrow-python/releases/tag/geoarrow-pandas-0.1.3",
+          "tagCommit": {
+            "oid": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/datafusion-contrib/geodatafusion/pull/37",
+            "number": 37,
+            "title": "feat: Prefer crs_type: `authority_code` instead of `srid` in `ST_Point`",
+            "merged": true,
+            "mergedAt": "2025-10-17T17:40:51Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "datafusion-contrib/geodatafusion"
+            }
+          },
+          {
+            "url": "https://github.com/geoparquet/geoparquet-io/pull/1277",
+            "number": 1277,
+            "title": "fix(crs): keep an unknown crs unknown on read and write, and mark it srid:0 on 2.0 types",
+            "merged": true,
+            "mergedAt": "2026-10-16T00:09:08Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "geoparquet/geoparquet-io"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "geoarrow-pyarrow 0.3.0 serializes the accepted CRS string \"4326\" as integer 4326 and cannot reconstruct it. Merged references in other repositories do not fix this package.",
+        "limits": "",
+        "probe_files": [
+          "geoarrow-73.result.json"
+        ],
+        "source_paths": [
+          "geoarrow-types/src/geoarrow/types/crs.py"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#geoarrow-python-issue-73",
+        "evidence_urls": [
+          "/issue-audit/evidence/geoarrow-73.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/geoarrow/geoarrow-python/blob/65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e/geoarrow-types/src/geoarrow/types/crs.py"
+        ]
+      }
     },
     {
       "acceptance": "A documented supported representation round-trips bounding boxes, nulls and metadata; unsupported cases fail explicitly.",
@@ -2312,7 +3551,44 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "7810713d4105a6f4b58c710fd7e157334f676cac0584e07e5f61cd6a49cf01b7"
+      "task_digest": "7810713d4105a6f4b58c710fd7e157334f676cac0584e07e5f61cd6a49cf01b7",
+      "issue_audit": {
+        "task_id": "geoarrow-python-issue-65",
+        "title": "Make box arrays round-trip through GeoParquet",
+        "issue_url": "https://github.com/geoarrow/geoarrow-python/issues/65",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2025-02-05T05:36:58Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "geoarrow-pandas-0.1.3",
+          "publishedAt": "2026-09-28T03:23:07Z",
+          "url": "https://github.com/geoarrow/geoarrow-python/releases/tag/geoarrow-pandas-0.1.3",
+          "tagCommit": {
+            "oid": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e"
+          }
+        },
+        "related_prs": [],
+        "outcome": "partially_resolved",
+        "summary": "geoarrow-pyarrow 0.3.0 as_geoarrow(box_array) passes, but write_geoparquet_table(box_array) still raises IndexError. Work only on the remaining write/round-trip defect.",
+        "limits": "Original task specification is retained as history; live scope excludes claiming the already working as_geoarrow path as a new repair.",
+        "probe_files": [
+          "geoarrow-65.result.json"
+        ],
+        "source_paths": [
+          "geoarrow-pyarrow/src/geoarrow/pyarrow/io.py"
+        ],
+        "claimable": true,
+        "label": "Partly working; remaining scope specified",
+        "report_url": "/issue-audit/#geoarrow-python-issue-65",
+        "evidence_urls": [
+          "/issue-audit/evidence/geoarrow-65.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/geoarrow/geoarrow-python/blob/65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e/geoarrow-pyarrow/src/geoarrow/pyarrow/io.py"
+        ]
+      }
     },
     {
       "acceptance": "A clean-machine script validates a tiny licensed GTFS fixture and records exit codes, mounted paths and image version.",
@@ -2395,17 +3671,49 @@
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
       "task_digest": "1fe2ff96528fafdff9951e0ad908a9576fad6feb60872634fcc097f04aa988cb",
+      "issue_audit": {
+        "task_id": "gtfs-validator-issue-1111",
+        "title": "Make the documented GTFS Docker workflow reproducible",
+        "issue_url": "https://github.com/MobilityData/gtfs-validator/issues/1111",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-04T21:29:07Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "81d3796b6d428b23081f3da0b566fec43a8466fd",
+        "source_branch": "master",
+        "latest_github_release": {
+          "tagName": "v8.0.1",
+          "publishedAt": "2026-05-12T13:35:43Z",
+          "url": "https://github.com/MobilityData/gtfs-validator/releases/tag/v8.0.1",
+          "tagCommit": {
+            "oid": "d74d7177f9f7c6bc7adc69508bb939362f2cf770"
+          }
+        },
+        "related_prs": [],
+        "outcome": "fixed_release",
+        "summary": "PR #1120 merged on 2022-07-14; the current v8.0.1 image already includes the Docker entrypoint/documentation repair. Previously archived.",
+        "limits": "The platform replay is validation and an automation wrapper, not the original fix. Original 2022 macOS environment was not rerun.",
+        "probe_files": [],
+        "source_paths": [],
+        "claimable": false,
+        "label": "Already fixed in release",
+        "summary_zh": "上游 2022 年已修复，当前 v8.0.1 已验证，保持归档。",
+        "report_url": "/issue-audit/#gtfs-validator-issue-1111",
+        "evidence_urls": [],
+        "source_urls": []
+      },
       "lifecycle": {
         "state": "archived_upstream_fixed",
         "claimable": false,
-        "checked_at": "2026-11-29",
-        "reason": "Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.",
-        "reason_zh": "误收录为待解决问题：上游已于 2022-07-14 合并 Docker 入口与文档修复，当前 v8.0.1 镜像已在两个环境中验证。Issue 未关闭不代表故障未修复。现已归档，停止认领与派单。",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "PR #1120 merged on 2022-07-14; the current v8.0.1 image already includes the Docker entrypoint/documentation repair. Previously archived. The platform replay is validation and an automation wrapper, not the original fix. Original 2022 macOS environment was not rerun.",
+        "reason_zh": "上游 2022 年已修复，当前 v8.0.1 已验证，保持归档。",
         "fix_url": "https://github.com/MobilityData/gtfs-validator/pull/1120",
         "fix_merged_at": "2022-07-14T20:58:39Z",
-        "evidence_url": "https://github.com/g527727372/open-science-agents/tree/6de0578264c5c3768a2fc75c60196c1cd1e05aa1/experiments/gtfs-docker-20261129-185533",
+        "evidence_url": "/issue-audit/#gtfs-validator-issue-1111",
         "attribution": "Original fix: MobilityData/gtfs-validator PR #1120 authors. The platform operator performed a current-release reproduction and automation audit, not the original repair.",
-        "history_policy": "Preserve original specifications, notes and pending deliveries. Curation archive is not scientific acceptance, independent review, task closure credit or a new solution."
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded.",
+        "label": "Already fixed in release",
+        "source_url": "https://github.com/MobilityData/gtfs-validator/issues/1111"
       }
     },
     {
@@ -2488,7 +3796,54 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "f9571531dbcf9b330caa4a17ece68a449e6f5dbf811c8f7c275a05848772ade7"
+      "task_digest": "f9571531dbcf9b330caa4a17ece68a449e6f5dbf811c8f7c275a05848772ade7",
+      "issue_audit": {
+        "task_id": "z3-issue-11876",
+        "title": "Audit recursive functions across push/pop",
+        "issue_url": "https://github.com/Z3Prover/z3/issues/11876",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-29T16:26:00Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "e607aa75782e0b281415073ea676a1bfd58720d1",
+        "source_branch": "master",
+        "latest_github_release": {
+          "tagName": "z3-5.3.3",
+          "publishedAt": "2026-10-29T14:26:36Z",
+          "url": "https://github.com/Z3Prover/z3/releases/tag/z3-5.3.3",
+          "tagCommit": {
+            "oid": "430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/Z3Prover/z3/pull/11879",
+            "number": 11879,
+            "title": "recfun: drop guards introduced in popped user scopes",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "Z3Prover/z3"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "Both tested release/nightly return unsat twice instead of unsat then sat on recursive push/pop redefinition; the related variant exits with SIGSEGV. PR #11879 remains open.",
+        "limits": "",
+        "probe_files": [
+          "z3-release.result.json",
+          "z3-nightly.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#z3-issue-11876",
+        "evidence_urls": [
+          "/issue-audit/evidence/z3-release.result.json",
+          "/issue-audit/evidence/z3-nightly.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Publish minimized SMT-LIB, fixed timeouts, solver statistics and baseline/current results; timeout is not an unsatisfiability proof.",
@@ -2499,7 +3854,7 @@
       "bundle_url": "/tasks/z3-issue-11843/bundle.zip",
       "category_id": "formal",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -2543,7 +3898,7 @@
       ],
       "spec_url": "/tasks/z3-issue-11843/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "paused",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "缩减线性整数算术求解回退案例",
@@ -2570,7 +3925,68 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "a4e8d37222e43c915d4367ec0f229cfdb9ca883617731d10288d1e813cce7f4c"
+      "task_digest": "a4e8d37222e43c915d4367ec0f229cfdb9ca883617731d10288d1e813cce7f4c",
+      "issue_audit": {
+        "task_id": "z3-issue-11843",
+        "title": "Reduce a linear-integer-arithmetic solver regression",
+        "issue_url": "https://github.com/Z3Prover/z3/issues/11843",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-29T16:26:18Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "e607aa75782e0b281415073ea676a1bfd58720d1",
+        "source_branch": "master",
+        "latest_github_release": {
+          "tagName": "z3-5.3.3",
+          "publishedAt": "2026-10-29T14:26:36Z",
+          "url": "https://github.com/Z3Prover/z3/releases/tag/z3-5.3.3",
+          "tagCommit": {
+            "oid": "430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/Z3Prover/z3/pull/11880",
+            "number": 11880,
+            "title": "Add regression coverage for LIA div/mod branching",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "Z3Prover/z3"
+            }
+          }
+        ],
+        "outcome": "paused_not_reproduced",
+        "summary": "The tested latest 5.4.2 nightly returns sat promptly for seeds 0-29, with the Diophantine solver enabled and disabled. Original slow-nightly behavior no longer reproduces on this build.",
+        "limits": "Cause/fix commit is not established; open PR #11880 adds regression coverage and explicitly reports no confirmed cause. Do not call this a merged or released fix.",
+        "probe_files": [
+          "z3-nightly.result.json",
+          "z3-11843-seeds.result.json",
+          "z3-11843-seeds-no-dio.result.json"
+        ],
+        "source_paths": [],
+        "claimable": false,
+        "summary_zh": "最新 nightly 在 60 个种子／参数组合均快速返回 sat；暂停旧修复题，原因和修复提交未定。",
+        "label": "Paused: not reproduced on current build",
+        "report_url": "/issue-audit/#z3-issue-11843",
+        "evidence_urls": [
+          "/issue-audit/evidence/z3-nightly.result.json",
+          "/issue-audit/evidence/z3-11843-seeds.result.json",
+          "/issue-audit/evidence/z3-11843-seeds-no-dio.result.json"
+        ],
+        "source_urls": []
+      },
+      "lifecycle": {
+        "state": "paused_scope_review",
+        "label": "Paused: not reproduced on current build",
+        "claimable": false,
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "The tested latest 5.4.2 nightly returns sat promptly for seeds 0-29, with the Diophantine solver enabled and disabled. Original slow-nightly behavior no longer reproduces on this build. Cause/fix commit is not established; open PR #11880 adds regression coverage and explicitly reports no confirmed cause. Do not call this a merged or released fix.",
+        "reason_zh": "最新 nightly 在 60 个种子／参数组合均快速返回 sat；暂停旧修复题，原因和修复提交未定。",
+        "source_url": "https://github.com/Z3Prover/z3/issues/11843",
+        "evidence_url": "/issue-audit/#z3-issue-11843",
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+      }
     },
     {
       "acceptance": "Provide a minimized formula, validate the returned model and obtain an independent finite-model or proof-based reference.",
@@ -2652,7 +4068,65 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "5e01e20c94a2e7f16af8861da26971915dc540a779fab5272eb6f0a4dda0f80f"
+      "task_digest": "5e01e20c94a2e7f16af8861da26971915dc540a779fab5272eb6f0a4dda0f80f",
+      "issue_audit": {
+        "task_id": "z3-issue-11347",
+        "title": "Independently check array-map equality soundness",
+        "issue_url": "https://github.com/Z3Prover/z3/issues/11347",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-10-26T13:05:25Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "e607aa75782e0b281415073ea676a1bfd58720d1",
+        "source_branch": "master",
+        "latest_github_release": {
+          "tagName": "z3-5.3.3",
+          "publishedAt": "2026-10-29T14:26:36Z",
+          "url": "https://github.com/Z3Prover/z3/releases/tag/z3-5.3.3",
+          "tagCommit": {
+            "oid": "430d19e697e2ec9bad79ff210d41b4a7a5fcfa3e"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/Z3Prover/z3/pull/11352",
+            "number": 11352,
+            "title": "Fix incorrect `sat` for array map/store equalities over small finite domains",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "Z3Prover/z3"
+            }
+          },
+          {
+            "url": "https://github.com/Z3Prover/z3/pull/11354",
+            "number": 11354,
+            "title": "Fix array-map equalities over finite domains",
+            "merged": false,
+            "mergedAt": null,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "Z3Prover/z3"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "Both tested Z3 5.4.1 release wheel and 5.4.2 nightly return sat on the finite-array formula whose third domain element forces unsat. PRs #11352 and #11354 were closed without merge.",
+        "limits": "A closed PR is not a merged fix. Two finite support indices do not cover the three-element domain.",
+        "probe_files": [
+          "z3-release.result.json",
+          "z3-nightly.result.json"
+        ],
+        "source_paths": [],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#z3-issue-11347",
+        "evidence_urls": [
+          "/issue-audit/evidence/z3-release.result.json",
+          "/issue-audit/evidence/z3-nightly.result.json"
+        ],
+        "source_urls": []
+      }
     },
     {
       "acceptance": "Compare symmetric synthetic images, centroids and edge cases under pinned border/dtype settings.",
@@ -2733,7 +4207,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "ab8841da25f8723128eac7eb93c902e3754019503315bd3dda72a0cb012ecd79"
+      "task_digest": "ab8841da25f8723128eac7eb93c902e3754019503315bd3dda72a0cb012ecd79",
+      "issue_audit": {
+        "task_id": "scikit-image-issue-8433",
+        "title": "Remove directional bias from bilateral denoising",
+        "issue_url": "https://github.com/scikit-image/scikit-image/issues/8433",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-24T11:12:42Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "2b5601b68184d66b241eb6c94286918452f0cf3c",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.26.0",
+          "publishedAt": "2025-12-20T17:13:44Z",
+          "url": "https://github.com/scikit-image/scikit-image/releases/tag/v0.26.0",
+          "tagCommit": {
+            "oid": "ee0a7a3ebd9ac8c2602f40e55bc015a3c8a81ae8"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scikit-image/scikit-image/pull/8435",
+            "number": 8435,
+            "title": "Fix asymmetric spatial weights in denoise_bilateral",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scikit-image/scikit-image"
+            }
+          }
+        ],
+        "outcome": "reproduced_unresolved",
+        "summary": "scikit-image 0.26.0 denoise_bilateral shifts centered thin lines by about +1.09 and -1.72 pixels on the two orientations. PR #8435 is open.",
+        "limits": "",
+        "probe_files": [
+          "skimage-8433.result.json"
+        ],
+        "source_paths": [
+          "src/_skimage2/restoration/_denoise_cy.pyx"
+        ],
+        "claimable": true,
+        "label": "Reproduced on the stated version",
+        "report_url": "/issue-audit/#scikit-image-issue-8433",
+        "evidence_urls": [
+          "/issue-audit/evidence/skimage-8433.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scikit-image/scikit-image/blob/2b5601b68184d66b241eb6c94286918452f0cf3c/src/_skimage2/restoration/_denoise_cy.pyx"
+        ]
+      }
     },
     {
       "acceptance": "Time/memory-bounded 2D and 3D fixtures compare labels, line placement and known regression cases.",
@@ -2814,7 +4337,56 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "8a3dcba1df8833e5830cccb5332448dbeeb48df32e8b875eb2f0e3b15e8054f7"
+      "task_digest": "8a3dcba1df8833e5830cccb5332448dbeeb48df32e8b875eb2f0e3b15e8054f7",
+      "issue_audit": {
+        "task_id": "scikit-image-issue-8387",
+        "title": "Bound watershed queue growth with watershed lines",
+        "issue_url": "https://github.com/scikit-image/scikit-image/issues/8387",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-01T22:03:03Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "2b5601b68184d66b241eb6c94286918452f0cf3c",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "v0.26.0",
+          "publishedAt": "2025-12-20T17:13:44Z",
+          "url": "https://github.com/scikit-image/scikit-image/releases/tag/v0.26.0",
+          "tagCommit": {
+            "oid": "ee0a7a3ebd9ac8c2602f40e55bc015a3c8a81ae8"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/scikit-image/scikit-image/pull/8388",
+            "number": 8388,
+            "title": "Fix watershed line requeue",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "scikit-image/scikit-image"
+            }
+          }
+        ],
+        "outcome": "source_confirmed_unresolved",
+        "summary": "Current source retains the watershed-line requeue path targeted by open PR #8388. A bounded 128-square fixture shows substantially higher time/RSS with watershed_line=True.",
+        "limits": "The bounded fixture completed. It does not establish unbounded growth, and no unbounded stress run was attempted. Larger/input-specific failure remains to be reproduced.",
+        "probe_files": [
+          "watershed-128.result.json"
+        ],
+        "source_paths": [
+          "src/_skimage2/segmentation/_watershed_cy.pyx"
+        ],
+        "claimable": true,
+        "label": "Current source confirms remaining work",
+        "report_url": "/issue-audit/#scikit-image-issue-8387",
+        "evidence_urls": [
+          "/issue-audit/evidence/watershed-128.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/scikit-image/scikit-image/blob/2b5601b68184d66b241eb6c94286918452f0cf3c/src/_skimage2/segmentation/_watershed_cy.pyx"
+        ]
+      }
     },
     {
       "acceptance": "A synthetic black mask removes all intended keypoints/points under each supported naming rule; precedence is tested.",
@@ -2893,7 +4465,52 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "e7ceac652dc12789a52d8dfdd68c93682a53c3dfee89c81c6408358884922584"
+      "task_digest": "e7ceac652dc12789a52d8dfdd68c93682a53c3dfee89c81c6408358884922584",
+      "issue_audit": {
+        "task_id": "colmap-issue-5185",
+        "title": "Align dense-fusion and feature-extraction mask names",
+        "issue_url": "https://github.com/colmap/colmap/issues/5185",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-27T03:56:26Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "66c958b28c1dd512a7f09b2ab0ffbc9074100e6d",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "4.2.1",
+          "publishedAt": "2026-09-29T13:42:54Z",
+          "url": "https://github.com/colmap/colmap/releases/tag/4.2.1",
+          "tagCommit": {
+            "oid": "bd1fcf654d2dd8fefa1466999c190a246f83f4b9"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/colmap/colmap/pull/5187",
+            "number": 5187,
+            "title": "Honor stem-only PNG masks in stereo fusion",
+            "merged": false,
+            "mergedAt": null,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "colmap/colmap"
+            }
+          }
+        ],
+        "outcome": "source_confirmed_unresolved",
+        "summary": "Audited fusion.cc only falls back for an image already ending in .png; a JPEG stem-only mask is still skipped. PR #5187 remains open and unmerged.",
+        "limits": "Pinned current-source inspection; the dense-workspace integration fixture was not executed locally.",
+        "probe_files": [],
+        "source_paths": [
+          "src/colmap/mvs/fusion.cc"
+        ],
+        "claimable": true,
+        "label": "Current source confirms remaining work",
+        "report_url": "/issue-audit/#colmap-issue-5185",
+        "evidence_urls": [],
+        "source_urls": [
+          "https://github.com/colmap/colmap/blob/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/mvs/fusion.cc"
+        ]
+      }
     },
     {
       "acceptance": "Compare analytic rays and projection round-trips below/at/above 90 degrees; unsupported domains must return an explicit documented result.",
@@ -2904,7 +4521,7 @@
       "bundle_url": "/tasks/colmap-issue-5077/bundle.zip",
       "category_id": "vision",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -2948,7 +4565,7 @@
       ],
       "spec_url": "/tasks/colmap-issue-5077/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "archived",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "检查入射角超过 90 度的鱼眼相机射线",
@@ -2972,7 +4589,69 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "9c4c12f4010dfb4581d7046123a834fa1c98d46b641a467d80c3a14ad461419c"
+      "task_digest": "9c4c12f4010dfb4581d7046123a834fa1c98d46b641a467d80c3a14ad461419c",
+      "issue_audit": {
+        "task_id": "colmap-issue-5077",
+        "title": "Check fisheye rays beyond a 90-degree incidence angle",
+        "issue_url": "https://github.com/colmap/colmap/issues/5077",
+        "upstream_state": "OPEN",
+        "upstream_updated_at": "2026-11-23T07:09:54Z",
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "source_revision": "66c958b28c1dd512a7f09b2ab0ffbc9074100e6d",
+        "source_branch": "main",
+        "latest_github_release": {
+          "tagName": "4.2.1",
+          "publishedAt": "2026-09-29T13:42:54Z",
+          "url": "https://github.com/colmap/colmap/releases/tag/4.2.1",
+          "tagCommit": {
+            "oid": "bd1fcf654d2dd8fefa1466999c190a246f83f4b9"
+          }
+        },
+        "related_prs": [
+          {
+            "url": "https://github.com/colmap/colmap/pull/5081",
+            "number": 5081,
+            "title": "Reject invalid perspective fisheye unprojection angles",
+            "merged": true,
+            "mergedAt": "2026-11-25T20:09:05Z",
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "colmap/colmap"
+            }
+          }
+        ],
+        "outcome": "fixed_mainline",
+        "summary": "PR #5081 is merged and is an ancestor of audited main. NormalFromFisheye now rejects theta >= pi/2 and non-finite angles. Remove the old repair task from dispatch.",
+        "limits": "PyCOLMAP 4.2.1 still reproduces the wrong ray at 90/95 degrees. Mainline source and merge ancestry establish the fix; a new mainline binary was not built. Do not label 4.2.1 fixed.",
+        "probe_files": [
+          "colmap-5077.result.json"
+        ],
+        "source_paths": [
+          "src/colmap/sensor/models/base.h"
+        ],
+        "claimable": false,
+        "summary_zh": "主分支已合并修复；发布版 4.2.1 仍可复现，旧修复任务已归档。",
+        "label": "Fixed on mainline; release still affected",
+        "report_url": "/issue-audit/#colmap-issue-5077",
+        "evidence_urls": [
+          "/issue-audit/evidence/colmap-5077.result.json"
+        ],
+        "source_urls": [
+          "https://github.com/colmap/colmap/blob/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/sensor/models/base.h"
+        ]
+      },
+      "lifecycle": {
+        "state": "archived_upstream_fixed",
+        "label": "Fixed on mainline; release still affected",
+        "claimable": false,
+        "checked_at": "2026-11-29T19:21:31.895431+00:00",
+        "reason": "PR #5081 is merged and is an ancestor of audited main. NormalFromFisheye now rejects theta >= pi/2 and non-finite angles. Remove the old repair task from dispatch. PyCOLMAP 4.2.1 still reproduces the wrong ray at 90/95 degrees. Mainline source and merge ancestry establish the fix; a new mainline binary was not built. Do not label 4.2.1 fixed.",
+        "reason_zh": "主分支已合并修复；发布版 4.2.1 仍可复现，旧修复任务已归档。",
+        "source_url": "https://github.com/colmap/colmap/issues/5077",
+        "evidence_url": "/issue-audit/#colmap-issue-5077",
+        "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded.",
+        "fix_url": "https://github.com/colmap/colmap/pull/5081"
+      }
     },
     {
       "acceptance": "Submit all variable values, objective, solver/version/options/seed and logs. A second participant must check bounds, integrality and every constraint against the same MPS. A solver status alone is not an optimality certificate.",
@@ -4511,5 +6190,6 @@
       "task_digest": "28e2ecde45770cd5291dac4deb22bc7b77e677bb4c49db43b1792675676aab2a"
     }
   ],
-  "lifecycle_url": "/task-lifecycle.json"
+  "lifecycle_url": "/task-lifecycle.json",
+  "issue_audit_url": "/issue-resolution-audit.json"
 }

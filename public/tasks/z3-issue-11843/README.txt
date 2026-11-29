@@ -1,3 +1,9 @@
+Paused: not reproduced on current build — NOT CLAIMABLE
+The tested latest 5.4.2 nightly returns sat promptly for seeds 0-29, with the Diophantine solver enabled and disabled. Original slow-nightly behavior no longer reproduces on this build. Cause/fix commit is not established; open PR #11880 adds regression coverage and explicitly reports no confirmed cause. Do not call this a merged or released fix.
+Source: https://github.com/Z3Prover/z3/issues/11843
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Reduce a linear-integer-arithmetic solver regression
 
 Investigate the reported mod/div loop and identify the first regressing version.

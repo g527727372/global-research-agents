@@ -1,0 +1,7 @@
+{
+  "case": "xarray-11946",
+  "exit_code": 0,
+  "stdout": "{\"source_dtype\": \"datetime64[us]\", \"target_dtype\": \"datetime64[ns]\", \"mixed\": [NaN, NaN, NaN], \"extrapolated\": [500.0, 2500.0, 4500.0], \"same_unit_control\": [0.5, 2.5, 4.5], \"expected\": [0.5, 2.5, 4.5]}\n",
+  "stderr": "",
+  "seconds": 1.4922159000416286
+}

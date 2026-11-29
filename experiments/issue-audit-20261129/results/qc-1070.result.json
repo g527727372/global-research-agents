@@ -1,0 +1,7 @@
+{
+  "case": "qc-1070",
+  "exit_code": 0,
+  "stdout": "[{\"input\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [15]}, \"accepted\": true, \"model\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [15], \"dihedral_ranges\": null, \"energy_decrease_thresh\": null, \"energy_upper_limit\": null}}, {\"input\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [0]}, \"accepted\": true, \"model\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [0], \"dihedral_ranges\": null, \"energy_decrease_thresh\": null, \"energy_upper_limit\": null}}, {\"input\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [-15]}, \"accepted\": true, \"model\": {\"dihedrals\": [[0, 1, 2, 3]], \"grid_spacing\": [-15], \"dihedral_ranges\": null, \"energy_decrease_thresh\": null, \"energy_upper_limit\": null}}, {\"input\": {\"dihedrals\": [[0, 1, 2, 2]], \"grid_spacing\": [15]}, \"accepted\": true, \"model\": {\"dihedrals\": [[0, 1, 2, 2]], \"grid_spacing\": [15], \"dihedral_ranges\": null, \"energy_decrease_thresh\": null, \"energy_upper_limit\": null}}]\n",
+  "stderr": "",
+  "seconds": 0.6605605839868076
+}

@@ -1,0 +1,7 @@
+{
+  "case": "scipy-26854",
+  "exit_code": 0,
+  "stdout": "[{\"input\": [1.0, 2.0, 4.0], \"p\": 600, \"actual\": Infinity, \"scaled_reference\": 3.9926826192569265}, {\"input\": [100.0, 200.0], \"p\": 150, \"actual\": Infinity, \"scaled_reference\": 199.07793582064582}, {\"input\": [1e+200, 2e+200], \"p\": 2, \"actual\": Infinity, \"scaled_reference\": 1.5811388300841897e+200}, {\"input\": [0.001, 0.002], \"p\": -150, \"actual\": 0.0, \"scaled_reference\": 0.001004631674402054}]\n",
+  "stderr": "/home/qing/work/global-agent-task-commons/.local/issue-resolution-audit-20261129/venv/lib/python3.12/site-packages/scipy/stats/_stats_py.py:468: RuntimeWarning: overflow encountered in power\n  return _xp_mean(a**float(p), axis=axis, weights=weights)**(1/p)\n",
+  "seconds": 1.5700620010029525
+}

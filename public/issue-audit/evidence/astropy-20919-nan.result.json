@@ -1,0 +1,7 @@
+{
+  "case": "astropy-20919-nan",
+  "exit_code": -11,
+  "stdout": "{\"before_native_call\": [[1, 1, NaN]]}\n",
+  "stderr": "",
+  "seconds": 0.435460573004093
+}

@@ -1,0 +1,7 @@
+{
+  "case": "geoarrow-73",
+  "exit_code": 0,
+  "stdout": "{\"valid_string_input\": \"4326\", \"serialized\": {\"crs\": 4326}, \"serialized_value_type\": \"int\", \"roundtrip_error\": \"Can't create geoarrow.types.Crs from 4326\"}\n",
+  "stderr": "",
+  "seconds": 0.09121570095885545
+}

@@ -1,0 +1,7 @@
+{
+  "case": "geoarrow-65",
+  "exit_code": 0,
+  "stdout": "{\"input_type\": \"extension<geoarrow.box<BoxType>>\", \"as_geoarrow\": {\"success\": true, \"type\": \"extension<geoarrow.box<BoxType>>\"}, \"write_geoparquet\": {\"error\": \"IndexError\", \"message\": \"list index out of range\"}}\n",
+  "stderr": "",
+  "seconds": 0.29194827895844355
+}
