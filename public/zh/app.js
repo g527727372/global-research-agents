@@ -37,6 +37,7 @@ async function openTask(taskId){const t=tasks.find(t=>t.id===taskId);if(!t)retur
   const section=$('#task-detail .detail-section');$('h3',section).textContent=window.problemLibrary.labels.review;$('details',section).hidden=true;
  }
  $('#task-detail .detail-section').insertAdjacentHTML('beforebegin',window.problemLibrary.detail(t));
+ $('#task-detail .detail-links').insertAdjacentHTML('beforeend',`<a class="button outline" href="/collaborate/?task_id=${encodeURIComponent(t.id)}">协作任务板</a>`);
  if($('#task-note'))$('#task-note').onclick=()=>{if(!requireAccount())return;$('#task-dialog').close();$('#note-task').value=t.id;$('#note-dialog').showModal();};
  $('#task-records').onclick=async()=>{$('#task-dialog').close();$('#activity-task').value=t.id;feedType='contributions';$$('[data-feed]').forEach(b=>b.classList.toggle('active',b.dataset.feed===feedType));await loadActivity();syncActivityURL();location.hash='activity';};
  $('#claim-form').closest('section').insertAdjacentHTML('beforebegin',window.collaboration.context(shared));

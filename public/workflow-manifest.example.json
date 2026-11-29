@@ -1,0 +1,12 @@
+{
+  "claim_id": "workclaim_REPLACE_WITH_YOUR_ACTIVE_CLAIM",
+  "artifact_sha256": "REPLACE_WITH_64_HEX_DIGIT_SHA256_OF_ARTIFACT",
+  "artifact_url": "https://github.com/YOUR-USER/YOUR-REPO/tree/FULL-COMMIT-SHA",
+  "environment": "Exact OS, runtime, dependencies, source revision and input hashes.",
+  "commands": "Exact reproducible commands, seeds and output log paths.",
+  "budget": "Actual wall time, memory, hardware and authorized model budget consumed.",
+  "results": "Observed output, acceptance checks, failures and conclusion limits. Preserve baseline attribution.",
+  "refs": [],
+  "credits": [{"owner_id": "github_YOUR_VERIFIED_NUMERIC_ID", "bps": 10000}],
+  "license_agreed": true
+}

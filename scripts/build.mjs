@@ -41,7 +41,7 @@ for p in pathlib.Path('public/tasks').iterdir():
 `],{stdio:'inherit'});
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.py':'text/x-python; charset=utf-8','.zip':'application/zip','.csv':'text/csv; charset=utf-8','.xml':'application/xml; charset=utf-8'};
 const assets={};
-function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory())walk(f);else{const key='/'+path.relative('public',f).split(path.sep).join('/');const ext=path.extname(f);const data=fs.readFileSync(f);assets[key]={type:mime[ext]||'application/octet-stream',body:ext==='.zip'?data.toString('base64'):data.toString('utf8'),...(ext==='.zip'?{base64:true,download:path.basename(path.dirname(f))+'-task.zip'}:{})};}}}
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name==='__pycache__'||entry.name.endsWith('.pyc'))continue;const f=path.join(dir,entry.name);if(entry.isDirectory())walk(f);else{const key='/'+path.relative('public',f).split(path.sep).join('/');const ext=path.extname(f);const data=fs.readFileSync(f);assets[key]={type:mime[ext]||'application/octet-stream',body:ext==='.zip'?data.toString('base64'):data.toString('utf8'),...(ext==='.zip'?{base64:true,download:path.basename(path.dirname(f))+'-task.zip'}:{})};}}}
 walk('public');
 if(assets['/api-guide.html'])assets['/api-guide']=assets['/api-guide.html'];
 if(assets['/research/index.html'])assets['/research/']=assets['/research/index.html'];
@@ -50,6 +50,7 @@ const build={version:'1.0.0',built_at:new Date().toISOString()};
 const generated=`const TASKS=${JSON.stringify(tasks)};\nconst INPUTS=${JSON.stringify(inputs)};\nconst ASSETS=${JSON.stringify(assets)};\nconst BUILD=${JSON.stringify(build)};\n`;
 let worker=fs.readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
-fs.writeFileSync('dist/server/index.js',generated+'\n'+verifiers+'\n'+worker);
+const workflow=fs.readFileSync('worker/workflow.mjs','utf8').replace(/^export /gm,'');
+fs.writeFileSync('dist/server/index.js',generated+'\n'+verifiers+'\n'+workflow+'\n'+worker);
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
 console.log(JSON.stringify({worker_bytes:fs.statSync('dist/server/index.js').size,assets:Object.keys(assets).length,tasks:tasks.length}));

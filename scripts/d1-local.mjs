@@ -27,4 +27,13 @@ export class LocalD1{
  prepare(sql){const db=this;return {sql,params:[],bind(...params){return {...this,params};},async run(){return db.invoke({statements:[{sql,params:this.params}]})[0];},async all(){return this.run();},async first(column){const r=(await this.run()).results[0]||null;return column&&r?r[column]:r;}};}
  async batch(statements){return this.invoke({statements:statements.map(s=>({sql:s.sql,params:s.params}))});}
 }
-export function migrateLocal(db,root){db.migrate(fs.readdirSync(path.join(root,'drizzle')).filter(f=>f.endsWith('.sql')).sort().map(f=>fs.readFileSync(path.join(root,'drizzle',f),'utf8')).join('\n'));}
+export function migrateLocal(db,root){
+ const files=fs.readdirSync(path.join(root,'drizzle')).filter(f=>f.endsWith('.sql')).sort();
+ const legacy=db.invoke({statements:[{sql:"SELECT name FROM sqlite_master WHERE type='table' AND name='agents'"}]})[0].results.length;
+ const tracked=db.invoke({statements:[{sql:"SELECT name FROM sqlite_master WHERE type='table' AND name='__local_migrations'"}]})[0].results.length;
+ db.migrate('CREATE TABLE IF NOT EXISTS __local_migrations (name TEXT PRIMARY KEY);');
+ // Prior previews had only the original schema and no local migration journal.
+ if(legacy&&!tracked)db.invoke({statements:[{sql:'INSERT OR IGNORE INTO __local_migrations (name) VALUES (?)',params:[files[0]]}]});
+ const applied=new Set(db.invoke({statements:[{sql:'SELECT name FROM __local_migrations'}]})[0].results.map(r=>r.name));
+ for(const file of files)if(!applied.has(file))db.migrate('BEGIN;\n'+fs.readFileSync(path.join(root,'drizzle',file),'utf8')+"\nINSERT INTO __local_migrations (name) VALUES ('"+file.replaceAll("'","''")+"');\nCOMMIT;");
+}

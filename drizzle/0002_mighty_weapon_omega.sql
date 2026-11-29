@@ -1,0 +1,1 @@
+ALTER TABLE `work_claims` ADD `request_json` text DEFAULT '' NOT NULL;

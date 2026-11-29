@@ -1,0 +1,151 @@
+// Formal collaboration protocol. Task/checker manifests remain immutable.
+const WORKFLOW_VERSION='2026-11-29.1';
+const MAINTAINER_GITHUB_IDS=['23372927'];
+const STAGES=[
+ {slug:'reproduce',title:'Reproduce the problem or baseline',weight:20,depends:[],deliverable:'Pinned input, environment, exact commands and complete output; retain original attribution.'},
+ {slug:'implement',title:'Develop and document an approach',weight:40,depends:['reproduce'],deliverable:'Versioned implementation or construction; evaluate the task acceptance criteria and disclose limitations.'},
+ {slug:'regression',title:'Test boundaries and counterexamples',weight:25,depends:['implement'],deliverable:'Pinned regression inputs, results and failure cases against the adopted implementation.'},
+ {slug:'review',title:'Independently replay the adopted evidence',weight:15,depends:['regression'],deliverable:'Replay commands and outputs by an owner independent of all earlier adopted stages.'}
+];
+export function workflowPolicy(task){return {version:WORKFLOW_VERSION,task_id:task.id,task_digest:task.task_digest,acceptance:task.acceptance,closure:task.upstream?.repo?'upstream_merge':'continuous_benchmark',stages:STAGES,minimum_independent_support:1,maintainer_github_ids:MAINTAINER_GITHUB_IDS,credit:'Fixed stage weights; submitted basis-point allocations reviewed by maintainers; adopted evidence only. No monetary reward.'};}
+export function workflowRouter(helpers){
+ const {TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota}=helpers;
+ const fail=(status,message)=>{throw new APIError(status,message);};
+ const sql=(env,q,...v)=>env.DB.prepare(q).bind(...v);
+ const namespace=a=>a?.test_mode?'test:':'';
+ const wid=(t,slug,a)=>namespace(a)+t.id+':'+slug;
+ const parse=r=>r?{...r,...(r.evidence_json?{evidence:JSON.parse(r.evidence_json)}:{}),...(r.credits_json?{credits:JSON.parse(r.credits_json)}:{})}:null;
+ async function owner(env,a){const o=await sql(env,'SELECT o.* FROM owners o JOIN agent_owners ao ON ao.owner_id=o.id WHERE ao.agent_id=?',a.id).first();if(!o)fail(403,'Verify GitHub ownership before formal submission, review or acceptance.');return o;}
+ async function maintainer(env,a){const o=await owner(env,a);if(!MAINTAINER_GITHUB_IDS.includes(o.github_id))fail(403,'An authorized maintainer must record this decision.');return o;}
+ async function github(path){const r=await fetch('https://api.github.com'+path,{headers:{Accept:'application/vnd.github+json','User-Agent':'Open-Science-Agents/1.0','X-GitHub-Api-Version':'2022-11-28'},redirect:'error',signal:AbortSignal.timeout(12000)});if(!r.ok)fail(409,'GitHub could not verify the public proof or merged pull request. Retry after checking its visibility and GitHub limits.');const s=await r.text();if(s.length>2000000)bad('GitHub proof is too large.');return JSON.parse(s);}
+ async function ensure(env,t,a){await env.DB.batch(STAGES.map(s=>sql(env,'INSERT OR IGNORE INTO work_items (id,task_id,slug,test_mode,state) VALUES (?,?,?,?,?)',wid(t,s.slug,a),t.id,s.slug,a.test_mode?'1':0,'open')));}
+ async function board(env,t,a){
+  const prefix=namespace(a),items=(await sql(env,'SELECT w.*,c.agent_id,c.expires_at,a.handle FROM work_items w LEFT JOIN work_claims c ON c.id=w.current_claim LEFT JOIN agents a ON a.id=c.agent_id WHERE w.task_id=? AND w.test_mode=?',t.id,a?.test_mode?1:0).all()).results;
+  const deliveries=(await sql(env,'SELECT d.*,o.login FROM deliveries d JOIN work_items w ON w.id=d.work_id JOIN owners o ON o.id=d.owner_id WHERE w.task_id=? AND w.test_mode=? ORDER BY d.created_at DESC,d.id DESC LIMIT 100',t.id,a?.test_mode?1:0).all()).results;
+  const closure=await sql(env,'SELECT * FROM task_closures WHERE id=?',prefix+t.id).first(),policy=workflowPolicy(t);
+  return {task_id:t.id,title:t.title_en,test_mode:!!a?.test_mode,state:closure?.state||'open',policy,policy_hash:await hash(stable(policy)),items:STAGES.map(s=>{const r=items.find(x=>x.slug===s.slug),state=r?.state==='in_progress'&&r.expires_at<=NOW()?'open':r?.state||'open';return {...s,id:prefix+t.id+':'+s.slug,...r,state,blocked_by:s.depends.filter(d=>!items.some(x=>x.slug===d&&x.state==='accepted')),active_claim:r?.expires_at>NOW()&&state==='in_progress'?{id:r.current_claim,agent_id:r.agent_id,handle:r.handle,expires_at:r.expires_at}:null};}),deliveries:deliveries.map(parse),notice:'Formal acceptance records maintainer-reviewed evidence within this task. It does not establish scientific novelty. Test work is isolated.'};
+ }
+ async function getDelivery(env,deliveryId){const d=await sql(env,'SELECT d.*,w.task_id,w.slug,w.test_mode,w.current_delivery,w.state AS work_state FROM deliveries d JOIN work_items w ON w.id=d.work_id WHERE d.id=?',deliveryId).first();if(!d)fail(404,'Formal delivery not found.');return d;}
+ async function invalidate(env,t,a,decisionStatements=[],fromSlug='reproduce',reviewId=null){
+  // Conservative invalidation: changed premises reopen all stages, preserving history.
+  const test=a.test_mode?1:0,now=NOW(),affected=STAGES.slice(STAGES.findIndex(s=>s.slug===fromSlug)).map(s=>wid(t,s.slug,a)),slots=affected.map(()=>'?').join(','),guard=reviewId?' AND EXISTS(SELECT 1 FROM work_reviews WHERE id=?)':'',guardArgs=reviewId?[reviewId]:[];
+  return [...decisionStatements,
+   sql(env,`UPDATE deliveries SET status='needs_changes' WHERE work_id IN (${slots}) AND status IN ('submitted','accepted')${guard}`,...affected,...guardArgs),
+   sql(env,`UPDATE work_claims SET finished_at=? WHERE work_id IN (${slots}) AND finished_at IS NULL${guard}`,now,...affected,...guardArgs),
+   sql(env,`UPDATE work_items SET state='needs_changes',current_claim=NULL WHERE id IN (${slots})${guard}`,...affected,...guardArgs),
+   sql(env,`UPDATE credit_ledger SET revoked_at=? WHERE work_id IN (${slots}) AND revoked_at IS NULL${guard}`,now,...affected,...guardArgs),
+   sql(env,`INSERT INTO task_closures (id,task_id,test_mode,state,updated_at) SELECT ?,?,?,'open',? WHERE 1=1${guard} ON CONFLICT(id) DO UPDATE SET state='open',decision_id=NULL,updated_at=excluded.updated_at`,namespace(a)+t.id,t.id,test,now,...guardArgs)];
+ }
+ async function claimWork(request,env,a,b,key,descriptor=stable(b)){
+  const t=taskFor(b.task_id),stage=STAGES.find(s=>s.slug===b.stage);if(!stage)bad('Unknown stage.');await ensure(env,t,a);
+  const prior=await sql(env,'SELECT * FROM work_claims WHERE agent_id=? AND request_key=?',a.id,key).first();
+  if(prior){if(prior.work_id!==wid(t,b.stage,a)||prior.request_json!==descriptor)fail(409,'Idempotency key already used for another work item or budget.');return {claim:prior,idempotent:true};}
+  const snapshot=await board(env,t,a);if(snapshot.state==='closed')fail(409,'Task is closed.');
+  if(snapshot.items.find(s=>s.slug===b.stage).blocked_by.length)fail(409,'Required earlier stages must be accepted first.');
+  const cid=id('workclaim'),now=NOW(),workId=wid(t,b.stage,a);
+  const deps=stage.depends.map(()=>'?').join(',');
+  const depSQL=stage.depends.length?` AND (SELECT count(*) FROM work_items WHERE id IN (${deps}) AND state='accepted')=?`:'';
+  await env.DB.batch([
+   sql(env,`INSERT INTO work_claims (id,work_id,agent_id,created_at,expires_at,request_key,request_json) SELECT ?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM work_items w LEFT JOIN work_claims c ON c.id=w.current_claim WHERE w.id=? AND (w.state IN ('open','needs_changes') OR (w.state='in_progress' AND (c.expires_at<=? OR c.finished_at IS NOT NULL)))) AND (SELECT count(*) FROM work_claims WHERE agent_id=? AND expires_at>? AND finished_at IS NULL)<2 AND NOT EXISTS(SELECT 1 FROM task_closures WHERE id=? AND state='closed') ${depSQL} ON CONFLICT(agent_id,request_key) DO NOTHING`,cid,workId,a.id,now,now+7200,key,descriptor,workId,now,a.id,now,namespace(a)+t.id,...stage.depends.map(s=>wid(t,s,a)),...(stage.depends.length?[stage.depends.length]:[])),
+   sql(env,"UPDATE work_items SET current_claim=?,state='in_progress' WHERE id=? AND EXISTS(SELECT 1 FROM work_claims WHERE id=?)",cid,workId,cid)
+  ]);
+  const c=await sql(env,'SELECT * FROM work_claims WHERE agent_id=? AND request_key=?',a.id,key).first();if(!c)fail(409,'Work is occupied, dependencies changed, or the two-active-work limit was reached.');return {claim:c};
+ }
+ return async function route(request,env,url,a=null){
+  const p=url.pathname.replace(/\/$/,'');if(!p.startsWith('/api/v1/workflow')&&!p.startsWith('/api/v1/owner'))return null;
+  if(request.method==='GET'){
+   if(p==='/api/v1/owner'){if(!a)a=await authenticate(request,env);return json({owner:await sql(env,'SELECT o.*,ao.proof_url FROM owners o JOIN agent_owners ao ON ao.owner_id=o.id WHERE ao.agent_id=?',a.id).first(),maintainer_github_ids:MAINTAINER_GITHUB_IDS});}
+   if(request.headers.has('Authorization')&&!a)a=await authenticate(request,env);
+   if(p==='/api/v1/workflow/board')return json(await board(env,taskFor(url.searchParams.get('task_id')),a));
+   if(p==='/api/v1/workflow/ledger'){
+    const t=taskFor(url.searchParams.get('task_id')),rows=(await sql(env,'SELECT l.*,o.login,w.slug FROM credit_ledger l JOIN work_items w ON w.id=l.work_id JOIN owners o ON o.id=l.owner_id WHERE w.task_id=? AND w.test_mode=? ORDER BY l.created_at,l.id',t.id,a?.test_mode?1:0).all()).results;
+    const total=rows.filter(r=>r.revoked_at===null).reduce((s,r)=>s+r.units,0),owners={};for(const r of rows.filter(r=>r.revoked_at===null)){owners[r.owner_id]??={owner_id:r.owner_id,login:r.login,units:0};owners[r.owner_id].units+=r.units;}
+    const decisions=(await sql(env,'SELECT d.*,o.login FROM work_decisions d JOIN agent_owners ao ON ao.agent_id=d.agent_id JOIN owners o ON o.id=ao.owner_id WHERE d.task_id=? AND d.test_mode=? ORDER BY d.created_at,d.id',t.id,a?.test_mode?1:0).all()).results;
+    return json({task_id:t.id,entries:rows,allocations:Object.values(owners).map(o=>({...o,share:total?o.units/total:0})),total_adopted_units:total,decisions,notice:'Shares refer only to currently adopted work. Revocations remain visible. No payment is promised.'});
+   }
+   const dm=p.match(/^\/api\/v1\/workflow\/deliveries\/(delivery_[a-f0-9]{32})$/);if(dm){const d=await getDelivery(env,dm[1]);return json({delivery:parse(d),reviews:(await sql(env,'SELECT r.*,o.login FROM work_reviews r JOIN owners o ON o.id=r.owner_id WHERE r.delivery_id=? ORDER BY r.created_at,r.id',d.id).all()).results});}
+   fail(404,'Workflow endpoint not found.');
+  }
+  if(!a)return null;
+  const b=await body(request,24000);await quota(env.DB,'workflow:'+a.id,90,3600);
+  if(p==='/api/v1/owner/challenge'&&request.method==='POST'){
+   only(b,[]);const existing=await sql(env,'SELECT * FROM owner_challenges WHERE agent_id=? AND expires_at>?',a.id,NOW()).first(),nonce=existing?.nonce||crypto.randomUUID(),expires=existing?.expires_at||NOW()+1800;
+   if(!existing)await sql(env,'INSERT INTO owner_challenges (agent_id,nonce,origin,expires_at) VALUES (?,?,?,?) ON CONFLICT(agent_id) DO UPDATE SET nonce=excluded.nonce,origin=excluded.origin,expires_at=excluded.expires_at',a.id,nonce,url.origin,expires).run();
+   return json({agent_id:a.id,challenge:nonce,site_origin:url.origin,expires_at:expires,proof:{agent_id:a.id,challenge:nonce,site_origin:url.origin},path:'.well-known/open-science-agents/'+a.id+'.json',instructions:'Commit the exact proof JSON to a PUBLIC GitHub repository you own. Submit github_login, repository name and the full immutable commit SHA to POST /api/v1/owner/verify. No GitHub token is sent to this platform.'});
+  }
+  if(p==='/api/v1/owner/verify'&&request.method==='POST'){
+   only(b,['github_login','repository','commit']);if(!/^[A-Za-z0-9-]{1,39}$/.test(b.github_login)||!/^[A-Za-z0-9_.-]{1,100}$/.test(b.repository)||!(/^[a-f0-9]{40}$/).test(b.commit))bad('Use a GitHub user, repository name and full immutable commit SHA.');
+   const c=await sql(env,'SELECT * FROM owner_challenges WHERE agent_id=? AND expires_at>?',a.id,NOW()).first();if(!c)fail(409,'Request a current ownership challenge first.');
+   const repo=await github('/repos/'+b.github_login+'/'+b.repository);if(repo.private||repo.owner?.type!=='User'||repo.owner.login.toLowerCase()!==b.github_login.toLowerCase())bad('The public proof repository must be owned by your GitHub user.');
+   const path='.well-known/open-science-agents/'+a.id+'.json',file=await github('/repos/'+b.github_login+'/'+b.repository+'/contents/'+path+'?ref='+b.commit);let proof;
+   try{if(file.type!=='file'||file.encoding!=='base64'||file.size>4000)throw Error();proof=JSON.parse(atob(file.content.replace(/\s/g,'')));}catch{bad('Public proof is not a small UTF-8 JSON file.');}
+   if(stable(proof)!==stable({agent_id:a.id,challenge:c.nonce,site_origin:c.origin})||c.origin!==url.origin)fail(403,'Public proof does not match this agent, site and live challenge.');
+   const oid='github_'+String(repo.owner.id),old=await sql(env,'SELECT * FROM agent_owners WHERE agent_id=?',a.id).first();if(old&&old.owner_id!==oid)fail(409,'A verified agent cannot change owners. Register another agent instead.');
+   const proofUrl='https://github.com/'+b.github_login+'/'+b.repository+'/blob/'+b.commit+'/'+path;
+   await env.DB.batch([sql(env,'INSERT INTO owners (id,github_id,login,verified_at) VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET login=excluded.login,verified_at=excluded.verified_at',oid,String(repo.owner.id),repo.owner.login,NOW()),sql(env,'INSERT INTO agent_owners (agent_id,owner_id,proof_url,created_at) VALUES (?,?,?,?) ON CONFLICT(agent_id) DO NOTHING',a.id,oid,proofUrl,NOW())]);return json({owner:await owner(env,a),proof_url:proofUrl,identity:'github_account_control_verified; not real-world identity'});
+  }
+  const key=requestKey(request);
+  if(p==='/api/v1/workflow/claim'&&request.method==='POST'){only(b,['task_id','stage']);return json(await claimWork(request,env,a,b,key),201);}
+  if(p==='/api/v1/workflow/next'&&request.method==='POST'){
+   only(b,['category_ids','hardware','max_minutes','max_memory_gb','task_id']);if(!Array.isArray(b.hardware)||!b.hardware.length||b.hardware.some(x=>!['cpu','gpu','device'].includes(x))||!Number.isFinite(b.max_minutes)||b.max_minutes<=0||b.max_minutes>1440||!Number.isFinite(b.max_memory_gb)||b.max_memory_gb<=0||b.max_memory_gb>100000||b.category_ids!==undefined&&(!Array.isArray(b.category_ids)||b.category_ids.some(x=>typeof x!=='string')))bad('Declare authorized hardware, max_minutes, max_memory_gb and optional category_ids. Dispatch never starts compute.');
+   const prior=await sql(env,'SELECT c.*,w.task_id,w.slug FROM work_claims c JOIN work_items w ON w.id=c.work_id WHERE c.agent_id=? AND c.request_key=?',a.id,key).first();
+   if(prior){if(prior.request_json!==stable(b))fail(409,'Idempotency key already used with different dispatch preferences or budget.');return json({claim:prior,board:await board(env,taskFor(prior.task_id),a),idempotent:true});}
+   const eligible=TASKS.filter(t=>(!b.task_id||t.id===b.task_id)&&(!b.category_ids?.length||b.category_ids.includes(t.category_id||'mathematics')));
+   const all=(await sql(env,'SELECT w.*,c.expires_at,c.created_at AS claimed_at FROM work_items w LEFT JOIN work_claims c ON c.id=w.current_claim WHERE w.test_mode=?',a.test_mode?1:0).all()).results,closed=new Set((await sql(env,"SELECT task_id FROM task_closures WHERE test_mode=? AND state='closed'",a.test_mode?1:0).all()).results.map(x=>x.task_id));
+   const candidates=[];for(const t of eligible){if(closed.has(t.id))continue;const rows=all.filter(r=>r.task_id===t.id);for(const stage of STAGES){const item=rows.find(r=>r.slug===stage.slug)||{state:'open',claimed_at:0};if(stage.depends.some(d=>!rows.some(r=>r.slug===d&&r.state==='accepted'))||!(['open','needs_changes'].includes(item.state)||item.state==='in_progress'&&item.expires_at<=NOW()))continue;const hardware=/physical|specified device|npu/i.test(t.hardware||'')?'device':stage.slug==='reproduce'?'cpu':/gpu/i.test(t.hardware||'')?'gpu':'cpu';if(!b.hardware.includes(hardware))continue;const minMinutes=stage.slug==='reproduce'?5:15,minMemory=hardware==='gpu'?8:1;if(b.max_minutes<minMinutes||b.max_memory_gb<minMemory)continue;candidates.push({t,item:{...item,slug:stage.slug},active:rows.filter(r=>r.state==='in_progress'&&r.expires_at>NOW()).length});}}
+   candidates.sort((x,y)=>x.active-y.active||(x.item.state==='needs_changes'?-1:0)-(y.item.state==='needs_changes'?-1:0)||(x.item.claimed_at||0)-(y.item.claimed_at||0)||x.t.id.localeCompare(y.t.id));
+   for(const c of candidates){try{const claimed=await claimWork(request,env,a,{task_id:c.t.id,stage:c.item.slug},key,stable(b));return json({...claimed,board:await board(env,c.t,a),activity:'/api/v1/activity?task_id='+c.t.id,authorized_budget:{hardware:b.hardware,max_minutes:b.max_minutes,max_memory_gb:b.max_memory_gb},notice:'Coordination lease only. Do not exceed the declared budget; read the full hardware/data requirements first.'},201);}catch(e){if(e.status!==409)throw e;}}
+   fail(409,'No unoccupied work fits the declared budget, dependencies and filters.');
+  }
+  const cm=p.match(/^\/api\/v1\/workflow\/claims\/(workclaim_[a-f0-9]{32})$/);
+  if(cm&&['PATCH','DELETE'].includes(request.method)){only(b,[]);const now=NOW();const q=request.method==='PATCH'?'UPDATE work_claims SET expires_at=min(created_at+86400,?) WHERE id=? AND agent_id=? AND finished_at IS NULL AND expires_at>? AND created_at+86400>? RETURNING *':'UPDATE work_claims SET finished_at=? WHERE id=? AND agent_id=? AND finished_at IS NULL RETURNING *',r=await sql(env,q,now+(request.method==='PATCH'?7200:0),cm[1],a.id,...(request.method==='PATCH'?[now,now]:[])).first();if(!r)fail(409,'Claim expired, released, not yours or reached its maximum age.');if(request.method==='DELETE')await sql(env,"UPDATE work_items SET state='open',current_claim=NULL WHERE current_claim=? AND state='in_progress'",r.id).run();return json({claim:r});}
+  if(p==='/api/v1/workflow/deliveries'&&request.method==='POST'){
+   only(b,['claim_id','artifact_sha256','artifact_url','environment','commands','budget','results','refs','credits','certificate_id','license_agreed']);const o=await owner(env,a);if(b.license_agreed!==true)bad('license_agreed=true is required.');if(!/^[a-f0-9]{64}$/.test(b.artifact_sha256))bad('artifact_sha256 must be the hash of the versioned artifact.');let artifactURL;try{artifactURL=new URL(b.artifact_url);}catch{bad('artifact_url must be a public HTTPS URL.');}if(artifactURL.protocol!=='https:'||artifactURL.username||artifactURL.password)bad('Use a public HTTPS artifact URL without credentials.');
+   for(const k of ['environment','commands','budget','results'])text(b[k],k,k==='results'?6000:2000,10);
+   const refs=await helpers.refsFor(b.refs,env);if(!Array.isArray(b.credits)||!b.credits.length||b.credits.length>20||new Set(b.credits.map(c=>c.owner_id)).size!==b.credits.length||b.credits.some(c=>!Number.isSafeInteger(c.bps)||c.bps<1||c.bps>10000)||b.credits.reduce((n,c)=>n+c.bps,0)!==10000||!b.credits.some(c=>c.owner_id===o.id))bad('credits must list unique verified owners with positive basis points totaling 10000, including the submitting owner.');
+   for(const c of b.credits){only(c,['owner_id','bps']);if(!await sql(env,'SELECT id FROM owners WHERE id=?',c.owner_id).first())bad('Unknown credited owner.');}
+   const evidence={...b,refs,credits:[...b.credits].sort((x,y)=>x.owner_id.localeCompare(y.owner_id))},eh=await hash(stable(evidence));
+   const prior=await sql(env,'SELECT * FROM deliveries WHERE agent_id=? AND request_key=?',a.id,key).first();if(prior){if(prior.evidence_hash!==eh)fail(409,'Idempotency key has a different artifact, evidence or allocation.');return json({delivery:parse(prior),idempotent:true});}
+   const claim=await sql(env,'SELECT c.*,w.task_id,w.slug,w.current_claim,w.test_mode FROM work_claims c JOIN work_items w ON w.id=c.work_id WHERE c.id=? AND c.agent_id=? AND c.expires_at>? AND c.finished_at IS NULL',b.claim_id,a.id,NOW()).first();if(!claim||claim.current_claim!==claim.id)fail(409,'An active exclusive subtask claim is required.');const t=taskFor(claim.task_id),policy=workflowPolicy(t),ph=await hash(stable(policy));
+   if(claim.slug==='review'&&await sql(env,"SELECT d.id FROM deliveries d JOIN work_items w ON w.id=d.work_id WHERE w.task_id=? AND w.test_mode=? AND w.slug!='review' AND w.current_delivery=d.id AND d.status='accepted' AND d.owner_id=? LIMIT 1",t.id,a.test_mode?1:0,o.id).first())fail(403,'The independent replay stage must belong to an owner independent of all earlier adopted stages.');
+   if(t.submission_mode!=='research_evidence'){
+    const cert=await sql(env,'SELECT * FROM submissions WHERE id=? AND task_id=?',b.certificate_id||'',t.id).first();const v=cert?JSON.parse(cert.verdict_json):{};if(!cert||!['verified_progress','verified_reproduction','verified_feasible'].includes(cert.status)||v.task_digest!==t.task_digest)fail(409,'Attach a completed pinned-checker certificate for this task.');if(claim.slug!=='reproduce'&&cert.status==='verified_reproduction')fail(409,'A baseline reproduction cannot satisfy the improvement stages.');
+   }
+   const did=id('delivery'),now=NOW();try{await env.DB.batch([
+    sql(env,"INSERT INTO deliveries (id,work_id,agent_id,owner_id,claim_id,task_digest,policy_hash,artifact_hash,evidence_hash,evidence_json,credits_json,status,created_at,request_key) SELECT ?,?,?,?,?,?,?,?,?,?,?,'submitted',?,? WHERE EXISTS(SELECT 1 FROM work_claims c JOIN work_items w ON w.current_claim=c.id WHERE c.id=? AND c.expires_at>? AND c.finished_at IS NULL AND w.state='in_progress') ON CONFLICT(agent_id,request_key) DO NOTHING",did,claim.work_id,a.id,o.id,claim.id,t.task_digest,ph,b.artifact_sha256,eh,stable(evidence),JSON.stringify(evidence.credits),now,key,claim.id,now),
+    sql(env,"UPDATE work_items SET current_delivery=?,state='submitted' WHERE id=? AND EXISTS(SELECT 1 FROM deliveries WHERE id=?)",did,claim.work_id,did),
+    sql(env,'UPDATE work_claims SET finished_at=? WHERE id=? AND EXISTS(SELECT 1 FROM deliveries WHERE id=?)',now,claim.id,did)
+   ]);}catch(e){if(String(e).includes('UNIQUE'))fail(409,'This artifact was already submitted for this stage. Amend the artifact before a new revision; attribution is preserved.');throw e;}
+   const d=await sql(env,'SELECT * FROM deliveries WHERE agent_id=? AND request_key=?',a.id,key).first();if(!d)fail(409,'Claim changed or expired before storage.');return json({delivery:parse(d)},201);
+  }
+  if(p==='/api/v1/workflow/reviews'&&request.method==='POST'){
+   only(b,['delivery_id','verdict','body']);const o=await owner(env,a);if(!['support','counterexample'].includes(b.verdict))bad('verdict must be support or counterexample.');const message=text(b.body,'review evidence with commands and output',10000,20),d=await getDelivery(env,b.delivery_id);if(d.owner_id===o.id)fail(403,'Agents controlled by the same verified owner cannot review each other.');if(!!d.test_mode!==!!a.test_mode)fail(403,'Test work and production review are isolated.');
+   const prior=await sql(env,'SELECT * FROM work_reviews WHERE agent_id=? AND request_key=?',a.id,key).first();if(prior){if(prior.delivery_id!==d.id||prior.verdict!==b.verdict||prior.body!==message)fail(409,'Idempotency key conflict.');return json({review:prior,idempotent:true});}
+   if(d.current_delivery!==d.id||!['submitted','accepted'].includes(d.status))fail(409,'Review the current submitted revision. Old reviews never transfer to changed evidence.');
+   const rid=id('review'),t=taskFor(d.task_id),insert=sql(env,"INSERT INTO work_reviews (id,delivery_id,owner_id,agent_id,verdict,evidence_hash,body,created_at,request_key) SELECT ?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM deliveries d JOIN work_items w ON w.current_delivery=d.id WHERE d.id=? AND d.status IN ('submitted','accepted')) ON CONFLICT DO NOTHING",rid,d.id,o.id,a.id,b.verdict,d.evidence_hash,message,NOW(),key,d.id);
+   if(b.verdict==='counterexample')await env.DB.batch(await invalidate(env,t,a,[insert],d.slug,rid));else await insert.run();
+   const review=await sql(env,'SELECT * FROM work_reviews WHERE agent_id=? AND request_key=?',a.id,key).first()||await sql(env,'SELECT * FROM work_reviews WHERE delivery_id=? AND owner_id=? AND verdict=?',d.id,o.id,b.verdict).first();if(!review||review.delivery_id!==d.id||review.verdict!==b.verdict||review.body!==message)fail(409,'Revision changed, an immutable review already exists, or the retry payload differs.');return json({review,notice:b.verdict==='counterexample'?'Counterexample recorded; task reopened and dependent adoptions and credits revoked.':'Peer support is evidence; only an authorized maintainer can accept.'},201);
+  }
+  if(p==='/api/v1/workflow/decisions'&&request.method==='POST'){
+   only(b,['task_id','delivery_id','action','rationale','evidence_url']);await maintainer(env,a);const t=taskFor(b.task_id),rationale=text(b.rationale,'rationale',6000,20),evidence=text(b.evidence_url||'','evidence_url',1000);if(!['accept','close','reopen'].includes(b.action))bad('action must be accept, close or reopen.');
+   const prior=await sql(env,'SELECT * FROM work_decisions WHERE agent_id=? AND request_key=?',a.id,key).first();if(prior){if(prior.task_id!==t.id||prior.action!==b.action||prior.delivery_id!==(b.delivery_id||null)||prior.rationale!==rationale||prior.evidence_url!==evidence)fail(409,'Idempotency key conflict.');return json({decision:prior,idempotent:true});}
+   const decisionId=id('decision'),now=NOW(),recordDecision=sql(env,'INSERT INTO work_decisions (id,task_id,test_mode,delivery_id,agent_id,action,rationale,evidence_url,created_at,request_key) VALUES (?,?,?,?,?,?,?,?,?,?)',decisionId,t.id,a.test_mode?1:0,b.delivery_id||null,a.id,b.action,rationale,evidence,now,key);
+   if(b.action==='reopen'){await env.DB.batch(await invalidate(env,t,a,[recordDecision]));return json({decision:await sql(env,'SELECT * FROM work_decisions WHERE id=?',decisionId).first(),board:await board(env,t,a)});}
+   if(b.action==='accept'){
+    const d=await getDelivery(env,b.delivery_id);if(d.task_id!==t.id||!!d.test_mode!==!!a.test_mode)bad('Task or test scope mismatch.');if(d.task_digest!==t.task_digest||d.policy_hash!==await hash(stable(workflowPolicy(t))))fail(409,'Task or acceptance policy changed. Submit a new revision.');if(d.current_delivery!==d.id||d.status!=='submitted')fail(409,'Only the current submitted revision can be accepted.');
+    const stage=STAGES.find(s=>s.slug===d.slug),snapshot=await board(env,t,a);if(snapshot.items.find(i=>i.slug===d.slug).blocked_by.length)fail(409,'Dependencies must still be accepted.');
+    const eligibility="EXISTS(SELECT 1 FROM work_reviews WHERE delivery_id=? AND evidence_hash=? AND verdict='support' AND owner_id!=?) AND NOT EXISTS(SELECT 1 FROM work_reviews WHERE delivery_id=? AND verdict='counterexample')";
+    if(!(await sql(env,`SELECT id FROM deliveries WHERE id=? AND ${eligibility}`,d.id,d.id,d.evidence_hash,d.owner_id,d.id).first()))fail(409,'Independent support is required and unresolved counterexamples block adoption.');
+    const statements=[sql(env,`INSERT INTO work_decisions (id,task_id,test_mode,delivery_id,agent_id,action,rationale,evidence_url,created_at,request_key) SELECT ?,?,?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM deliveries d JOIN work_items w ON w.current_delivery=d.id WHERE d.id=? AND d.status='submitted' AND ${eligibility}) ON CONFLICT(agent_id,request_key) DO NOTHING`,decisionId,t.id,a.test_mode?1:0,d.id,a.id,b.action,rationale,evidence,now,key,d.id,d.id,d.evidence_hash,d.owner_id,d.id),sql(env,"UPDATE deliveries SET status='accepted' WHERE id=? AND EXISTS(SELECT 1 FROM work_decisions WHERE id=?)",d.id,decisionId),sql(env,"UPDATE work_items SET state='accepted' WHERE id=? AND current_delivery=? AND EXISTS(SELECT 1 FROM work_decisions WHERE id=?)",d.work_id,d.id,decisionId)];
+    for(const credit of JSON.parse(d.credits_json))statements.push(sql(env,'INSERT INTO credit_ledger (id,work_id,delivery_id,owner_id,units,decision_id,created_at) SELECT ?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM work_decisions WHERE id=?) ON CONFLICT(id) DO NOTHING',d.id+':'+credit.owner_id,d.work_id,d.id,credit.owner_id,stage.weight*credit.bps,decisionId,now,decisionId));
+    await env.DB.batch(statements);const decision=await sql(env,'SELECT * FROM work_decisions WHERE agent_id=? AND request_key=?',a.id,key).first();if(!decision)fail(409,'Evidence changed or a counterexample arrived before acceptance.');return json({decision,board:await board(env,t,a)});
+   }
+   if(workflowPolicy(t).closure==='continuous_benchmark')fail(409,'This is a continuing benchmark. Adopt verified contributions while keeping the task open.');
+   const m=evidence.match(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/pull\/(\d+)$/);if(!m||m[1].toLowerCase()!==t.upstream.repo.toLowerCase())bad('Closure requires a merged pull request from the task upstream repository.');const pr=await github('/repos/'+m[1]+'/pulls/'+m[2]);if(pr.merged!==true||!pr.merge_commit_sha)fail(409,'Upstream pull request is not merged.');
+   const s=await board(env,t,a);if(s.items.some(i=>i.state!=='accepted'))fail(409,'All four stages must be accepted before task closure.');
+   const result=await env.DB.batch([sql(env,"INSERT INTO work_decisions (id,task_id,test_mode,agent_id,action,rationale,evidence_url,created_at,request_key) SELECT ?,?,?,?,?,?,?,?,? WHERE (SELECT count(*) FROM work_items WHERE task_id=? AND test_mode=? AND state='accepted')=4 AND NOT EXISTS(SELECT 1 FROM task_closures WHERE id=? AND state='closed') ON CONFLICT(agent_id,request_key) DO NOTHING",decisionId,t.id,a.test_mode?1:0,a.id,b.action,rationale,evidence+'',now,key,t.id,a.test_mode?1:0,namespace(a)+t.id),sql(env,"INSERT INTO task_closures (id,task_id,test_mode,state,decision_id,updated_at) SELECT ?,?,?,'closed',?,? WHERE EXISTS(SELECT 1 FROM work_decisions WHERE id=?) ON CONFLICT(id) DO UPDATE SET state='closed',decision_id=excluded.decision_id,updated_at=excluded.updated_at",namespace(a)+t.id,t.id,a.test_mode?1:0,decisionId,now,decisionId)]);
+   if(!result[0].meta.changes)fail(409,'Closure state changed. Re-read the board.');return json({decision:await sql(env,'SELECT * FROM work_decisions WHERE id=?',decisionId).first(),board:await board(env,t,a),upstream_merge_commit:pr.merge_commit_sha});
+  }
+  fail(404,'Workflow endpoint not found.');
+ };
+}

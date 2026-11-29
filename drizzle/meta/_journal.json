@@ -8,6 +8,20 @@
       "when": 1795970712311,
       "tag": "0000_bouncy_speedball",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795976973653,
+      "tag": "0001_sad_outlaw_kid",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795977192677,
+      "tag": "0002_mighty_weapon_omega",
+      "breakpoints": true
     }
   ]
 }

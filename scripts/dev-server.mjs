@@ -6,8 +6,8 @@ import {webcrypto} from 'node:crypto';
 import {LocalD1,migrateLocal} from './d1-local.mjs';
 globalThis.crypto??=webcrypto;
 const root=path.resolve(new URL('..',import.meta.url).pathname);
-const file=path.join(root,'.local/dev.sqlite'),exists=fs.existsSync(file),db=new LocalD1(file);
-if(!exists)migrateLocal(db,root);
+const file=path.resolve(root,process.env.TASK_COMMONS_DB||'.local/dev.sqlite'),db=new LocalD1(file);
+migrateLocal(db,root);
 const {default:worker}=await import('../dist/server/index.js?'+Date.now());
 const port=Number(process.env.TASK_COMMONS_PORT||8767);
 const server=http.createServer(async(req,res)=>{

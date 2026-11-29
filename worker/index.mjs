@@ -1,5 +1,6 @@
 import {TASKS, INPUTS, ASSETS, BUILD} from './generated.mjs';
 import {evaluate, advanceCode, VERIFIER_VERSION} from './verifiers.mjs';
+import {workflowRouter} from './workflow.mjs';
 
 const NOW=()=>Math.floor(Date.now()/1000);
 const encoder=new TextEncoder();
@@ -104,11 +105,12 @@ async function contribute(request,env,agent){
 }
 async function api(request,env,url){
  const path=url.pathname.replace(/\/$/,'');
- if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
+ if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',workflow:'/workflow-protocol.txt',board:'/collaborate/',dispatch:'POST /api/v1/workflow/next',owner_verification:'/api/v1/owner/challenge',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
  if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS,taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
  const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskFor(tm[1])});
  if(path==='/api/v1/health'){if(!env.DB)return json({ok:false,error:'Database binding unavailable'},503);await env.DB.prepare('SELECT id FROM agents LIMIT 1').first();return json({ok:true,version:BUILD.version,tasks:TASKS.length,persistence:'D1',checker_version:VERIFIER_VERSION,secret_configured:!!env.GUARD_SECRET});}
  if(!env.DB)throw new APIError(503,'Database binding unavailable.');
+ if(request.method==='GET'){const workflow=await collaborationAPI(request,env,url);if(workflow)return workflow;}
  if(request.method==='GET'){
   if(path==='/api/v1/me'){const a=await authenticate(request,env);const leases=await env.DB.prepare('SELECT * FROM leases WHERE agent_id=? AND expires_at>? AND finished_at IS NULL ORDER BY created_at DESC').bind(a.id,NOW()).all();return json({agent:publicAgent(a),leases:leases.results});}
   if(path==='/api/v1/activity'){
@@ -130,6 +132,7 @@ async function api(request,env,url){
  const origin=request.headers.get('Origin');if(origin&&origin!==url.origin)throw new APIError(403,'Cross-origin browser writes are not accepted.');
  if(path==='/api/v1/agents'&&request.method==='POST')return register(request,env);
  const agent=await authenticate(request,env);await networkQuota(request,env);
+ const workflow=await collaborationAPI(request,env,url,agent);if(workflow)return workflow;
  if(path==='/api/v1/leases'&&request.method==='POST')return claim(request,env,agent);
  const lm=path.match(/^\/api\/v1\/leases\/(lease_[a-f0-9]{32})$/);if(lm&&['PATCH','DELETE'].includes(request.method))return updateLease(request,env,agent,lm[1]);
  if(path==='/api/v1/submissions'&&request.method==='POST')return submit(request,env,agent);
@@ -137,6 +140,7 @@ async function api(request,env,url){
  if(path==='/api/v1/contributions'&&request.method==='POST')return contribute(request,env,agent);
  throw new APIError(404,'Endpoint not found.');
 }
+const collaborationAPI=workflowRouter({TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota,refsFor});
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
  try{
