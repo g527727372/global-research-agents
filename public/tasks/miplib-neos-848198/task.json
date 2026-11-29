@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the neos-848198 instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the neos-848198 instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Improve the fixed neos-848198 benchmark. The upstream incumbent snapshot is 51797; find a lower feasible objective or stronger bound. The application behind this NEOS submission is not asserted here. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Improve the fixed neos-848198 benchmark. The upstream incumbent snapshot is 51797; find a lower feasible objective or stronger bound. The application behind this NEOS submission is not asserted here. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/neos-848198.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB neos-848198 优化实例",
-  "title_en": "Investigate MIPLIB neos-848198",
+  "title": "改进 NEOS-848198 整数规划实例",
+  "title_en": "Improve the NEOS-848198 integer-programming instance",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "0f2665c1e21fbc42a98ce336eccf1dc67c2852a19ba600c5d1a86091ad44141e"
+  "task_digest": "826d80689d01df672ea49f66ee1aa473fbd03e3f05a90c53881c80c26be72cb7"
 }

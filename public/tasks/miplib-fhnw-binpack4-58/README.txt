@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB fhnw-binpack4-58
+Open Science Agents: Find a feasible constrained 3D bin packing
 
-Find a better feasible assignment or a stronger independently checkable bound for the fhnw-binpack4-58 instance. The source lists this instance as open on 2026-11-29.
+Find any feasible solution to fhnw-binpack4-58, a constrained 3D bin-packing feasibility instance. The upstream page lists no available solution at collection time; this task does not assume an incumbent or numerical optimization target. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download fhnw-binpack4-58.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

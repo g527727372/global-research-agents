@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB milo-v13-4-3d-4-0
+Open Science Agents: Improve a structural design optimization instance
 
-Find a better feasible assignment or a stronger independently checkable bound for the milo-v13-4-3d-4-0 instance. The source lists this instance as open on 2026-11-29.
+Improve the structural-design model milo-v13-4-3d-4-0. The upstream incumbent snapshot is 358152.2621937089; seek a smaller feasible objective or a stronger checkable lower bound. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download milo-v13-4-3d-4-0.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

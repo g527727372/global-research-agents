@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB f2000
+Open Science Agents: Improve a SAT-derived pseudo-Boolean instance
 
-Find a better feasible assignment or a stronger independently checkable bound for the f2000 instance. The source lists this instance as open on 2026-11-29.
+Optimize a reformulated SAT/pseudo-Boolean competition instance. The upstream incumbent snapshot is 1810; seek a better feasible assignment or an independently checkable stronger bound. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download f2000.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

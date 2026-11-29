@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the comp12-2idx instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the comp12-2idx instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Improve the comp12-2idx curriculum-based course timetabling assignment. The upstream incumbent snapshot is 277; seek a feasible lower objective with a fully replayable model/solution pair. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Improve the comp12-2idx curriculum-based course timetabling assignment. The upstream incumbent snapshot is 277; seek a feasible lower objective with a fully replayable model/solution pair. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/comp12-2idx.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB comp12-2idx 优化实例",
-  "title_en": "Investigate MIPLIB comp12-2idx",
+  "title": "降低课程排课模型的惩罚值",
+  "title_en": "Reduce curriculum-based course timetable penalties",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "0eca3dcb9031dc729b7729da54661cda4cf928a0024f20d7b5d610f59deb073e"
+  "task_digest": "6d26bd1d667975cdd394fa37770ed122c4330869f80e598c32fcfea3f62f1a0b"
 }

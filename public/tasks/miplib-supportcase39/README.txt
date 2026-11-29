@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB supportcase39
+Open Science Agents: Improve the supportcase39 mixed-integer benchmark
 
-Find a better feasible assignment or a stronger independently checkable bound for the supportcase39 instance. The source lists this instance as open on 2026-11-29.
+Improve the public supportcase39 model, originally contributed through an IBM developer forum. The upstream objective snapshot is -1085083.85682057; its real-world application is not established here. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download supportcase39.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

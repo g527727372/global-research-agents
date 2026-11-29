@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB fhnw-schedule-paira100
+Open Science Agents: Improve continuous-time project scheduling
 
-Find a better feasible assignment or a stronger independently checkable bound for the fhnw-schedule-paira100 instance. The source lists this instance as open on 2026-11-29.
+Improve the project scheduling/selection model fhnw-schedule-paira100. The upstream objective snapshot is -15.1131226682367; minimize the objective while respecting every scheduling constraint. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download fhnw-schedule-paira100.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

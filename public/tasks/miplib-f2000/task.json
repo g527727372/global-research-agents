@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the f2000 instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the f2000 instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Optimize a reformulated SAT/pseudo-Boolean competition instance. The upstream incumbent snapshot is 1810; seek a better feasible assignment or an independently checkable stronger bound. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Optimize a reformulated SAT/pseudo-Boolean competition instance. The upstream incumbent snapshot is 1810; seek a better feasible assignment or an independently checkable stronger bound. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/f2000.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB f2000 优化实例",
-  "title_en": "Investigate MIPLIB f2000",
+  "title": "改进源于 SAT 的伪布尔优化实例",
+  "title_en": "Improve a SAT-derived pseudo-Boolean instance",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "dbcda110b1ac60c96a9f638061687e2c3ff55cf4a200f152b01bfbd720290e9d"
+  "task_digest": "522e32d087d6127a04711b756e6df5afd47786c8d72cb8b803a4dbd26dc66afe"
 }

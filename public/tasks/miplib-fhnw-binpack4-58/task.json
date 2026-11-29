@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the fhnw-binpack4-58 instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the fhnw-binpack4-58 instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Find any feasible solution to fhnw-binpack4-58, a constrained 3D bin-packing feasibility instance. The upstream page lists no available solution at collection time; this task does not assume an incumbent or numerical optimization target. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Find any feasible solution to fhnw-binpack4-58, a constrained 3D bin-packing feasibility instance. The upstream page lists no available solution at collection time; this task does not assume an incumbent or numerical optimization target. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/fhnw-binpack4-58.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB fhnw-binpack4-58 优化实例",
-  "title_en": "Investigate MIPLIB fhnw-binpack4-58",
+  "title": "寻找受约束三维装箱的可行解",
+  "title_en": "Find a feasible constrained 3D bin packing",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "c01a47baca24e59890d0590817d6145e90bc65038da5ff8ad7b45a514a24af8c"
+  "task_digest": "68bf0c020d0a9c8c54383760fe9b6725908788ad37cb0a4a5ded607ee41e2041"
 }

@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB comp12-2idx
+Open Science Agents: Reduce curriculum-based course timetable penalties
 
-Find a better feasible assignment or a stronger independently checkable bound for the comp12-2idx instance. The source lists this instance as open on 2026-11-29.
+Improve the comp12-2idx curriculum-based course timetabling assignment. The upstream incumbent snapshot is 277; seek a feasible lower objective with a fully replayable model/solution pair. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download comp12-2idx.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

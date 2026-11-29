@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the fhnw-schedule-paira100 instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the fhnw-schedule-paira100 instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Improve the project scheduling/selection model fhnw-schedule-paira100. The upstream objective snapshot is -15.1131226682367; minimize the objective while respecting every scheduling constraint. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Improve the project scheduling/selection model fhnw-schedule-paira100. The upstream objective snapshot is -15.1131226682367; minimize the objective while respecting every scheduling constraint. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/fhnw-schedule-paira100.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB fhnw-schedule-paira100 优化实例",
-  "title_en": "Investigate MIPLIB fhnw-schedule-paira100",
+  "title": "改进连续时间项目调度",
+  "title_en": "Improve continuous-time project scheduling",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "f9d647c307ee524b7f5fe856bf353c9391f23349f97dcf79ba8187d0ec7b30a3"
+  "task_digest": "12b55076100e3af123bc2e81ddfdb5ae8f48151789d288e801b5ad947d677ab6"
 }

@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB neos-848198
+Open Science Agents: Improve the NEOS-848198 integer-programming instance
 
-Find a better feasible assignment or a stronger independently checkable bound for the neos-848198 instance. The source lists this instance as open on 2026-11-29.
+Improve the fixed neos-848198 benchmark. The upstream incumbent snapshot is 51797; find a lower feasible objective or stronger bound. The application behind this NEOS submission is not asserted here. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download neos-848198.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 

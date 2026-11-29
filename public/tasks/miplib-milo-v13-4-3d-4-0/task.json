@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the milo-v13-4-3d-4-0 instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the milo-v13-4-3d-4-0 instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Improve the structural-design model milo-v13-4-3d-4-0. The upstream incumbent snapshot is 358152.2621937089; seek a smaller feasible objective or a stronger checkable lower bound. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Improve the structural-design model milo-v13-4-3d-4-0. The upstream incumbent snapshot is 358152.2621937089; seek a smaller feasible objective or a stronger checkable lower bound. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/milo-v13-4-3d-4-0.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB milo-v13-4-3d-4-0 优化实例",
-  "title_en": "Investigate MIPLIB milo-v13-4-3d-4-0",
+  "title": "改进结构设计优化实例",
+  "title_en": "Improve a structural design optimization instance",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "8cd119b4f5e48998b56e07067f58c8586b3f9f40642388241501b641ed4894e2"
+  "task_digest": "83893b022252dc1cce78e5c7369de1c28dd15309f3b2649a0ab2c491466920f6"
 }

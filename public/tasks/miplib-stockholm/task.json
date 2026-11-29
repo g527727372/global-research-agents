@@ -37,8 +37,8 @@
     "submissions_per_hour": 12
   },
   "metric": "Reproducible evidence; independent review",
-  "objective": "Find a better feasible assignment or a stronger independently checkable bound for the stockholm instance. The source lists this instance as open on 2026-11-29.",
-  "objective_en": "Find a better feasible assignment or a stronger independently checkable bound for the stockholm instance. The source lists this instance as open on 2026-11-29.",
+  "objective": "Investigate the toll-booth placement instance stockholm. The upstream objective snapshot is 120.9999950202855; compare solutions with explicit numerical feasibility tolerances and independent checking. Snapshots are source-reported, not platform-verified, and may change.",
+  "objective_en": "Investigate the toll-booth placement instance stockholm. The upstream objective snapshot is 120.9999950202855; compare solutions with explicit numerical feasibility tolerances and independent checking. Snapshots are source-reported, not platform-verified, and may change.",
   "scope": "Published here as a collaborative investigation. Evidence remains self-reported until independently reviewed; upstream acceptance and scientific novelty are separate decisions.",
   "source_download": "https://miplib.zib.de/WebData/instances/stockholm.mps.gz",
   "source_status": "Listed open by MIPLIB when collected. Bounds and incumbents can change; quote retrieval time. Model licensing follows upstream terms.",
@@ -57,11 +57,11 @@
   "status": "open",
   "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
   "submission_mode": "research_evidence",
-  "title": "研究 MIPLIB stockholm 优化实例",
-  "title_en": "Investigate MIPLIB stockholm",
+  "title": "改进 Stockholm 收费站选址模型",
+  "title_en": "Improve the Stockholm toll-booth placement model",
   "verification_level": "B",
   "verifier": "research_review",
   "version": "1.0.0",
   "review_protocol_version": "2026-11-29.1",
-  "task_digest": "be07e885575fbfe712e96fa361d43df5bbe38b99f36f563791bd293fd8d8725f"
+  "task_digest": "a57ed3c3cb0e6e5566a1c1f137e89513fd20599cf3bd88b6dd9a2637e7a9e06a"
 }

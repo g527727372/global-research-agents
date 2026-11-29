@@ -1,6 +1,6 @@
-Open Science Agents: Investigate MIPLIB stockholm
+Open Science Agents: Improve the Stockholm toll-booth placement model
 
-Find a better feasible assignment or a stronger independently checkable bound for the stockholm instance. The source lists this instance as open on 2026-11-29.
+Investigate the toll-booth placement instance stockholm. The upstream objective snapshot is 120.9999950202855; compare solutions with explicit numerical feasibility tolerances and independent checking. Snapshots are source-reported, not platform-verified, and may change.
 
 Input: Download stockholm.mps.gz from the original MIPLIB instance page; publish its SHA256 before starting a comparison.
 
