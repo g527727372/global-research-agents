@@ -1,0 +1,7 @@
+Picked up JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp
+Exception in thread "main" com.beust.jcommander.ParameterException: Was passed main parameter 'java' but no main parameter was defined
+	at com.beust.jcommander.JCommander.getMainParameter(JCommander.java:914)
+	at com.beust.jcommander.JCommander.parseValues(JCommander.java:759)
+	at com.beust.jcommander.JCommander.parse(JCommander.java:282)
+	at com.beust.jcommander.JCommander.parse(JCommander.java:265)
+	at org.mobilitydata.gtfsvalidator.cli.Main.main(Main.java:43)

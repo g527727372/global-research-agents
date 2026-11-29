@@ -1,0 +1,9 @@
+{
+  "number": 1120,
+  "state": "closed",
+  "merged": true,
+  "merged_at": "2022-07-14T20:58:39Z",
+  "html_url": "https://github.com/MobilityData/gtfs-validator/pull/1120",
+  "merge_commit_sha": "fbae61da0bcc1e6c303d04075d029a2b3e7b76f3",
+  "title": "feat(ci): handle gradle build in Dockerfile"
+}

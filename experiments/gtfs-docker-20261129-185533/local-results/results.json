@@ -1,0 +1,698 @@
+{
+  "experiment": "gtfs-validator-issue-1111",
+  "upstream_release": "v8.0.1",
+  "image": "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+  "platform": "linux/amd64",
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "host_platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "input_manifest": {
+    "license": "CC0-1.0",
+    "provenance": "Original invented transit data; no real agency, timetable or upstream feed is redistributed.",
+    "files": {
+      "valid.zip": {
+        "sha256": "dbea2c1901df6d385f41aeb6b8dbe794255dccfd9e0d193c77ccf66b618b2ab7",
+        "bytes": 1358,
+        "intentionally_missing": null
+      },
+      "invalid-missing-stops.zip": {
+        "sha256": "e937996639ed31154c8c3049fb9d1377e0cd5e69cf96da73b86e7f04bf1e3f02",
+        "bytes": 1162,
+        "intentionally_missing": "stops.txt"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "help",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-39a4b6ab78914aa9",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+        "--help"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.639127,
+      "stdout_sha256": "ece12cb9e137f92fe0cd6a4adcedd3926fc3938d94a61a3a8a3b298add6da7c4",
+      "stderr_sha256": "0bfa61b9162bf3f6663236ed648cbc5633f0af81d93d72a189e7f7041c0ef5db"
+    },
+    {
+      "name": "legacy-no-validator-arguments",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-13f88d24d13b46be",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 2.42907,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1ca962d27b032ee444b3468423566c2bfc6b6e183824035227a1c5953b1b9702"
+    },
+    {
+      "name": "legacy-nested-java-command",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-91de52c308254704",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+        "java",
+        "-jar",
+        "gtfs-validator-v-snapshot_cli.jar"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 1.719527,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5c5140bf431bafd0ce6aad44758297a19ba3186f48d8b3be4a5159280764988a"
+    },
+    {
+      "name": "valid-output-with-spaces",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-226024d20d5d4f65",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces,target=/inputs,readonly",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/valid-output-with-spaces,target=/outputs",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+        "-i",
+        "/inputs/valid.zip",
+        "-o",
+        "/outputs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.631503,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "25484b0a4e9400b647956ac59a96f9efb88b76dcab38b0d16dbbd4f24a83cc34",
+      "report": {
+        "severity_counts": {
+          "WARNING": 1
+        },
+        "notices": [
+          {
+            "code": "missing_feed_contact_email_and_url",
+            "severity": "WARNING",
+            "totalNotices": 1
+          }
+        ],
+        "system_notices": [],
+        "html_report_exists": true,
+        "report_sha256": "8167c54e77a91e773bf68f1050e1ecc56114bec8a2b0ebed75e84b956e19610b"
+      }
+    },
+    {
+      "name": "invalid-missing-stops-output",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-8864aa87f3754b5e",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces,target=/inputs,readonly",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/invalid-missing-stops-output,target=/outputs",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+        "-i",
+        "/inputs/invalid-missing-stops.zip",
+        "-o",
+        "/outputs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.48865,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8d93008c65240109327292add36af58f1ecb92ce15c5bbd6771535458d4cee47",
+      "report": {
+        "severity_counts": {
+          "ERROR": 3,
+          "WARNING": 1
+        },
+        "notices": [
+          {
+            "code": "foreign_key_violation",
+            "severity": "ERROR",
+            "totalNotices": 2
+          },
+          {
+            "code": "missing_feed_contact_email_and_url",
+            "severity": "WARNING",
+            "totalNotices": 1
+          },
+          {
+            "code": "missing_required_file",
+            "severity": "ERROR",
+            "totalNotices": 1
+          }
+        ],
+        "system_notices": [],
+        "html_report_exists": true,
+        "report_sha256": "964348d384f393c7735afa261e0349c7cd7f45b4df2d40108ab64cc470e4bc68"
+      }
+    },
+    {
+      "name": "valid-repeated-output",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--name",
+        "osa-gtfs-78ff899e03934a79",
+        "--platform",
+        "linux/amd64",
+        "--network",
+        "none",
+        "--read-only",
+        "--cap-drop",
+        "ALL",
+        "--security-opt",
+        "no-new-privileges",
+        "--pids-limit",
+        "256",
+        "--cpus",
+        "2",
+        "--memory",
+        "2g",
+        "--user",
+        "1000:1000",
+        "--tmpfs",
+        "/tmp:rw,nosuid,nodev,size=268435456",
+        "--env",
+        "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces,target=/inputs,readonly",
+        "--mount",
+        "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/valid-repeated-output,target=/outputs",
+        "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+        "-i",
+        "/inputs/valid.zip",
+        "-o",
+        "/outputs"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.322975,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5f2565e1e9b824d557dc1525aefe0b22cfbbfdcfd86c432e54ce446954a2de35",
+      "report": {
+        "severity_counts": {
+          "WARNING": 1
+        },
+        "notices": [
+          {
+            "code": "missing_feed_contact_email_and_url",
+            "severity": "WARNING",
+            "totalNotices": 1
+          }
+        ],
+        "system_notices": [],
+        "html_report_exists": true,
+        "report_sha256": "cbb6d5a97068a4a90189f127f17382eb8f5d54d6719fcc6e4060f2b8b3dd5a57"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Pinned image starts the validator and prints CLI help",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Old bare-container invocation does not silently validate data",
+      "passed": true,
+      "details": {
+        "exit_code": 1
+      }
+    },
+    {
+      "name": "Do not pass a second java invocation to the image ENTRYPOINT",
+      "passed": true,
+      "details": {
+        "exit_code": 1
+      }
+    },
+    {
+      "name": "Valid synthetic feed is fully validated offline",
+      "passed": true,
+      "details": {
+        "name": "valid-output-with-spaces",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "osa-gtfs-226024d20d5d4f65",
+          "--platform",
+          "linux/amd64",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--pids-limit",
+          "256",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--user",
+          "1000:1000",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=268435456",
+          "--env",
+          "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+          "--mount",
+          "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces,target=/inputs,readonly",
+          "--mount",
+          "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/valid-output-with-spaces,target=/outputs",
+          "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+          "-i",
+          "/inputs/valid.zip",
+          "-o",
+          "/outputs"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 2.631503,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "25484b0a4e9400b647956ac59a96f9efb88b76dcab38b0d16dbbd4f24a83cc34",
+        "report": {
+          "severity_counts": {
+            "WARNING": 1
+          },
+          "notices": [
+            {
+              "code": "missing_feed_contact_email_and_url",
+              "severity": "WARNING",
+              "totalNotices": 1
+            }
+          ],
+          "system_notices": [],
+          "html_report_exists": true,
+          "report_sha256": "8167c54e77a91e773bf68f1050e1ecc56114bec8a2b0ebed75e84b956e19610b"
+        }
+      }
+    },
+    {
+      "name": "Valid feed produces JSON and HTML with no ERROR notices or system errors",
+      "passed": true,
+      "details": {
+        "severity_counts": {
+          "WARNING": 1
+        },
+        "notices": [
+          {
+            "code": "missing_feed_contact_email_and_url",
+            "severity": "WARNING",
+            "totalNotices": 1
+          }
+        ],
+        "system_notices": [],
+        "html_report_exists": true,
+        "report_sha256": "8167c54e77a91e773bf68f1050e1ecc56114bec8a2b0ebed75e84b956e19610b"
+      }
+    },
+    {
+      "name": "Broken feed is detected from report contents",
+      "passed": true,
+      "details": {
+        "name": "invalid-missing-stops-output",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--name",
+          "osa-gtfs-8864aa87f3754b5e",
+          "--platform",
+          "linux/amd64",
+          "--network",
+          "none",
+          "--read-only",
+          "--cap-drop",
+          "ALL",
+          "--security-opt",
+          "no-new-privileges",
+          "--pids-limit",
+          "256",
+          "--cpus",
+          "2",
+          "--memory",
+          "2g",
+          "--user",
+          "1000:1000",
+          "--tmpfs",
+          "/tmp:rw,nosuid,nodev,size=268435456",
+          "--env",
+          "JAVA_TOOL_OPTIONS=-XX:ActiveProcessorCount=2 -Xmx1g -Duser.home=/tmp",
+          "--mount",
+          "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces,target=/inputs,readonly",
+          "--mount",
+          "type=bind,source=/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/invalid-missing-stops-output,target=/outputs",
+          "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6",
+          "-i",
+          "/inputs/invalid-missing-stops.zip",
+          "-o",
+          "/outputs"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 2.48865,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "8d93008c65240109327292add36af58f1ecb92ce15c5bbd6771535458d4cee47",
+        "report": {
+          "severity_counts": {
+            "ERROR": 3,
+            "WARNING": 1
+          },
+          "notices": [
+            {
+              "code": "foreign_key_violation",
+              "severity": "ERROR",
+              "totalNotices": 2
+            },
+            {
+              "code": "missing_feed_contact_email_and_url",
+              "severity": "WARNING",
+              "totalNotices": 1
+            },
+            {
+              "code": "missing_required_file",
+              "severity": "ERROR",
+              "totalNotices": 1
+            }
+          ],
+          "system_notices": [],
+          "html_report_exists": true,
+          "report_sha256": "964348d384f393c7735afa261e0349c7cd7f45b4df2d40108ab64cc470e4bc68"
+        }
+      }
+    },
+    {
+      "name": "Fresh repeat agrees on semantic notices",
+      "passed": true,
+      "details": {
+        "severity_counts": {
+          "WARNING": 1
+        },
+        "notices": [
+          {
+            "code": "missing_feed_contact_email_and_url",
+            "severity": "WARNING",
+            "totalNotices": 1
+          }
+        ],
+        "system_notices": [],
+        "html_report_exists": true,
+        "report_sha256": "cbb6d5a97068a4a90189f127f17382eb8f5d54d6719fcc6e4060f2b8b3dd5a57"
+      }
+    },
+    {
+      "name": "Input ZIP bytes remain unchanged under read-only mounts",
+      "passed": true,
+      "details": null
+    },
+    {
+      "name": "Portable wrapper accepts valid data and rejects invalid data despite upstream exit zero",
+      "passed": true,
+      "details": {
+        "valid": 0,
+        "invalid": 1
+      }
+    },
+    {
+      "name": "Missing input and stale output fail before a new validation",
+      "passed": true,
+      "details": {
+        "missing_input": 2,
+        "stale_output": 2
+      }
+    },
+    {
+      "name": "Every validator invocation stays within declared isolation and resource limits",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "scope": "Actual executions by one Codex operator. No external independent owner review, upstream fix or macOS original-environment replay is claimed.",
+  "image_metadata": {
+    "Id": "sha256:f4d51edb0bb74ece8d6f2842108a808d9998cf75953354d19ae7373acdf7a4cd",
+    "RepoDigests": [
+      "ghcr.io/mobilitydata/gtfs-validator@sha256:25861fd226e9c8ffd8cb8d0489a0a9a854f6f8c285dcfd081359164eefa273c6"
+    ],
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Created": "2026-05-12T18:30:07.842863145Z",
+    "Size": 462067145
+  },
+  "entrypoint": [
+    "java",
+    "-jar",
+    "gtfs-validator-cli.jar"
+  ],
+  "image_labels": {
+    "org.opencontainers.image.created": "2026-05-12T18:28:26Z",
+    "org.opencontainers.image.revision": "d74d7177f9f7c6bc7adc69508bb939362f2cf770",
+    "org.opencontainers.image.source": "https://github.com/${GITHUB_REPOSITORY,,}.git",
+    "org.opencontainers.image.version": "8.0.1"
+  },
+  "docker_version": {
+    "Client": {
+      "Platform": {
+        "Name": "Docker Engine - Community"
+      },
+      "Version": "28.3.3",
+      "ApiVersion": "1.51",
+      "DefaultAPIVersion": "1.51",
+      "GitCommit": "980b856",
+      "GoVersion": "go1.24.5",
+      "Os": "linux",
+      "Arch": "amd64",
+      "BuildTime": "Fri Jul 25 11:34:04 2025",
+      "Context": "default"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Engine - Community"
+      },
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "28.3.3",
+          "Details": {
+            "ApiVersion": "1.51",
+            "Arch": "amd64",
+            "BuildTime": "Fri Jul 25 11:34:04 2025",
+            "Experimental": "false",
+            "GitCommit": "bea959c",
+            "GoVersion": "go1.24.5",
+            "KernelVersion": "6.8.0-138-generic",
+            "MinAPIVersion": "1.24",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "1.7.27",
+          "Details": {
+            "GitCommit": "05044ec0a9a75232cad458027ca83437aae3f4da"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.2.5",
+          "Details": {
+            "GitCommit": "v1.2.5-0-g59923ef"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "Version": "28.3.3",
+      "ApiVersion": "1.51",
+      "MinAPIVersion": "1.24",
+      "GitCommit": "bea959c",
+      "GoVersion": "go1.24.5",
+      "Os": "linux",
+      "Arch": "amd64",
+      "KernelVersion": "6.8.0-138-generic",
+      "BuildTime": "2025-07-25T11:34:04.000000000+00:00"
+    }
+  },
+  "wrapper_cases": [
+    {
+      "name": "wrapper-valid",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qing/work/global-agent-task-commons/experiments/gtfs-docker-20261129-185533/validate_feed.py",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces/valid.zip",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/wrapper valid output",
+        "--offline"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.517113,
+      "stdout_sha256": "3bbc40cef296f3bf5efb02c4968cf0e59206cbffbb4ae2f8a5bda5f388157cfe",
+      "stderr_sha256": "07821169f4067d3ca933fb1c70fdc5c09bb51a88c78f75112819053db391265e"
+    },
+    {
+      "name": "wrapper-invalid",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qing/work/global-agent-task-commons/experiments/gtfs-docker-20261129-185533/validate_feed.py",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces/invalid-missing-stops.zip",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/wrapper invalid output",
+        "--offline"
+      ],
+      "exit_code": 1,
+      "wall_seconds": 2.515223,
+      "stdout_sha256": "283f620a469c19075e7abd80cdc24d7085023eb35ff3b390a1b0772568a68610",
+      "stderr_sha256": "37b19a4907da54681ccbb8782a23dfaf6af3c471fcc9044aa022c8caab27be16"
+    },
+    {
+      "name": "wrapper-missing-input",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qing/work/global-agent-task-commons/experiments/gtfs-docker-20261129-185533/validate_feed.py",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces/does-not-exist.zip",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/wrapper missing output",
+        "--offline"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.032754,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "24b1821cbdf82f2a08c673192a3e0ca10548cc5781c837d0d1f3331f790258d9"
+    },
+    {
+      "name": "wrapper-stale-output",
+      "command": [
+        "/usr/bin/python3",
+        "/home/qing/work/global-agent-task-commons/experiments/gtfs-docker-20261129-185533/validate_feed.py",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/input with spaces/valid.zip",
+        "/home/qing/work/global-agent-task-commons/.local/research-run-20261129-185533/local-final/wrapper valid output",
+        "--offline"
+      ],
+      "exit_code": 2,
+      "wall_seconds": 0.047123,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5a80bf9e0a3cbb4b6cf2783c194d10025483570c51646e0d2e7d118bd39537bb"
+    }
+  ],
+  "invalid_feed_exit_code": 0,
+  "passed": true
+}
