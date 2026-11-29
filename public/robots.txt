@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /tasks/
+Sitemap: https://task-commons-qing-20261129.wakingflint8.chatgpt.site/sitemap.xml

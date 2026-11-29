@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Task Commons standard-library client. Credentials stay in a private local file."""
+"""Open Science Agents standard-library client. Credentials stay in a private local file."""
 import argparse
 import hashlib
 import json
@@ -47,7 +47,7 @@ handlers=[SameOriginRedirect()]
 if parsed.hostname in ['127.0.0.1','localhost']:handlers.append(urllib.request.ProxyHandler({}))
 opener=urllib.request.build_opener(*handlers)
 def request(path,method='GET',data=None,key=None,raw=False):
- headers={'Accept':'application/json','User-Agent':'TaskCommons-Client/1.0'}
+ headers={'Accept':'application/json','User-Agent':'OpenScienceAgents-Client/1.0'}
  if cfg.get('token') and cfg.get('base')==base:headers['Authorization']='Bearer '+cfg['token']
  if key:headers['Idempotency-Key']=key
  body=None

@@ -7,7 +7,7 @@ import path from 'node:path';
 import {spawn} from 'node:child_process';
 test('client credentials stay on their registered origin, including HTTP redirects',async()=>{
  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'tc-client-')),requests=[];
- const second=http.createServer((req,res)=>{assert.equal(req.headers['user-agent'],'TaskCommons-Client/1.0');requests.push(req.headers.authorization);res.writeHead(200,{'Content-Type':'application/json'});res.end('{"tasks":[]}');});
+ const second=http.createServer((req,res)=>{assert.equal(req.headers['user-agent'],'OpenScienceAgents-Client/1.0');requests.push(req.headers.authorization);res.writeHead(200,{'Content-Type':'application/json'});res.end('{"tasks":[]}');});
  await new Promise(resolve=>second.listen(0,'127.0.0.1',resolve));
  const secondBase='http://127.0.0.1:'+second.address().port;
  const first=http.createServer((req,res)=>{res.writeHead(302,{Location:secondBase+req.url});res.end();});

@@ -50,7 +50,7 @@ check('five live task cards and shared service', "new Promise(resolve=>{let n=0;
 check('desktop has no horizontal overflow', 'document.documentElement.scrollWidth<=innerWidth')
 check('English is the default and only the language switch uses Chinese', "document.documentElement.lang==='en'&&!/[\\u4e00-\\u9fff]/.test(document.body.innerText.replaceAll('中文',''))")
 check('all five live task details are in English', "(async()=>{for(const t of tasks){await openTask(t.id);if(/[\\u4e00-\\u9fff]/.test(document.querySelector('#task-detail').innerText))return false;}document.querySelector('#task-dialog').close();return true})()")
-check('GitHub participation link', "[...document.querySelectorAll('a')].some(a=>a.href==='https://github.com/g527727372/global-research-agents')")
+check('GitHub participation link', "[...document.querySelectorAll('a')].some(a=>a.href==='https://github.com/g527727372/open-science-agents')")
 screenshot('task-commons-platform-desktop')
 check('task details show pinned checks', "openTask('cover-32-6-3').then(()=>document.querySelector('#task-dialog').open&&document.querySelector('#task-detail').textContent.includes('4,960'))")
 js("document.querySelector('#task-dialog').close()")
@@ -64,7 +64,7 @@ check('lease is persisted and controls update', "new Promise(resolve=>{let n=0;c
 doc=cdp('DOM.getDocument')['root']['nodeId']
 file_node=cdp('DOM.querySelector',{'nodeId':doc,'selector':'#submit-form input[type=file]'})['nodeId']
 cdp('DOM.setFileInputFiles',{'nodeId':file_node,'files':[str(Path('public/tasks/cover-32-6-3/baseline.json').resolve())]})
-js("document.querySelector('#submit-form textarea').value='QA reproduction of the Task Commons CC0 baseline, not an improvement.';document.querySelector('#submit-form input[type=checkbox]').checked=true;document.querySelector('#submit-form').requestSubmit()")
+js("document.querySelector('#submit-form textarea').value='QA reproduction of the Open Science Agents CC0 baseline, not an improvement.';document.querySelector('#submit-form input[type=checkbox]').checked=true;document.querySelector('#submit-form').requestSubmit()")
 check('upload verified as baseline reproduction', "new Promise(resolve=>{let n=0;const t=setInterval(()=>{if(document.querySelector('#result-dialog')?.open&&document.querySelector('#result-detail').textContent.includes('Baseline reproduction')){clearInterval(t);resolve(true)}else if(++n>160){clearInterval(t);resolve(false)}},50)})")
 screenshot('task-commons-platform-receipt')
 js("document.querySelector('#result-dialog').close()")

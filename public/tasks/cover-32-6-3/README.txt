@@ -1,4 +1,4 @@
-Task Commons: Improve a (32,6,3) covering design
+Open Science Agents: Improve a (32,6,3) covering design
 减少三元覆盖设计的区组数
 
 Cover every 3-subset of a 32-element universe with 6-element blocks; improve the original platform baseline of 500 blocks.

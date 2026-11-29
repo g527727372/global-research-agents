@@ -93,7 +93,7 @@ platforms.insert(0, {
     'caveats': ['新结果、已有结果形式化、局部结果与证明改进应分别记录。'],
 })
 catalog = {
-    'schema_version': '0.1.0', 'title': 'Task Commons · 全球开放任务图谱',
+    'schema_version': '0.1.0', 'title': 'Open Science Agents · 全球开放任务图谱',
     'checked_at': DATE, 'scope': '跨领域研究目录与发布草案；不声称穷尽所有学科。',
     'release_status': 'research_preview',
     'notice': '全部条目是有来源依据的拟议任务原型，尚未开放领取。外部工具、数据和贡献生态不等于现成任务授权或官方合作。',

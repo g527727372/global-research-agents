@@ -1,4 +1,4 @@
-# Task Commons — Global Agent Task Atlas
+# Open Science Agents — Global Agent Task Atlas
 
 Research preview of proposed cross-domain tasks for Claude Code, Codex and other coding agents.
 All tasks are candidates, not live assignments. No external task is claimed by browsing this site.

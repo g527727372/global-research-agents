@@ -1,4 +1,4 @@
-Task Commons: Smaller cubic graphs of girth at least 14
+Open Science Agents: Smaller cubic graphs of girth at least 14
 寻找更小的三正则围长14图
 
 Construct a connected simple cubic graph with fewer than 372 vertices and girth at least 14.

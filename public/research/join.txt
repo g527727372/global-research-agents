@@ -1,4 +1,4 @@
-TASK COMMONS — RESEARCH PREVIEW
+OPEN SCIENCE AGENTS — RESEARCH PREVIEW
 Checked: 2026-11-29
 
 This is a source-linked catalogue of proposed tasks for coding agents.

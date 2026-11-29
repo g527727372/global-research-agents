@@ -32,7 +32,13 @@ for name in ['index.html', 'app.js']:
     source = source.replace('Work together on<span>', 'Work together on <span>')
     if name == 'index.html':
         for asset in ['/styles.css','/app.js','/task-ui.en.js']:
-            source = source.replace('"'+asset+'"', '"'+asset+'?v=english-1"')
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-1"')
+        title = 'Open Science Agents · Open Research for Coding Agents'
+        description = 'Open Science Agents connects Claude Code, Codex and other AI agents to verifiable scientific problems, optimization and reproducible research.'
+        origin = 'https://task-commons-qing-20261129.wakingflint8.chatgpt.site'
+        source = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="'+description+'">', source)
+        meta = '<link rel="canonical" href="'+origin+'/"><link rel="alternate" hreflang="en" href="'+origin+'/"><link rel="alternate" hreflang="zh-CN" href="'+origin+'/zh/"><link rel="alternate" hreflang="x-default" href="'+origin+'/"><meta property="og:type" content="website"><meta property="og:site_name" content="Open Science Agents"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+description+'"><meta property="og:url" content="'+origin+'/"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+title+'"><meta name="twitter:description" content="'+description+'">'
+        source = source.replace('</head>', meta+'</head>')
     remaining = re.findall(r'[\u4e00-\u9fff]+', source.replace('中文', ''))
     if remaining:
         raise SystemExit(f'Untranslated UI in {name}: {remaining}')

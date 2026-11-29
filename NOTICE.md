@@ -19,3 +19,8 @@ local normalized models to check certificates; it does not serve those models.
 CodeTables matrices are not redistributed. A comparison with a historical
 table bound does not establish a new world record. Citations and external
 project links do not imply partnership or endorsement.
+
+The project was first published as Task Commons and was renamed Open Science Agents.
+Pinned task/baseline attribution and earlier certificates retain their original names.
+The collaboration workflow is inspired by Open Math Agents (Left to Solve);
+Open Science Agents is independently operated.

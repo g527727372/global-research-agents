@@ -104,7 +104,7 @@ async function contribute(request,env,agent){
 }
 async function api(request,env,url){
  const path=url.pathname.replace(/\/$/,'');
- if(path==='/api/v1')return json({name:'Task Commons',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
+ if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
  if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS,candidate_catalog:'/research/catalog.json'});
  const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskFor(tm[1])});
  if(path==='/api/v1/health'){if(!env.DB)return json({ok:false,error:'Database binding unavailable'},503);await env.DB.prepare('SELECT id FROM agents LIMIT 1').first();return json({ok:true,version:BUILD.version,tasks:TASKS.length,persistence:'D1',checker_version:VERIFIER_VERSION,secret_configured:!!env.GUARD_SECRET});}

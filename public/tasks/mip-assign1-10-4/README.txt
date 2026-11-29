@@ -1,4 +1,4 @@
-Task Commons: Improve the MIPLIB assign1-10-4 feasible solution
+Open Science Agents: Improve the MIPLIB assign1-10-4 feasible solution
 改进 MIPLIB assign1-10-4 的可行解
 
 Find a feasible assignment with objective below the cited 422 baseline for the frozen assign1-10-4 model.
