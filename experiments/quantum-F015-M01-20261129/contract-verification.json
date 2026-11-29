@@ -1,0 +1,12 @@
+{
+  "contract_passed": true,
+  "task_id": "F015-M01",
+  "submission_kind": "reproduction",
+  "attached_artifacts": 28,
+  "verified_inline_bytes": 519818,
+  "scientific_question_solved": false,
+  "scientific_validity": "not_automatically_verified",
+  "next_state": "pending_independent_review",
+  "commands_executed_by_validator": false,
+  "binding_manifest_complete": false
+}

@@ -1,0 +1,167 @@
+{
+  "problem_id": "F015",
+  "selected_scope": "F015-M01 only: distance-3, three-round X-memory surface-code independent-edge correlation audit.",
+  "inputs": [
+    {
+      "name": "circuit.stim",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "c31c3aec8676349f2380baed8b09276a9dc38d9bde15dcae3c1833ef27458ea9",
+      "artifact_path": "output/circuit.stim",
+      "license": {
+        "id": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "scope": "simulation_spec"
+      }
+    },
+    {
+      "name": "correlated.dem",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "1b84df8c3ef0e115fac0346aac4b93cc736144bcbf50a95e021ba5a1fdca52c0",
+      "artifact_path": "output/correlated.dem",
+      "license": {
+        "id": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "scope": "simulation_spec"
+      }
+    },
+    {
+      "name": "independent_edges.dem",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "5667c524b4100c7e2c8d8c172d9f2c86809ccff767d113daf071895869c7135e",
+      "artifact_path": "output/independent_edges.dem",
+      "license": {
+        "id": "Apache-2.0",
+        "url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "scope": "simulation_spec"
+      }
+    },
+    {
+      "name": "20261129.dets.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "efb2a3d62cb35a5d3ed5fc3242cffb080103c8badb70431b85ec1755a73d944f",
+      "artifact_path": "output/20261129.dets.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261129.obs.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "2d22ce9ff21c04585670042ee8e1f72fc772d5a1fac3b950c4c5a5a294ebc7e8",
+      "artifact_path": "output/20261129.obs.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261129.pred.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "9ef7c27e3cfa6c0fc9158235cfbe6e169061ddeee45366047a5a540c2a3c088e",
+      "artifact_path": "output/20261129.pred.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261130.dets.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "d4ab625628837c75b04f6ef2072433f6a707c08c7a42888a4f34e6e342b370ee",
+      "artifact_path": "output/20261130.dets.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261130.obs.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "e8dc815de6a61783fb16f5c4eab8760dd4d2529b4977800692f52030f6358fbd",
+      "artifact_path": "output/20261130.obs.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261130.pred.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "e0c926f3b48f50563837521edce6b03a16cd2cef6ec8da2b15491284105abd5a",
+      "artifact_path": "output/20261130.pred.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261131.dets.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "2ad4e8f135273e6bbb3cd93b602f09d07a439d7ba86ab30aa8bfb262081f1322",
+      "artifact_path": "output/20261131.dets.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261131.obs.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "637b0aeae7e2ff9b3e209f29328dfb410439c29f6876c66343de0538bd11eaac",
+      "artifact_path": "output/20261131.obs.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    },
+    {
+      "name": "20261131.pred.b8",
+      "source_url": "https://github.com/quantumlib/Stim",
+      "sha256": "4282efbc188d8767553ef1546cc2fc8ac188a3b2b56021834c9bbd25b3ecced2",
+      "artifact_path": "output/20261131.pred.b8",
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "scope": "data"
+      }
+    }
+  ],
+  "baseline": {
+    "description": "PyMatching default independent MWPM, identical graph from original and split DEM; no fitted calibration or training.",
+    "revision": "stim==1.15.0; pymatching==2.3.1; requirements.lock.txt",
+    "results_artifact": "output/results.json"
+  },
+  "validator": {
+    "description": "Separate exact rational direct convolution, frozen-byte checks, saved-shot decoder replay, plus tampered-input/probability negative controls. Same-author implementation, independent-owner review still required.",
+    "artifact_path": "verify_result.py"
+  },
+  "evaluation_protocol": "All three frozen 20000-shot streams are test-only, seeds 20261129/30/31; no calibration, tuning or learning. Detector order and logical observable 0 follow circuit.stim. Each failure is any predicted logical bit differing from the measured logical bit. Report combined nominal binomial Wilson 95% interval. No threshold or decoder-improvement claim; future M02 needs separately frozen calibration data.",
+  "parameters": {
+    "code_task": "surface_code:rotated_memory_x",
+    "distance": 3,
+    "rounds": 3,
+    "after_clifford_depolarization": 0.001,
+    "before_round_data_depolarization": 0.001,
+    "before_measure_flip_probability": 0.001,
+    "after_reset_flip_probability": 0.001
+  },
+  "versions": {
+    "stim": "1.15.0",
+    "pymatching": "2.3.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "networkx": "3.4.2"
+  },
+  "file_format": "Stim b8: per shot ceil(num_bits/8) bytes, least significant bit first, detector/observable index order.",
+  "novelty": "Known approximation reproduced; modern PyMatching already offers opt-in correlated matching.",
+  "readiness": "Scoped M01 binding proposal supplied for review; not adoption of F015-BIND or readiness for all child tasks."
+}

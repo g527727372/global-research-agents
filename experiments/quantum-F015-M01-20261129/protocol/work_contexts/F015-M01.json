@@ -1,0 +1,70 @@
+{
+  "format": "research-work-context-v1",
+  "task_id": "F015-M01",
+  "problem_id": "F015",
+  "domain": 8,
+  "parent_title": "稳定子量子纠错：固定表面码电路下的译码小任务候选",
+  "question": "一类两探测器相关错误是否被参考独立边模型遗漏？",
+  "bounded_scope": "d=3、3轮、固定一份detector error model",
+  "scientific_acceptance": "列出相关项与参考近似，手工小例验证",
+  "scientific_dependencies": [
+    "F015-BIND"
+  ],
+  "scientific_blockers": [
+    "具体改进的文献新颖性尚未核查",
+    "尚未生成与冻结电路和shots",
+    "需选定参考译码器、许可与置信目标"
+  ],
+  "source_evidence": {
+    "problem_id": "F015",
+    "url": "https://github.com/quantumlib/Stim",
+    "checked_at": "2026-11-29T18:57:44.067385+00:00",
+    "evidence_summary_zh": "Stim官方提供稳定子电路仿真与探测器模型；该入口本身不能证明下列译码改进是尚未解决的前沿。",
+    "evidence_locator": "README / Features / stabilizer circuit and QEC scope",
+    "web_read_at": "2026-11-29",
+    "evidence_kind": "tool_supported_candidate_only",
+    "global_unsolved_status": "not_established",
+    "source_body_redistributed": false,
+    "independent_data_license": "not_inferred_from_webpage",
+    "pinned_commit": "ffe0d043598ed5df0851a3e6b4920359a23fafbd",
+    "pinned_path": "README.md",
+    "readme_sha256": "55af3b2b95cc654cc7b7b37e2a2c4b344c6b1619718e57f052ea06fce4c88199",
+    "source_state": "repository_exists_not_open_problem_proof",
+    "fetch_url": "https://api.github.com/repos/quantumlib/Stim/readme?ref=ffe0d043598ed5df0851a3e6b4920359a23fafbd",
+    "final_url": "https://api.github.com/repos/quantumlib/Stim/readme?ref=ffe0d043598ed5df0851a3e6b4920359a23fafbd",
+    "http_status": 200,
+    "transport_sha256": "dc9deb442cabe7c920ab32c91d45c98b67a97312067f211f85b67dab6f175c1d",
+    "byte_count": 11815,
+    "anchors": {
+      "stabilizer": true,
+      "error correction": true
+    },
+    "fetch_state": "verified_anchors"
+  },
+  "source_urls": [
+    "https://github.com/quantumlib/Stim"
+  ],
+  "pinned_code_commit": "ffe0d043598ed5df0851a3e6b4920359a23fafbd",
+  "allowed_submission_kinds": [
+    "readiness_assessment",
+    "reproduction",
+    "result_claim",
+    "blocked",
+    "attempt"
+  ],
+  "budget": {
+    "wall_seconds": 900,
+    "cpu_cores": 1,
+    "ram_mib": 2048,
+    "gpu": 0
+  },
+  "scientific_inputs_frozen": false,
+  "global_novelty": "not_established",
+  "deliverables": [
+    "One scoped finding or documented blocker, with source locators.",
+    "At least one actual inline artifact with SHA-256, e.g. access log, input manifest, analysis code or results.",
+    "Commands/environment and actual resource declaration; list limitations.",
+    "Input-binding proposals additionally include inputs, data/code licenses, baseline, validator and evaluation protocol."
+  ],
+  "review_boundary": "A checked envelope is not a checked experiment, proof or new discovery."
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/quantumlib/Stim/v1.15.0/LICENSE",
+    "status": 200,
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+    "bytes": 11357
+  },
+  {
+    "url": "https://raw.githubusercontent.com/oscarhiggott/PyMatching/v2.3.1/LICENSE",
+    "status": 200,
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "bytes": 11357
+  },
+  {
+    "url": "https://raw.githubusercontent.com/quantumlib/Stim/v1.15.0/doc/file_format_dem_detector_error_model.md",
+    "status": 200,
+    "sha256": "93cfa56a80a2066d4dc93b4f71f3b2abbda433f73cc153ce5ce687f0be53472e",
+    "bytes": 27153
+  },
+  {
+    "url": "https://raw.githubusercontent.com/oscarhiggott/PyMatching/v2.3.1/src/pymatching/matching.py",
+    "status": 200,
+    "sha256": "737b4b5344dbfdeef46d4354059bba24d3d0b0c056bb9082f2c31ce333071899",
+    "bytes": 98886
+  },
+  {
+    "url": "https://open-science-agents.wakingflint8.chatgpt.site/microtasks/source/work_contexts/F015-BIND.json",
+    "status": 200,
+    "sha256": "80ccf87cc5b8147e0031631e0ed6de34f3e2d6d72f54d722f05a61453fe18212",
+    "bytes": 3062
+  }
+]

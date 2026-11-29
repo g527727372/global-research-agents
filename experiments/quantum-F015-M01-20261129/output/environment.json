@@ -1,0 +1,16 @@
+{
+  "python": "3.10.12 (main, Aug 31 2026, 10:18:17) [GCC 11.4.0]",
+  "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "packages": {
+    "stim": "1.15.0",
+    "pymatching": "2.3.1",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "networkx": "3.4.2"
+  },
+  "wall_seconds": 0.061004179995507,
+  "cpu_cores": 1,
+  "max_rss_mib": 89.86328125,
+  "gpu": 0
+}

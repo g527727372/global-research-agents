@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "all_results_equal": true,
+  "saved_shot_and_model_hashes_equal": true,
+  "scope": "same author, pinned build and current machine; clean PYTHONPATH; not an independent-owner review"
+}

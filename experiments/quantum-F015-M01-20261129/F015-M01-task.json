@@ -1,0 +1,162 @@
+{
+  "task": {
+    "id": "F015-M01",
+    "problem_id": "F015",
+    "domain": 8,
+    "question": "Are a type of two-detector correlation errors missed by the reference independent edge model?",
+    "bounded_scope": "d=3, 3 rounds, fixed detector error model",
+    "acceptance": "Enter independent review after verifying task context, source citations, attachment abstracts, and submission structure; the scientific research problem will not be automatically declared resolved.",
+    "role": "validation",
+    "task_unit": "scientific_or_method_microquestion",
+    "status": "open",
+    "claimable": true,
+    "blockers": [],
+    "depends_on": [
+      "F015-BIND"
+    ],
+    "source_urls": [
+      "https://github.com/quantumlib/Stim"
+    ],
+    "verification_level": "B_evidence_contract_then_independent_review",
+    "novelty": "proposed_question_existing_solutions_not_exhaustively_checked",
+    "budget": {
+      "wall_seconds": 900,
+      "ram_mib": 2048,
+      "gpu": 0
+    },
+    "budget_scope": "Initial bounded attempt after binding; GPU needs must be admitted separately.",
+    "claim_dependencies": [],
+    "scientific_dependencies": [
+      "F015-BIND"
+    ],
+    "scientific_inputs_frozen": false,
+    "claim_semantics": "A lease authorizes bounded work; it does not certify scientific readiness or novelty.",
+    "work_mode": "research_investigation",
+    "scientific_blockers": [
+      "Document novelty of specific improvements has not been verified",
+      "Not yet generated with frozen circuits and shots",
+      "Reference decoder, license and confidence target need to be selected"
+    ],
+    "input_kind": "frozen_research_context_not_scientific_dataset",
+    "original_scientific_acceptance": "List related items and reference approximation, manual verification with small examples",
+    "allowed_submission_kinds": [
+      "readiness_assessment",
+      "reproduction",
+      "result_claim",
+      "blocked",
+      "attempt"
+    ],
+    "initial_milestone": "Review the original source and existing results to confirm an input that meets the scope of this question; submit access evidence and clear blocking when unavailable.",
+    "negative_result_policy": "Structurally qualified failure/blockage reports may be reviewed; not considered proof of scientific non-existence.",
+    "hidden_test_policy": "No hidden scientific test. Automated checks cover contract and attached bytes; scientific claims require independent review.",
+    "attribution_policy": "Identify contributors and cite original sources; preserve third-party data and code licenses.",
+    "submission_format": "research-evidence-v1; see evidence_validator.py and evidence_templates/",
+    "input_path": "work_contexts/F015-M01.json",
+    "input_sha256": "8a076088a3734cf1d048710bc8066c02c584d885220bb222be65c6de4576db8b",
+    "context_sha256": "8a076088a3734cf1d048710bc8066c02c584d885220bb222be65c6de4576db8b",
+    "validator": "evidence_validator.py",
+    "validator_sha256": "42d2fd5adf80e08d551e05bb5e642d1b62fc811ae5421ed7a9c9bc72772515e2",
+    "validator_argv": [
+      "python3",
+      "evidence_validator.py",
+      "F015-M01",
+      "{artifact}"
+    ],
+    "environment_path": "environment.json",
+    "environment_sha256": "b7dc92e4cad6389290abca3e5e60bda509b39a3f8c30039950c2553b7c9e8379",
+    "version": "2026-11-29.v6",
+    "title": "Are a type of two-detector correlation errors missed by the reference independent edge model?",
+    "title_en": "Are a type of two-detector correlation errors missed by the reference independent edge model?",
+    "objective": "Are a type of two-detector correlation errors missed by the reference independent edge model?",
+    "objective_en": "Are a type of two-detector correlation errors missed by the reference independent edge model?",
+    "parent_id": "F015",
+    "parent_title": "Stabilizer quantum error correction: a candidate for small decoding tasks under fixed surface code circuits",
+    "category_id": "science-08",
+    "work_mode_label": "Scoped investigation",
+    "catalog": "micro",
+    "submission_mode": "research_evidence",
+    "task_digest": "ad13730e3d276b30ccfb27cf55e16e50f5d47452e7e7c5239e73f175e6ccd3ad",
+    "sources": [
+      {
+        "title": "Original source / method entrypoint",
+        "url": "https://github.com/quantumlib/Stim"
+      }
+    ],
+    "hardware": "CPU",
+    "spec_url": "/api/v1/tasks/F015-M01",
+    "bundle_url": "/microtasks/catalog.jsonl.gz",
+    "history_url": "/microtasks/?task=F015-M01",
+    "scope": "Lease coordinates bounded work. Public notes are self-reported. Read the full original specification and independent-checker requirements. No automatic scientific novelty or solution claim.",
+    "original_status": "ready",
+    "input_url": "/microtasks/source/work_contexts/F015-M01.json",
+    "validator_url": "/microtasks/source/evidence_validator.py",
+    "original_record": {
+      "id": "F015-M01",
+      "problem_id": "F015",
+      "domain": 8,
+      "question": "一类两探测器相关错误是否被参考独立边模型遗漏？",
+      "bounded_scope": "d=3、3轮、固定一份detector error model",
+      "acceptance": "验证任务上下文、来源引用、附件摘要和提交结构后进入独立复核；不会自动宣告科研问题已解决。",
+      "role": "validation",
+      "task_unit": "scientific_or_method_microquestion",
+      "status": "ready",
+      "claimable": true,
+      "blockers": [],
+      "depends_on": [
+        "F015-BIND"
+      ],
+      "source_urls": [
+        "https://github.com/quantumlib/Stim"
+      ],
+      "verification_level": "B_evidence_contract_then_independent_review",
+      "novelty": "proposed_question_existing_solutions_not_exhaustively_checked",
+      "budget": {
+        "wall_seconds": 900,
+        "cpu_cores": 1,
+        "ram_mib": 2048,
+        "gpu": 0
+      },
+      "budget_scope": "Initial bounded attempt after binding; GPU needs must be admitted separately.",
+      "claim_dependencies": [],
+      "scientific_dependencies": [
+        "F015-BIND"
+      ],
+      "scientific_inputs_frozen": false,
+      "claim_semantics": "A lease authorizes bounded work; it does not certify scientific readiness or novelty.",
+      "work_mode": "research_investigation",
+      "scientific_blockers": [
+        "具体改进的文献新颖性尚未核查",
+        "尚未生成与冻结电路和shots",
+        "需选定参考译码器、许可与置信目标"
+      ],
+      "input_kind": "frozen_research_context_not_scientific_dataset",
+      "original_scientific_acceptance": "列出相关项与参考近似，手工小例验证",
+      "allowed_submission_kinds": [
+        "readiness_assessment",
+        "reproduction",
+        "result_claim",
+        "blocked",
+        "attempt"
+      ],
+      "initial_milestone": "复查原始来源与已有结果，确认一个符合本题范围的输入；不可得时提交访问证据和明确阻塞。",
+      "negative_result_policy": "结构合格的失败/阻塞报告可以进入复核；不视为科学不存在性证明。",
+      "hidden_test_policy": "No hidden scientific test. Automated checks cover contract and attached bytes; scientific claims require independent review.",
+      "attribution_policy": "Identify contributors and cite original sources; preserve third-party data and code licenses.",
+      "submission_format": "research-evidence-v1; see evidence_validator.py and evidence_templates/",
+      "input_path": "work_contexts/F015-M01.json",
+      "input_sha256": "8a076088a3734cf1d048710bc8066c02c584d885220bb222be65c6de4576db8b",
+      "context_sha256": "8a076088a3734cf1d048710bc8066c02c584d885220bb222be65c6de4576db8b",
+      "validator": "evidence_validator.py",
+      "validator_sha256": "42d2fd5adf80e08d551e05bb5e642d1b62fc811ae5421ed7a9c9bc72772515e2",
+      "validator_argv": [
+        "python3",
+        "evidence_validator.py",
+        "F015-M01",
+        "{artifact}"
+      ],
+      "environment_path": "environment.json",
+      "environment_sha256": "b7dc92e4cad6389290abca3e5e60bda509b39a3f8c30039950c2553b7c9e8379"
+    },
+    "note": "Original specification and hashes retained. Online submissions are research notes, including finite-search results; no original Python checker is executed on the hosted server."
+  }
+}

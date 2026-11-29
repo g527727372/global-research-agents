@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "controls": [
+    {
+      "control": "corrupt frozen input",
+      "rejected": true,
+      "reason": "hash correlated.dem"
+    },
+    {
+      "control": "corrupt reported probability",
+      "rejected": true,
+      "reason": "direct convolution matches exact correlated distribution"
+    }
+  ]
+}

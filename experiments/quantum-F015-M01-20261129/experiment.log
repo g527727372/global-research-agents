@@ -1,0 +1,18 @@
+{
+  "task_id": "F015-M01",
+  "detectors": 24,
+  "original_dem_error_instructions": 291,
+  "correlated_instructions": 213,
+  "split_edge_instructions": 568,
+  "baseline": {
+    "shots": 60000,
+    "failures": 49,
+    "rate": 0.0008166666666666667,
+    "wilson_95": [
+      0.0006178393526353001,
+      0.0010794096291750672
+    ],
+    "interpretation": "Independent-MWPM baseline only; no claimed decoder improvement."
+  }
+}
+Isolated joint ratio: 2142.510066960502 Full-pair TV: 0.005262612765712429

@@ -1,0 +1,44 @@
+{
+  "wall_seconds": 1.3484651690232567,
+  "cpu_cores": 1,
+  "ram_mib": 89.71484375,
+  "gpu": 0,
+  "budget_wall_seconds": 900,
+  "scope": "fresh experiment + exact verifier + saved-shot decoder replay + negative controls; excludes software installation and downloads",
+  "environment_variables": {
+    "PYTHONPATH": "",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "commands": [
+    {
+      "argv": [
+        ".venv/bin/python",
+        "run_experiment.py",
+        "output-replay"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"task_id\": \"F015-M01\",\n  \"detectors\": 24,\n  \"original_dem_error_instructions\": 291,\n  \"correlated_instructions\": 213,\n  \"split_edge_instructions\": 568,\n  \"baseline\": {\n    \"shots\": 60000,\n    \"failures\": 49,\n    \"rate\": 0.0008166666666666667,\n    \"wilson_95\": [\n      0.0006178393526353001,\n      0.0010794096291750672\n    ],\n    \"interpretation\": \"Independent-MWPM baseline only; no claimed decoder improvement.\"\n  }\n}\nIsolated joint ratio: 2142.510066960502 Full-pair TV: 0.005262612765712429\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "verify_result.py",
+        "output"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"check_count\": 34,\n  \"checks\": [\n    \"hash 20261129.dets.b8\",\n    \"hash 20261129.obs.b8\",\n    \"hash 20261129.pred.b8\",\n    \"hash 20261130.dets.b8\",\n    \"hash 20261130.obs.b8\",\n    \"hash 20261130.pred.b8\",\n    \"hash 20261131.dets.b8\",\n    \"hash 20261131.obs.b8\",\n    \"hash 20261131.pred.b8\",\n    \"hash circuit.stim\",\n    \"hash correlated.dem\",\n    \"hash correlated_terms.json\",\n    \"hash independent_edges.dem\",\n    \"direct convolution matches exact correlated distribution\",\n    \"direct convolution matches exact independent distribution\",\n    \"independent DEM file reproduces split distribution\",\n    \"normalized exact full-model distributions\",\n    \"individual detector marginals preserved exactly\",\n    \"full-model joint detector distribution changes\",\n    \"isolated mechanism comes from frozen DEM\",\n    \"isolated mechanism: direct enumeration has only 00 and 11\",\n    \"independent approximation introduces singleton events\",\n    \"reported isolated exact distribution\",\n    \"reported isolated independent distribution\",\n    \"zero-noise boundary control\",\n    \"single graphlike edge is not split into independent detectors\",\n    \"failure-count aggregation\",\n    \"reference matching graphs exactly equal\",\n    \"replay saved predictions 20261129\",\n    \"replay saved failure count 20261129\",\n    \"replay saved predictions 20261130\",\n    \"replay saved failure count 20261130\",\n    \"replay saved predictions 20261131\",\n    \"replay saved failure count 20261131\"\n  ],\n  \"method\": \"direct exact rational XOR convolution, separate from Fourier-moment implementation\",\n  \"reviewer\": \"same author; not independent-owner review\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        ".venv/bin/python",
+        "check_controls.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"passed\": true,\n  \"controls\": [\n    {\n      \"control\": \"corrupt frozen input\",\n      \"rejected\": true,\n      \"reason\": \"hash correlated.dem\"\n    },\n    {\n      \"control\": \"corrupt reported probability\",\n      \"rejected\": true,\n      \"reason\": \"direct convolution matches exact correlated distribution\"\n    }\n  ]\n}\n",
+      "stderr": ""
+    }
+  ]
+}

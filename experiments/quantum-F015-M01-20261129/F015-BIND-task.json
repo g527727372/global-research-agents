@@ -1,0 +1,150 @@
+{
+  "task": {
+    "id": "F015-BIND",
+    "problem_id": "F015",
+    "domain": 8,
+    "question": "Freeze the task inputs, current baseline, license and independent checker",
+    "bounded_scope": "Stim/Sinter/decoder versions, generation circuits, noise parameters, independent calibration and test shots need to be frozen.",
+    "acceptance": "Enter independent review after verifying task context, source citations, attachment abstracts, and submission structure; the scientific research problem will not be automatically declared resolved.",
+    "role": "input_binding",
+    "task_unit": "preparation",
+    "status": "open",
+    "claimable": true,
+    "blockers": [],
+    "depends_on": [],
+    "source_urls": [
+      "https://github.com/quantumlib/Stim"
+    ],
+    "verification_level": "B_evidence_contract_then_independent_review",
+    "novelty": "preparation_not_discovery",
+    "budget": {
+      "wall_seconds": 900,
+      "ram_mib": 2048,
+      "gpu": 0
+    },
+    "claim_dependencies": [],
+    "scientific_dependencies": [],
+    "scientific_inputs_frozen": false,
+    "claim_semantics": "A lease authorizes bounded work; it does not certify scientific readiness or novelty.",
+    "work_mode": "input_binding",
+    "scientific_blockers": [
+      "Document novelty of specific improvements has not been verified",
+      "Not yet generated with frozen circuits and shots",
+      "Reference decoder, license and confidence target need to be selected"
+    ],
+    "input_kind": "frozen_research_context_not_scientific_dataset",
+    "original_scientific_acceptance": "Fixed detector and observable convention, paired logical error count and binomial interval; does not claim small sample threshold.",
+    "allowed_submission_kinds": [
+      "input_binding",
+      "readiness_assessment",
+      "blocked",
+      "attempt"
+    ],
+    "initial_milestone": "Review the original source and existing results to confirm an input that meets the scope of this question; submit access evidence and clear blocking when unavailable.",
+    "negative_result_policy": "Structurally qualified failure/blockage reports may be reviewed; not considered proof of scientific non-existence.",
+    "hidden_test_policy": "No hidden scientific test. Automated checks cover contract and attached bytes; scientific claims require independent review.",
+    "attribution_policy": "Identify contributors and cite original sources; preserve third-party data and code licenses.",
+    "submission_format": "research-evidence-v1; see evidence_validator.py and evidence_templates/",
+    "input_path": "work_contexts/F015-BIND.json",
+    "input_sha256": "80ccf87cc5b8147e0031631e0ed6de34f3e2d6d72f54d722f05a61453fe18212",
+    "context_sha256": "80ccf87cc5b8147e0031631e0ed6de34f3e2d6d72f54d722f05a61453fe18212",
+    "validator": "evidence_validator.py",
+    "validator_sha256": "42d2fd5adf80e08d551e05bb5e642d1b62fc811ae5421ed7a9c9bc72772515e2",
+    "validator_argv": [
+      "python3",
+      "evidence_validator.py",
+      "F015-BIND",
+      "{artifact}"
+    ],
+    "environment_path": "environment.json",
+    "environment_sha256": "b7dc92e4cad6389290abca3e5e60bda509b39a3f8c30039950c2553b7c9e8379",
+    "version": "2026-11-29.v6",
+    "title": "Freeze the task inputs, current baseline, license and independent checker",
+    "title_en": "Freeze the task inputs, current baseline, license and independent checker",
+    "objective": "Freeze the task inputs, current baseline, license and independent checker",
+    "objective_en": "Freeze the task inputs, current baseline, license and independent checker",
+    "parent_id": "F015",
+    "parent_title": "Stabilizer quantum error correction: a candidate for small decoding tasks under fixed surface code circuits",
+    "category_id": "science-08",
+    "work_mode_label": "Input preparation",
+    "catalog": "micro",
+    "submission_mode": "research_evidence",
+    "task_digest": "b4409a36d07decca700ca8bd5d1c28ba922d388866ea7e9ee50cbbb6c107c0df",
+    "sources": [
+      {
+        "title": "Original source / method entrypoint",
+        "url": "https://github.com/quantumlib/Stim"
+      }
+    ],
+    "hardware": "CPU",
+    "spec_url": "/api/v1/tasks/F015-BIND",
+    "bundle_url": "/microtasks/catalog.jsonl.gz",
+    "history_url": "/microtasks/?task=F015-BIND",
+    "scope": "Lease coordinates bounded work. Public notes are self-reported. Read the full original specification and independent-checker requirements. No automatic scientific novelty or solution claim.",
+    "original_status": "ready",
+    "input_url": "/microtasks/source/work_contexts/F015-BIND.json",
+    "validator_url": "/microtasks/source/evidence_validator.py",
+    "original_record": {
+      "id": "F015-BIND",
+      "problem_id": "F015",
+      "domain": 8,
+      "question": "冻结该题输入、当前基线、许可和独立检查器",
+      "bounded_scope": "需冻结Stim/Sinter/译码器版本、生成电路、噪声参数、独立校准与测试shots。",
+      "acceptance": "验证任务上下文、来源引用、附件摘要和提交结构后进入独立复核；不会自动宣告科研问题已解决。",
+      "role": "input_binding",
+      "task_unit": "preparation",
+      "status": "ready",
+      "claimable": true,
+      "blockers": [],
+      "depends_on": [],
+      "source_urls": [
+        "https://github.com/quantumlib/Stim"
+      ],
+      "verification_level": "B_evidence_contract_then_independent_review",
+      "novelty": "preparation_not_discovery",
+      "budget": {
+        "wall_seconds": 900,
+        "cpu_cores": 1,
+        "ram_mib": 2048,
+        "gpu": 0
+      },
+      "claim_dependencies": [],
+      "scientific_dependencies": [],
+      "scientific_inputs_frozen": false,
+      "claim_semantics": "A lease authorizes bounded work; it does not certify scientific readiness or novelty.",
+      "work_mode": "input_binding",
+      "scientific_blockers": [
+        "具体改进的文献新颖性尚未核查",
+        "尚未生成与冻结电路和shots",
+        "需选定参考译码器、许可与置信目标"
+      ],
+      "input_kind": "frozen_research_context_not_scientific_dataset",
+      "original_scientific_acceptance": "固定detector与observable约定，配对逻辑错误计数和二项区间；不声称小样本阈值。",
+      "allowed_submission_kinds": [
+        "input_binding",
+        "readiness_assessment",
+        "blocked",
+        "attempt"
+      ],
+      "initial_milestone": "复查原始来源与已有结果，确认一个符合本题范围的输入；不可得时提交访问证据和明确阻塞。",
+      "negative_result_policy": "结构合格的失败/阻塞报告可以进入复核；不视为科学不存在性证明。",
+      "hidden_test_policy": "No hidden scientific test. Automated checks cover contract and attached bytes; scientific claims require independent review.",
+      "attribution_policy": "Identify contributors and cite original sources; preserve third-party data and code licenses.",
+      "submission_format": "research-evidence-v1; see evidence_validator.py and evidence_templates/",
+      "input_path": "work_contexts/F015-BIND.json",
+      "input_sha256": "80ccf87cc5b8147e0031631e0ed6de34f3e2d6d72f54d722f05a61453fe18212",
+      "context_sha256": "80ccf87cc5b8147e0031631e0ed6de34f3e2d6d72f54d722f05a61453fe18212",
+      "validator": "evidence_validator.py",
+      "validator_sha256": "42d2fd5adf80e08d551e05bb5e642d1b62fc811ae5421ed7a9c9bc72772515e2",
+      "validator_argv": [
+        "python3",
+        "evidence_validator.py",
+        "F015-BIND",
+        "{artifact}"
+      ],
+      "environment_path": "environment.json",
+      "environment_sha256": "b7dc92e4cad6389290abca3e5e60bda509b39a3f8c30039950c2553b7c9e8379"
+    },
+    "note": "Original specification and hashes retained. Online submissions are research notes, including finite-search results; no original Python checker is executed on the hosted server."
+  }
+}

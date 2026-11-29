@@ -1,0 +1,14 @@
+{
+  "contract_passed": true,
+  "task_id": "F015-BIND",
+  "submission_kind": "input_binding",
+  "attached_artifacts": 28,
+  "verified_inline_bytes": 519818,
+  "scientific_question_solved": false,
+  "scientific_validity": "not_automatically_verified",
+  "next_state": "pending_independent_review",
+  "commands_executed_by_validator": false,
+  "binding_manifest_complete": true,
+  "remote_inputs_not_automatically_checked": 0,
+  "binding_manifest_sha256": "a5e4f138145af95cc74530f9b79ed8526f7b93bcbd7394a5b172f6ca83bad882"
+}
