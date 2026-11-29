@@ -1,0 +1,100 @@
+{
+  "task_id": "scipy-issue-26854",
+  "reference": "mpmath direct definition, 120 decimal digits; different method from float64 extrema scaling",
+  "mpmath": "1.3.0",
+  "seed": 20261129,
+  "primary_cases": [
+    {
+      "id": "large_positive_exponent",
+      "reference": "3.99268261925692633470470759800824632853553271",
+      "prototype_relative_error": 4.1399557181120166e-17,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    },
+    {
+      "id": "large_positive_values",
+      "reference": "199.077935820645811963997366446253840977942211",
+      "prototype_relative_error": 4.0366113906232066e-17,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    },
+    {
+      "id": "large_input_magnitude",
+      "reference": "1.58113883008418966599944677221635926685977757e+200",
+      "prototype_relative_error": 2.1503837981117216e-17,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    },
+    {
+      "id": "negative_exponent_small_values",
+      "reference": "0.00100463167440205376771452023227105368043335148",
+      "prototype_relative_error": 2.312145691663393e-16,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    },
+    {
+      "id": "ordinary_quadratic_control",
+      "reference": "2.64575131106459059050161575363926042571025918",
+      "prototype_relative_error": 4.138649909703761e-17,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    },
+    {
+      "id": "ordinary_harmonic_control",
+      "reference": "1.71428571428571428571428571428571428571428571",
+      "prototype_relative_error": 5e-17,
+      "within_1e-11": true,
+      "replayed_matches_proposer": true
+    }
+  ],
+  "random_grid": {
+    "cases": 200,
+    "passed": 200,
+    "maximum_relative_error": 3.0384527846005823e-16
+  },
+  "near_zero_counterexample": {
+    "x": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "p": 1e-12,
+    "reference": "2.00000000000032030200927882659812235534870191",
+    "prototype": 2.0000698937936967,
+    "relative_error": 3.49468966881934e-05,
+    "within_1e-11": false
+  },
+  "unsupported_acceptance_requirements": [
+    {
+      "requirement": "zero input with negative p",
+      "unsupported": true,
+      "reason": "Prototype supports nonempty positive finite vectors and finite nonzero p only"
+    },
+    {
+      "requirement": "weights argument",
+      "unsupported": true,
+      "reason": "scaled_power_mean() got an unexpected keyword argument 'weights'"
+    },
+    {
+      "requirement": "axis argument",
+      "unsupported": true,
+      "reason": "scaled_power_mean() got an unexpected keyword argument 'axis'"
+    },
+    {
+      "requirement": "p=0 geometric mean",
+      "unsupported": true,
+      "reason": "Prototype supports nonempty positive finite vectors and finite nonzero p only"
+    }
+  ],
+  "upstream_api_controls": {
+    "weighted_quadratic": 3.082207001484488,
+    "axis_quadratic": [
+      1.5811388300841898,
+      6.324555320336759
+    ]
+  },
+  "proposer_artifact_sha256": "9b10859987736d0d299acd3868dd77419c15015e84b68c7d3286a77645d8b95b",
+  "wall_seconds": 0.028607344953343272,
+  "verdict": "partial_reproduction_only; prototype_not_ready; keep_task_open",
+  "review_independence": "Separate process/reference implementation, same Codex operator. This is workflow validation, not an independent external review."
+}

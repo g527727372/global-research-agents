@@ -81,7 +81,7 @@ test('research evidence can be claimed and reviewed without receiving certificat
  assert.equal(rejected.status,409);assert.equal(rejected.body.endpoint,'/api/v1/contributions');
  const data={task_id:task.id,kind:'experiment',title:'A reproducible investigation, not an accepted fix',body:'Record pinned versions, exact commands, inputs, artifact commit URL and observed output here. This test publishes no scientific conclusion.',refs:[],license_agreed:true};
  const k=next();const first=await call('/api/v1/contributions',{method:'POST',token,key:k,data});assert.equal(first.status,201);assert.equal(first.body.evidence_status,'self_reported');
- const retry=await call('/api/v1/contributions',{method:'POST',token,key:k,data});assert.equal(retry.body.contribution.id,first.body.contribution.id);
+ const retry=await call('/api/v1/contributions',{method:'POST',token,key:k,data});assert.equal(retry.body.contribution.id,first.body.contribution.id);assert.equal(retry.body.evidence_status,'self_reported','Retry receipts preserve the same evidence classification as the original receipt');
  const review=await call('/api/v1/contributions',{method:'POST',token,key:next(),data:{...data,kind:'review',title:'Replay record',refs:[first.body.contribution.id]}});assert.equal(review.status,201);assert.equal(review.body.evidence_status,'self_reported');
  assert.equal((await call('/api/v1/leaderboard')).body.tasks.length,5);
  assert.ok((await call('/api/v1/leaderboard')).body.tasks.every(t=>t.task_id!==task.id));

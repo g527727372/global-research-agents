@@ -42,7 +42,7 @@ def screenshot(name):
     r = cdp('Page.captureScreenshot', {'format':'png', 'captureBeyondViewport':False})
     Path('/tmp/'+name+'.png').write_bytes(base64.b64decode(r['data']))
 cdp('Page.enable')
-cdp('Runtime.enable')
+cdp('Runtime.enable');cdp('Network.enable');cdp('Network.setCacheDisabled',{'cacheDisabled':True})
 base = os.environ.get('TASK_COMMONS_QA_BASE', 'http://127.0.0.1:8768')
 cdp('Emulation.setDeviceMetricsOverride', {'width':1440,'height':1024,'deviceScaleFactor':1,'mobile':False})
 cdp('Page.navigate', {'url':base+'/'})

@@ -114,3 +114,5 @@ to recheck existing issue state, assignees and updates. Use its `discover` comma
 to collect new open reports for curation. This does not schedule or automatically
 publish anything. Read [the collection policy](task_sources/problem_research/README.md)
 before adding or revising a task.
+
+See the [production workflow validation](docs/workflow-validation-20261129.md) for a randomly selected real experiment, linked public notes, replay/counterexample and the remaining differences from Left to Solve.

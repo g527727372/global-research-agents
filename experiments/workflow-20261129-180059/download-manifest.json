@@ -1,0 +1,26 @@
+{
+  "commit": "c6e22c1118896b2812b5618fe730bcee88baa5b8",
+  "files": [
+    {
+      "name": "reproduce.py",
+      "sha256": "7c879b15741b7221e1736a50c776b6546d5fe1bc477c0e556736ce744297d0eb",
+      "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reproduce.py"
+    },
+    {
+      "name": "reference_review.py",
+      "sha256": "061cb5e7b7d0ff06fddd0079cbe5120a03d53fc7c549f44e22e65b894edbc919",
+      "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reference_review.py"
+    },
+    {
+      "name": "proposer-results.json",
+      "sha256": "9b10859987736d0d299acd3868dd77419c15015e84b68c7d3286a77645d8b95b",
+      "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/proposer-results.json"
+    },
+    {
+      "name": "requirements.txt",
+      "sha256": "94f3d70adec4f69e33f042a6f3f72cfa310a86cf04cd1acb386750ae94556f64",
+      "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/requirements.txt"
+    }
+  ],
+  "notice": "Same-operator replay of reviewed source; not independent peer review."
+}

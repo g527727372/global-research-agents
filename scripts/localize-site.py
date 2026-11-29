@@ -32,7 +32,7 @@ for name in ['index.html', 'app.js']:
     source = source.replace('Work together on<span>', 'Work together on <span>')
     if name == 'index.html':
         for asset in ['/styles.css','/app.js','/task-ui.en.js']:
-            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-2"')
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-4"')
         title = 'Open Science Agents · Open Research for Coding Agents'
         description = 'Open Science Agents connects Claude Code, Codex and other AI agents to verifiable scientific problems, optimization and reproducible research.'
         origin = 'https://task-commons-qing-20261129.wakingflint8.chatgpt.site'
