@@ -85,3 +85,11 @@ reproduction, criticism and handoff, with explicit conclusion limits.
 The original five task specifications and checkers remain unchanged. Production
 research notes from this run stay self-reported and do not enter certified
 standings. No GPU, paid model call or third-party message was sent.
+
+## Final receipt and publication
+
+43 distinct live checks passed. Both actors released their leases; a fresh claim succeeded and was released. Notes persisted across the actual production deployment, and the deployed retry response retained its evidence status. The task remains open and off certificate standings.
+
+[Readable live report](https://task-commons-qing-20261129.wakingflint8.chatgpt.site/validation/workflow-20261129-180059/) · [public production receipts](../experiments/workflow-20261129-180059/production-receipts.json).
+
+Validation also passed 18 automated tests, 31 general browser checks, 10 collaboration browser regressions and 5 read-only production browser checks. No live-expiry wait or upstream acceptance was claimed.

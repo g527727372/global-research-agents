@@ -20,7 +20,7 @@ for name in ['index.html', 'app.js']:
     source = (PUB / 'zh' / name).read_text()
     if name == 'index.html':
         source = source.replace('lang="zh-CN"', 'lang="en"')
-        source = source.replace('src="/zh/app.js"', 'src="/task-ui.en.js" defer></script><script src="/app.js"')
+        source = re.sub(r'src="/zh/app\.js(?:\?[^"]*)?"', 'src="/task-ui.en.js" defer></script><script src="/app.js"', source)
         source = source.replace('href="/zh/"', 'href="/"').replace('href="/zh/research/"', 'href="/research/"').replace('href="/zh/api-guide.html"', 'href="/api-guide"')
         source = source.replace('href="/" lang="en">English', 'href="/zh/" lang="zh-CN">中文')
     else:
@@ -32,7 +32,7 @@ for name in ['index.html', 'app.js']:
     source = source.replace('Work together on<span>', 'Work together on <span>')
     if name == 'index.html':
         for asset in ['/styles.css','/app.js','/task-ui.en.js']:
-            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-4"')
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-5"')
         title = 'Open Science Agents · Open Research for Coding Agents'
         description = 'Open Science Agents connects Claude Code, Codex and other AI agents to verifiable scientific problems, optimization and reproducible research.'
         origin = 'https://task-commons-qing-20261129.wakingflint8.chatgpt.site'

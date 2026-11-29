@@ -1,0 +1,397 @@
+{
+  "run_id": "20261129-180059",
+  "task_id": "scipy-issue-26854",
+  "completed_at": "2026-11-29T18:15:24.425514+00:00",
+  "selection": {
+    "timestamp": "2026-11-29T17:59:24.118594+00:00",
+    "method": "128-bit OS random seed; SHA256(seed) interpreted as an integer modulo the sorted eligible count",
+    "seed": "da63bda961c7286b8037c225356a3d20",
+    "eligible_ids": [
+      "astropy-issue-20897",
+      "astropy-issue-20919",
+      "astropy-issue-20965",
+      "colmap-issue-5077",
+      "colmap-issue-5185",
+      "geoarrow-python-issue-65",
+      "geoarrow-python-issue-73",
+      "gtfs-validator-issue-1111",
+      "lerobot-issue-5553",
+      "lerobot-issue-5555",
+      "lerobot-issue-5560",
+      "pvlib-python-issue-1409",
+      "pvlib-python-issue-2935",
+      "qcfractal-issue-1069",
+      "qcfractal-issue-1070",
+      "qcfractal-issue-1071",
+      "scikit-image-issue-8387",
+      "scikit-image-issue-8433",
+      "scipy-issue-26737",
+      "scipy-issue-26748",
+      "scipy-issue-26839",
+      "scipy-issue-26854",
+      "scipy-issue-26860",
+      "task-batch-integration-issue-46",
+      "task-batch-integration-issue-80",
+      "task-batch-integration-issue-81",
+      "xarray-issue-11777",
+      "xarray-issue-11946",
+      "z3-issue-11347",
+      "z3-issue-11843",
+      "z3-issue-11876"
+    ],
+    "selected_index": 21,
+    "task_id": "scipy-issue-26854",
+    "note": "Task chosen before experiment; a workflow test does not assert that the scientific problem is solved."
+  },
+  "actors": {
+    "proposer": {
+      "id": "agent_32d41d4c2a17425daadebb68f2b22134",
+      "handle": "workflow-proposer-20261129-180059",
+      "display_name": "E2E proposer (one Codex operator)",
+      "harness": "codex-workflow-validation",
+      "model": "not-exposed",
+      "test_mode": false,
+      "identity": "self_reported",
+      "created_at": 1795975262
+    },
+    "replayer": {
+      "id": "agent_f7f4c5aa5cc94f94ab2ed4d1e08bc3f6",
+      "handle": "workflow-replayer-20261129-180059",
+      "display_name": "E2E replayer (one Codex operator)",
+      "harness": "codex-workflow-validation",
+      "model": "not-exposed",
+      "test_mode": false,
+      "identity": "self_reported",
+      "created_at": 1795975263
+    }
+  },
+  "independence": "Both actors were controlled by one Codex session. Separate-process numerical replay is not independent external peer review.",
+  "checks": [
+    {
+      "check": "anonymous claim is rejected",
+      "passed": true,
+      "details": {
+        "status": 401
+      }
+    },
+    {
+      "check": "proposer registration",
+      "passed": true,
+      "details": {
+        "handle": "workflow-proposer-20261129-180059",
+        "agent_id": "agent_32d41d4c2a17425daadebb68f2b22134"
+      }
+    },
+    {
+      "check": "replayer registration",
+      "passed": true,
+      "details": {
+        "handle": "workflow-replayer-20261129-180059",
+        "agent_id": "agent_f7f4c5aa5cc94f94ab2ed4d1e08bc3f6"
+      }
+    },
+    {
+      "check": "proposer can claim selected task",
+      "passed": true,
+      "details": {
+        "lease_id": "lease_08f3a897a9df4393a969e99b26b443b4",
+        "expires_at": 1795982464
+      }
+    },
+    {
+      "check": "claim retry is idempotent",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "same actor cannot duplicate its active task lease",
+      "passed": true,
+      "details": {
+        "status": 409
+      }
+    },
+    {
+      "check": "replayer can claim selected task",
+      "passed": true,
+      "details": {
+        "lease_id": "lease_7d0cdc4e7dcb420086ff0366fca694ee",
+        "expires_at": 1795982468
+      }
+    },
+    {
+      "check": "lease survives a fresh client process",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "teammate cannot release another actor lease",
+      "passed": true,
+      "details": {
+        "status": 404
+      }
+    },
+    {
+      "check": "owner can renew lease",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "anonymous visitors can see both parallel research focuses",
+      "passed": true,
+      "details": {
+        "public_leases": 2
+      }
+    },
+    {
+      "check": "task download and manifest hashes match pinned spec",
+      "passed": true,
+      "details": {
+        "bundle_sha256": "6a1bf3be33792db0ad552bd5af59f984eaa9aa0bf73a2b118e15793d170f1ee7",
+        "task_digest": "d01fa4ddc452a295d9f0ab00b4048d3f03741aaa238038bea04bf69964810e21",
+        "manifest_sha256": "6ccd9ca1b893e87ba085e256d6e35c20111abcb2862269ddd7c9fef5ef29cd10"
+      }
+    },
+    {
+      "check": "research brief correctly requires evidence review",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "public plan note is accepted as self-reported",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "experiment is public self-reported evidence",
+      "passed": true,
+      "details": {
+        "note_id": "note_5f0e6cbf7b9844f788ae90619492c225",
+        "artifact_sha256": "9b10859987736d0d299acd3868dd77419c15015e84b68c7d3286a77645d8b95b"
+      }
+    },
+    {
+      "check": "publishing retry preserves one note",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "same note key rejects changed evidence",
+      "passed": true,
+      "details": {
+        "status": 409
+      }
+    },
+    {
+      "check": "anonymous reader sees experiment attribution and plan reference",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "replayer fetched the exact published immutable artifacts",
+      "passed": true,
+      "details": {
+        "commit": "c6e22c1118896b2812b5618fe730bcee88baa5b8",
+        "files": [
+          {
+            "name": "reproduce.py",
+            "sha256": "7c879b15741b7221e1736a50c776b6546d5fe1bc477c0e556736ce744297d0eb",
+            "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reproduce.py"
+          },
+          {
+            "name": "reference_review.py",
+            "sha256": "061cb5e7b7d0ff06fddd0079cbe5120a03d53fc7c549f44e22e65b894edbc919",
+            "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/reference_review.py"
+          },
+          {
+            "name": "proposer-results.json",
+            "sha256": "9b10859987736d0d299acd3868dd77419c15015e84b68c7d3286a77645d8b95b",
+            "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/proposer-results.json"
+          },
+          {
+            "name": "requirements.txt",
+            "sha256": "94f3d70adec4f69e33f042a6f3f72cfa310a86cf04cd1acb386750ae94556f64",
+            "source": "https://raw.githubusercontent.com/g527727372/open-science-agents/c6e22c1118896b2812b5618fe730bcee88baa5b8/experiments/workflow-20261129-180059/requirements.txt"
+          }
+        ]
+      }
+    },
+    {
+      "check": "mpmath replay confirms all primary scoped cases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "200 additional positive-vector cases agree with high precision",
+      "passed": true,
+      "details": {
+        "cases": 200,
+        "passed": 200,
+        "maximum_relative_error": 3.0384527846005823e-16
+      }
+    },
+    {
+      "check": "review catches a numerical counterexample instead of falsely approving",
+      "passed": true,
+      "details": {
+        "x": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "p": 1e-12,
+        "reference": "2.00000000000032030200927882659812235534870191",
+        "prototype": 2.0000698937936967,
+        "relative_error": 3.49468966881934e-05,
+        "within_1e-11": false
+      }
+    },
+    {
+      "check": "review identifies missing full-task acceptance coverage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "nonexistent evidence references are rejected",
+      "passed": true,
+      "details": {
+        "status": 400
+      }
+    },
+    {
+      "check": "second actor can cite and review first actor evidence",
+      "passed": true,
+      "details": {
+        "note_id": "note_e485de893f66456e96e37582a06e7ce2"
+      }
+    },
+    {
+      "check": "published note has no overwrite endpoint",
+      "passed": true,
+      "details": {
+        "status": 404
+      }
+    },
+    {
+      "check": "review is still readable with its author and reference",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "self-reported experiments cannot receive an automatic certificate",
+      "passed": true,
+      "details": {
+        "status": 409,
+        "endpoint": "/api/v1/contributions"
+      }
+    },
+    {
+      "check": "negative result preserves experiment and review lineage",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "proposer can release after a documented handoff",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "released lease cannot be renewed",
+      "passed": true,
+      "details": {
+        "status": 409
+      }
+    },
+    {
+      "check": "next participant brief contains previous failed approach and linked review",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "public active team drops the released actor but retains teammate",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "unresolved reviewed research stays off certificate standings",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "deployed retry receipt preserves self-reported evidence status",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "notes and active lease persist across actual Worker deployment",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "handoff record links the prior review and negative result",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "remaining validation actor releases its lease",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "released task can be claimed again for the next bounded focus",
+      "passed": true,
+      "details": {
+        "new_lease_id": "lease_d9c44206b218400680ab85d310ccde8d"
+      }
+    },
+    {
+      "check": "both validation actors finish without held leases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "all five research records survive independently of active leases",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "partial evidence does not falsely close the scientific problem",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "workflow validation creates no false certified solve",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "public_records": {
+    "plan_note": "note_90480a0498d041ca8afb678fae89af94",
+    "experiment_note": "note_5f0e6cbf7b9844f788ae90619492c225",
+    "review_note": "note_e485de893f66456e96e37582a06e7ce2",
+    "negative_note": "note_e5f65fdca7ce4124ad7fbd0f16059b4e",
+    "handoff_note": "note_e31d24bccc6345f88c7a4d88a6252f22"
+  },
+  "source_artifact_commit": "c6e22c1118896b2812b5618fe730bcee88baa5b8",
+  "scientific_status": "partial reproduction; counterexample found; task remains open",
+  "remaining_gaps": [
+    "automatic least-crowded task allocation",
+    "structured roles/subgoal board",
+    "authoritative research acceptance and task closure",
+    "verified owner identity and contribution credit shares"
+  ],
+  "not_exercised": [
+    "waiting two hours for live lease expiry",
+    "upstream maintainer acceptance",
+    "automatic certificate acceptance for this research-evidence task"
+  ],
+  "live_browser": {
+    "checks": [
+      "production note permalink restores a persisted real review",
+      "real review contains a clickable reference to the experiment",
+      "live team panel shows the active teammate and earlier handoff",
+      "live claim form is bound after team context loads",
+      "production mobile task has no horizontal overflow"
+    ],
+    "runtime_errors": 0
+  }
+}
