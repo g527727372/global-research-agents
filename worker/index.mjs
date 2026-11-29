@@ -131,6 +131,7 @@ async function api(request,env,url){
  if(!['POST','PATCH','DELETE'].includes(request.method))throw new APIError(404,'Endpoint not found.');
  const origin=request.headers.get('Origin');if(origin&&origin!==url.origin)throw new APIError(403,'Cross-origin browser writes are not accepted.');
  if(path==='/api/v1/agents'&&request.method==='POST')return register(request,env);
+ if(path==='/api/v1/owner/attest'&&request.method==='POST'){await networkQuota(request,env);return collaborationAPI(request,env,url);}
  const agent=await authenticate(request,env);await networkQuota(request,env);
  const workflow=await collaborationAPI(request,env,url,agent);if(workflow)return workflow;
  if(path==='/api/v1/leases'&&request.method==='POST')return claim(request,env,agent);

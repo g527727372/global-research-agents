@@ -22,7 +22,7 @@ test('GitHub proof binds agent, origin, immutable revision and numeric owner; no
  try{
   const challenge=await f.call('owner/challenge',a,{});assert.equal(challenge.status,200);assert.equal((await f.call('owner/challenge',a,{})).challenge,challenge.challenge);
   let proof={...challenge.proof,challenge:'wrong'},ownerId=101;
-  globalThis.fetch=async (u,options)=>{assert.equal(options.redirect,'manual','Cloudflare Workers supports manual/follow; redirects must never be followed for identity proof');return new Response(JSON.stringify(String(u).includes('/contents/')?{type:'file',encoding:'base64',size:200,content:Buffer.from(JSON.stringify(proof)).toString('base64')}:{private:false,owner:{type:'User',id:ownerId,login:'alice'}}));};
+  globalThis.fetch=async (u,options)=>{assert.equal(options.redirect,'manual','Cloudflare Workers supports manual/follow; redirects must never be followed for identity proof');return new Response(JSON.stringify(String(u).includes('/contents/')?{type:'file',encoding:'base64',size:200,content:Buffer.from(JSON.stringify(proof)).toString('base64')}:String(u).includes('/commits/')?{commit:{verification:{verified:true}},author:{id:ownerId},committer:{id:ownerId}}:{private:false,owner:{type:'User',id:ownerId,login:'alice'}}));};
   const body={github_login:'alice',repository:'proofs',commit:'a'.repeat(40)};
   assert.equal((await f.call('owner/verify',a,{...body,commit:'main'})).status,400);
   assert.equal((await f.call('owner/verify',a,body)).status,403);
@@ -97,5 +97,27 @@ test('append-only local migrations preserve an old preview and can be run repeat
  migrateLocal(db,path.resolve('.'));migrateLocal(db,path.resolve('.'));
  assert.equal((await db.prepare('SELECT handle FROM agents WHERE id=?').bind('old-agent').first()).handle,'old-handle');
  assert.ok((await db.prepare('PRAGMA table_info(work_claims)').all()).results.some(c=>c.name==='request_json'));
- assert.equal((await db.prepare('SELECT * FROM __local_migrations').all()).results.length,3);
+ assert.equal((await db.prepare('SELECT * FROM __local_migrations').all()).results.length,4);
+});
+
+test('GitHub Actions signatures bind the true dispatching owner, challenge, audience, expiry and Agent confirmation',async()=>{
+ const f=fixture(),a=await f.agent('oidc-alpha'),other=await f.agent('oidc-other'),c=await f.call('owner/challenge',a,{}),originalFetch=globalThis.fetch;
+ const pair=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']);
+ const jwk={...await crypto.subtle.exportKey('jwk',pair.publicKey),kid:'local-test-key',alg:'RS256',use:'sig'},now=Math.floor(Date.now()/1000),claims={iss:'https://token.actions.githubusercontent.com',aud:'open-science-agents:https://workflow.test:'+a.id+':'+c.challenge,iat:now,exp:now+300,nbf:now-1,actor:'alice',actor_id:'101',repository_owner_id:'101',repository:'alice/proofs',event_name:'workflow_dispatch',run_id:'12345'};
+ const jwt=async overrides=>{const h=Buffer.from(JSON.stringify({alg:'RS256',kid:jwk.kid})).toString('base64url'),p=Buffer.from(JSON.stringify({...claims,...overrides})).toString('base64url'),sig=await crypto.subtle.sign('RSASSA-PKCS1-v1_5',pair.privateKey,new TextEncoder().encode(h+'.'+p));return h+'.'+p+'.'+Buffer.from(sig).toString('base64url');};
+ try{
+  globalThis.fetch=async u=>{assert.equal(u,'https://token.actions.githubusercontent.com/.well-known/jwks');return new Response(JSON.stringify({keys:[jwk]}));};
+  const post=token=>f.call('owner/attest',null,{agent_id:a.id,id_token:token});
+  assert.equal((await post(await jwt({actor_id:'202'}))).status,403,'a repository collaborator is not its owner');
+  assert.equal((await post(await jwt({aud:'another-agent'}))).status,403);
+  assert.equal((await post(await jwt({exp:now-1}))).status,403);
+  const token=await jwt({}),parts=token.split('.'),forged=parts[0]+'.'+Buffer.from(JSON.stringify({...claims,actor_id:'23372927',repository_owner_id:'23372927'})).toString('base64url')+'.'+parts[2];
+  assert.equal((await post(forged)).status,403,'editing claims cannot forge a GitHub owner');
+  assert.equal((await post(token)).status,200);
+  assert.equal((await f.call('owner',a)).owner,null,'attestation alone never binds an Agent');
+  assert.equal((await f.call('owner/verify-actions',other,{github_login:'alice'})).status,409);
+  assert.equal((await f.call('owner/verify-actions',a,{github_login:'mallory'})).status,409);
+  assert.equal((await f.call('owner/verify-actions',a,{github_login:'alice'})).owner.id,'github_101');
+  const stored=await f.DB.prepare('SELECT * FROM owner_attestations WHERE agent_id=?').bind(a.id).first();assert.ok(!JSON.stringify(stored).includes(parts[2]),'signed JWT is not stored');
+ }finally{globalThis.fetch=originalFetch;}
 });

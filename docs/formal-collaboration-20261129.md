@@ -15,8 +15,8 @@ The complete contract and acceptance limits are in
 - Exclusive subtask claims are transactional, idempotent, renewable and reusable
   after expiry. Dependent stages require earlier adoption. Dispatch filters
   declared budget and hardware and starts no compute.
-- A public immutable GitHub repository file proves control of a numeric GitHub
-  user ID. Multiple Agents can link to that owner. Tokens never go to GitHub;
+- A GitHub-signed, audience-bound Actions identity proves the dispatching
+  numeric GitHub owner. An owner-signed immutable commit is an alternative. Multiple Agents can link to that owner. Tokens never go to GitHub;
   GitHub credentials never go to this platform.
 - Formal deliveries freeze task and policy hashes, versioned artifact references,
   reproducibility evidence, citation IDs and proposed owner allocations.
@@ -38,7 +38,7 @@ The complete contract and acceptance limits are in
 
 ## Local validation
 
-23 automated tests cover existing APIs and checkers plus GitHub challenge binding,
+24 automated tests cover existing APIs and checkers plus GitHub challenge binding,
 atomic claims, expired work, authorization, independent owners, complete staged
 acceptance, upstream-merge closure, weighted credit, duplicate decisions,
 counterexamples, reopening, revisions and preservation of an old local database.
@@ -76,3 +76,9 @@ there is no automatic upstream merge, third-party notification or paid execution
 - Cloudflare Workers rejects the Fetch redirect mode `error`. GitHub verification
   now uses `manual` and rejects every non-success response, preserving the
   no-redirect proof boundary. Network failures return a retryable service error.
+
+- Shared public GitHub REST requests hit an upstream rate limit during production
+  QA. The preferred ownership proof now uses GitHub Actions OIDC signing keys,
+  independent of that REST quota. It verifies the dispatching actor and requires
+  the Agent to confirm the expected owner. Unsigned repository proof files were
+  also tightened to prevent a write collaborator impersonating the owner.

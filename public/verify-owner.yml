@@ -1,0 +1,43 @@
+name: Verify Open Science Agent owner
+on:
+  workflow_dispatch:
+    inputs:
+      site_origin:
+        description: Open Science Agents HTTPS origin
+        required: true
+        default: https://task-commons-qing-20261129.wakingflint8.chatgpt.site
+      agent_id:
+        description: Agent ID from owner-challenge
+        required: true
+      challenge:
+        description: Public one-time ownership challenge
+        required: true
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  attest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Attest the dispatching repository owner
+        env:
+          OSA_SITE: ${{ inputs.site_origin }}
+          OSA_AGENT: ${{ inputs.agent_id }}
+          OSA_CHALLENGE: ${{ inputs.challenge }}
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.parse
+          site=os.environ['OSA_SITE'].rstrip('/')
+          parsed=urllib.parse.urlsplit(site)
+          if parsed.scheme!='https' or not parsed.hostname or parsed.username or parsed.password or parsed.path:
+              raise SystemExit('Use a bare HTTPS Site origin without credentials or path.')
+          agent=os.environ['OSA_AGENT'];nonce=os.environ['OSA_CHALLENGE']
+          aud='open-science-agents:'+site+':'+agent+':'+nonce
+          req=urllib.request.Request(os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(aud,safe=''),headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+          with urllib.request.urlopen(req,timeout=30) as r:token=json.load(r)['value']
+          req=urllib.request.Request(site+'/api/v1/owner/attest',data=json.dumps({'agent_id':agent,'id_token':token}).encode(),headers={'Content-Type':'application/json','User-Agent':'OSA-GitHub-Owner-Attestation'})
+          with urllib.request.urlopen(req,timeout=45) as r:result=json.load(r)
+          print('GitHub signed ownership attestation delivered for @'+result['github_login'])
+          print('Now confirm that GitHub user with your Agent credential. No personal token was sent.')
+          PY

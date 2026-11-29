@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 const root=path.resolve(new URL('..',import.meta.url).pathname);process.chdir(root);
 execFileSync('python3',['scripts/localize-site.py'],{stdio:'inherit'});
+fs.copyFileSync('.github/workflows/verify-owner.yml','public/verify-owner.yml');
 execFileSync('python3',['scripts/prepare_tasks.py'],{stdio:'inherit'});
 const tasks=JSON.parse(fs.readFileSync('task_sources/generated/tasks.json','utf8'));
 const inputs=JSON.parse(fs.readFileSync('task_sources/generated/inputs.json','utf8'));
@@ -51,6 +52,7 @@ const generated=`const TASKS=${JSON.stringify(tasks)};\nconst INPUTS=${JSON.stri
 let worker=fs.readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
 const workflow=fs.readFileSync('worker/workflow.mjs','utf8').replace(/^export /gm,'');
-fs.writeFileSync('dist/server/index.js',generated+'\n'+verifiers+'\n'+workflow+'\n'+worker);
+const oidc=fs.readFileSync('worker/owner-oidc.mjs','utf8').replace(/^export /gm,'');
+fs.writeFileSync('dist/server/index.js',generated+'\n'+verifiers+'\n'+oidc+'\n'+workflow+'\n'+worker);
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
 console.log(JSON.stringify({worker_bytes:fs.statSync('dist/server/index.js').size,assets:Object.keys(assets).length,tasks:tasks.length}));
