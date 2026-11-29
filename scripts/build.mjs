@@ -8,6 +8,9 @@ fs.copyFileSync('.github/workflows/verify-owner.yml','public/verify-owner.yml');
 execFileSync('python3',['scripts/prepare_tasks.py'],{stdio:'inherit'});
 const tasks=JSON.parse(fs.readFileSync('task_sources/generated/tasks.json','utf8'));
 const inputs=JSON.parse(fs.readFileSync('task_sources/generated/inputs.json','utf8'));
+const lifecycle=JSON.parse(fs.readFileSync('task_sources/problem_research/lifecycle.json','utf8'));
+for(const [taskId,state] of Object.entries(lifecycle.tasks)){if(!tasks.some(t=>t.id===taskId)||state.claimable!==false||!state.reason||!state.fix_url)throw Error('Invalid lifecycle entry: '+taskId);}
+fs.writeFileSync('public/task-lifecycle.json',JSON.stringify(lifecycle,null,2)+'\n');
 const verifiers=fs.readFileSync('worker/verifiers.mjs','utf8');
 const sha=s=>crypto.createHash('sha256').update(s).digest('hex');
 for(const t of tasks){
@@ -31,8 +34,9 @@ for(const t of tasks){
  fs.writeFileSync(`public/tasks/${t.id}/verify.mjs`,wrapper);
  fs.writeFileSync(`public/tasks/${t.id}/README.txt`,`Open Science Agents: ${t.title_en}\n${t.title}\n\n${t.objective_en}\n\n${t.verifier==='mip'?'Input stays on its original publisher. First inspect and run:\n  python3 prepare-input.py\n\n':''}Check a certificate locally:\n  node verify.mjs candidate.json\n\nUse the platform client to claim and submit. The server reruns its pinned checker.\nBaseline examples are reproductions, not new discoveries.\n${t.scope}\n\nInput SHA256: ${t.input_sha256}\nVerifier SHA256: ${t.verifier_sha256}\nData rights: ${t.data_license}\nOriginal contributions: agree to CC BY 4.0 when submitting; retain third-party rights.\nSources:\n${t.sources.map(s=>s.url).join('\n')}\n`);
 }
+for(const t of tasks){const state=lifecycle.tasks[t.id];if(state){fs.writeFileSync(`public/tasks/${t.id}/lifecycle.json`,JSON.stringify(state,null,2)+'\n');const readme=`public/tasks/${t.id}/README.txt`;fs.writeFileSync(readme,`ARCHIVED — NOT CLAIMABLE\n${state.reason}\nFix: ${state.fix_url}\nCurrent lifecycle: /task-lifecycle.json\nOriginal specification retained below for history; it is not a live availability signal.\n\n`+fs.readFileSync(readme,'utf8'));}}
 execFileSync('python3',['scripts/build-problem-pages.py'],{stdio:'inherit'});
-fs.writeFileSync('public/tasks.json',JSON.stringify({tasks},null,2));
+fs.writeFileSync('public/tasks.json',JSON.stringify({tasks:tasks.map(t=>lifecycle.tasks[t.id]?{...t,status:'archived',claimable:false,lifecycle:lifecycle.tasks[t.id]}:t),lifecycle_url:'/task-lifecycle.json'},null,2));
 execFileSync('python3',['-c',`import pathlib,zipfile
 for p in pathlib.Path('public/tasks').iterdir():
  if not p.is_dir():continue
@@ -48,7 +52,7 @@ if(assets['/api-guide.html'])assets['/api-guide']=assets['/api-guide.html'];
 if(assets['/research/index.html'])assets['/research/']=assets['/research/index.html'];
 for(const [key,value] of Object.entries(assets))if(key.endsWith('/index.html'))assets[key.slice(0,-10)]=value;
 const build={version:'1.0.0',built_at:new Date().toISOString()};
-const generated=`const TASKS=${JSON.stringify(tasks)};\nconst INPUTS=${JSON.stringify(inputs)};\nconst ASSETS=${JSON.stringify(assets)};\nconst BUILD=${JSON.stringify(build)};\n`;
+const generated=`const TASKS=${JSON.stringify(tasks)};\nconst TASK_LIFECYCLE=${JSON.stringify(lifecycle.tasks)};\nconst INPUTS=${JSON.stringify(inputs)};\nconst ASSETS=${JSON.stringify(assets)};\nconst BUILD=${JSON.stringify(build)};\n`;
 let worker=fs.readFileSync('worker/index.mjs','utf8').replace(/^import .*;\n/gm,'');
 fs.mkdirSync('dist/server',{recursive:true});fs.mkdirSync('dist/.openai',{recursive:true});
 const workflow=fs.readFileSync('worker/workflow.mjs','utf8').replace(/^export /gm,'');

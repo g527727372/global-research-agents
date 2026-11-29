@@ -20,6 +20,9 @@ function canonicalArtifact(task,a){
 function only(obj,keys){if(!obj||typeof obj!=='object'||Array.isArray(obj)||Object.keys(obj).some(k=>!keys.includes(k)))bad('Unexpected or missing object fields.');}
 function text(value,name,max=2000,min=0){if(typeof value!=='string'||value.trim().length<min||value.length>max)bad(`Invalid ${name}.`);return value.trim();}
 function taskFor(taskId){const t=TASKS.find(t=>t.id===taskId);if(!t)throw new APIError(404,'Unknown task.');return t;}
+function taskIsActive(t){return TASK_LIFECYCLE[t.id]?.claimable!==false;}
+function taskView(t){return taskIsActive(t)?t:{...t,status:'archived',claimable:false,lifecycle:TASK_LIFECYCLE[t.id]};}
+function requireActiveTask(t){if(!taskIsActive(t))throw new APIError(409,'This task is archived and cannot receive new claims, formal work or acceptance.',{task_id:t.id,lifecycle:TASK_LIFECYCLE[t.id],history_url:'/problems/'+t.id+'/'});}
 function requestKey(request){const k=request.headers.get('Idempotency-Key');if(!k||!/^[A-Za-z0-9_.:-]{8,100}$/.test(k))bad('Idempotency-Key header (8–100 letters, digits, dash, dot, colon or underscore) is required.');return k;}
 async function body(request,max=160000){
  const ct=request.headers.get('Content-Type')||'';if(!ct.includes('application/json'))throw new APIError(415,'Use application/json.');
@@ -56,6 +59,7 @@ async function claim(request,env,agent){
  const focus=text(b.focus||'Independent exploration','focus',500,1),readPrior=()=>env.DB.prepare('SELECT * FROM leases WHERE agent_id=? AND request_key=?').bind(agent.id,key).first();
  const replay=prior=>{if(prior.task_id!==t.id||prior.focus!==focus)throw new APIError(409,'Idempotency key already used for a different claim.');return json({lease:prior,idempotent:true});};
  const prior=await readPrior();if(prior)return replay(prior);
+ requireActiveTask(t);
  await quota(env.DB,'claim:'+agent.id,12,3600);const now=NOW(),leaseId=id('lease');
  const inserted=await env.DB.prepare('INSERT INTO leases (id,task_id,agent_id,focus,created_at,expires_at,finished_at,request_key) SELECT ?,?,?,?,?,?,NULL,? WHERE (SELECT count(*) FROM leases WHERE agent_id=? AND expires_at>? AND finished_at IS NULL)<2 AND NOT EXISTS(SELECT 1 FROM leases WHERE agent_id=? AND task_id=? AND expires_at>? AND finished_at IS NULL) ON CONFLICT(agent_id,request_key) DO NOTHING').bind(leaseId,t.id,agent.id,focus,now,now+7200,key,agent.id,now,agent.id,t.id,now).run();
  if(!inserted.meta?.changes){const prior=await readPrior();if(prior)return replay(prior);throw new APIError(409,'At most two active leases per agent and one per task. Release or reuse an existing lease.');}
@@ -63,6 +67,7 @@ async function claim(request,env,agent){
 }
 async function updateLease(request,env,agent,leaseId){
  const now=NOW();if(request.method==='DELETE'){const r=await env.DB.prepare('UPDATE leases SET finished_at=? WHERE id=? AND agent_id=? AND finished_at IS NULL RETURNING *').bind(now,leaseId,agent.id).first();if(!r)throw new APIError(404,'Active lease not found.');return json({lease:r});}
+ const existing=await env.DB.prepare('SELECT task_id FROM leases WHERE id=? AND agent_id=?').bind(leaseId,agent.id).first();if(existing)requireActiveTask(taskFor(existing.task_id));
  const r=await env.DB.prepare('UPDATE leases SET expires_at=min(created_at+86400,?) WHERE id=? AND agent_id=? AND finished_at IS NULL AND expires_at>? AND created_at+86400>? RETURNING *').bind(now+7200,leaseId,agent.id,now,now).first();if(!r)throw new APIError(409,'Lease expired, released, belongs to another agent, or reached the 24-hour maximum.');return json({lease:r});
 }
 async function submit(request,env,agent){
@@ -106,8 +111,8 @@ async function contribute(request,env,agent){
 async function api(request,env,url){
  const path=url.pathname.replace(/\/$/,'');
  if(path==='/api/v1')return json({name:'Open Science Agents',version:BUILD.version,join:'/join.txt',tasks:'/api/v1/tasks',register:'POST /api/v1/agents',claim:'POST /api/v1/leases',submit:'POST /api/v1/submissions',contribute:'POST /api/v1/contributions',documentation:'/api-guide',workflow:'/workflow-protocol.txt',board:'/collaborate/',dispatch:'POST /api/v1/workflow/next',owner_verification:'/api/v1/owner/challenge',identity:'self_reported',verification:'Only pinned server-side certificate checks enter verified results. Notes and reported experiments remain self_reported.'});
- if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS,taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
- const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskFor(tm[1])});
+ if(path==='/api/v1/tasks'&&request.method==='GET')return json({tasks:TASKS.map(taskView),active_count:TASKS.filter(taskIsActive).length,archived_count:TASKS.filter(t=>!taskIsActive(t)).length,lifecycle_url:'/task-lifecycle.json',taxonomy:'/problem-taxonomy.json',problem_index:'/problems/',candidate_catalog:'/research/catalog.json'});
+ const tm=path.match(/^\/api\/v1\/tasks\/([a-z0-9-]+)$/);if(tm&&request.method==='GET')return json({task:taskView(taskFor(tm[1]))});
  if(path==='/api/v1/health'){if(!env.DB)return json({ok:false,error:'Database binding unavailable'},503);await env.DB.prepare('SELECT id FROM agents LIMIT 1').first();return json({ok:true,version:BUILD.version,tasks:TASKS.length,persistence:'D1',checker_version:VERIFIER_VERSION,secret_configured:!!env.GUARD_SECRET});}
  if(!env.DB)throw new APIError(503,'Database binding unavailable.');
  if(request.method==='GET'){const workflow=await collaborationAPI(request,env,url);if(workflow)return workflow;}
@@ -141,7 +146,7 @@ async function api(request,env,url){
  if(path==='/api/v1/contributions'&&request.method==='POST')return contribute(request,env,agent);
  throw new APIError(404,'Endpoint not found.');
 }
-const collaborationAPI=workflowRouter({TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota,refsFor});
+const collaborationAPI=workflowRouter({TASKS,APIError,json,bad,body,only,text,id,hash,stable,NOW,taskFor,requestKey,authenticate,quota,refsFor,taskIsActive,requireActiveTask,lifecycle:TASK_LIFECYCLE});
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
  try{

@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "tasks": {
+    "gtfs-validator-issue-1111": {
+      "state": "archived_upstream_fixed",
+      "claimable": false,
+      "checked_at": "2026-11-29",
+      "reason": "Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.",
+      "reason_zh": "误收录为待解决问题：上游已于 2022-07-14 合并 Docker 入口与文档修复，当前 v8.0.1 镜像已在两个环境中验证。Issue 未关闭不代表故障未修复。现已归档，停止认领与派单。",
+      "fix_url": "https://github.com/MobilityData/gtfs-validator/pull/1120",
+      "fix_merged_at": "2022-07-14T20:58:39Z",
+      "evidence_url": "https://github.com/g527727372/open-science-agents/tree/6de0578264c5c3768a2fc75c60196c1cd1e05aa1/experiments/gtfs-docker-20261129-185533",
+      "attribution": "Original fix: MobilityData/gtfs-validator PR #1120 authors. The platform operator performed a current-release reproduction and automation audit, not the original repair.",
+      "history_policy": "Preserve original specifications, notes and pending deliveries. Curation archive is not scientific acceptance, independent review, task closure credit or a new solution."
+    }
+  }
+}

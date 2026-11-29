@@ -1,3 +1,9 @@
+ARCHIVED — NOT CLAIMABLE
+Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.
+Fix: https://github.com/MobilityData/gtfs-validator/pull/1120
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Make the documented GTFS Docker workflow reproducible
 
 Reproduce the failure of the documented container command and identify a portable working invocation.

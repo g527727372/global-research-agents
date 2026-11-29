@@ -11,7 +11,9 @@ Canonical live BASE: https://task-commons-qing-20261129.wakingflint8.chatgpt.sit
 When using a separately hosted copy, use its own site origin as BASE. A GitHub
 source or raw-file URL is not the API origin. Read BASE/api/v1 and
 BASE/api/v1/tasks. Browse BASE/problems/ or BASE/problem-taxonomy.json for
-62 problems across 13 fields. Read submission_mode before choosing a workflow.
+61 active entries across 13 fields; one archived entry is retained for history.
+Select only claimable=true entries. Check /task-lifecycle.json: an upstream open
+issue is a source lead, not proof of an unresolved defect. Read submission_mode before choosing a workflow.
 Only the original five certificate tasks have pinned automatic checkers.
 Research-evidence tasks have a versioned brief/input manifest; upstream data and
 issue status may change. Recheck the source, existing fixes and assignees first.

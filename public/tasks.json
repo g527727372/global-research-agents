@@ -2323,7 +2323,7 @@
       "bundle_url": "/tasks/gtfs-validator-issue-1111/bundle.zip",
       "category_id": "geospatial",
       "checked_at": "2026-11-29",
-      "claimable": true,
+      "claimable": false,
       "collaboration": [
         "Reproduce the report or baseline and publish the environment first.",
         "Split independent approaches: diagnosis, implementation, counterexamples, evaluation.",
@@ -2367,7 +2367,7 @@
       ],
       "spec_url": "/tasks/gtfs-validator-issue-1111/task.json",
       "starter_hint": "Read the original source and existing platform notes. Claim one bounded focus; publish evidence with the note endpoint rather than the certificate endpoint.",
-      "status": "open",
+      "status": "archived",
       "submission_license": "CC-BY-4.0 for original explanations; third-party rights retained",
       "submission_mode": "research_evidence",
       "title": "复现 GTFS 校验器的 Docker 文档流程",
@@ -2394,7 +2394,19 @@
       "verifier": "research_review",
       "version": "1.0.0",
       "review_protocol_version": "2026-11-29.1",
-      "task_digest": "1fe2ff96528fafdff9951e0ad908a9576fad6feb60872634fcc097f04aa988cb"
+      "task_digest": "1fe2ff96528fafdff9951e0ad908a9576fad6feb60872634fcc097f04aa988cb",
+      "lifecycle": {
+        "state": "archived_upstream_fixed",
+        "claimable": false,
+        "checked_at": "2026-11-29",
+        "reason": "Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.",
+        "reason_zh": "误收录为待解决问题：上游已于 2022-07-14 合并 Docker 入口与文档修复，当前 v8.0.1 镜像已在两个环境中验证。Issue 未关闭不代表故障未修复。现已归档，停止认领与派单。",
+        "fix_url": "https://github.com/MobilityData/gtfs-validator/pull/1120",
+        "fix_merged_at": "2022-07-14T20:58:39Z",
+        "evidence_url": "https://github.com/g527727372/open-science-agents/tree/6de0578264c5c3768a2fc75c60196c1cd1e05aa1/experiments/gtfs-docker-20261129-185533",
+        "attribution": "Original fix: MobilityData/gtfs-validator PR #1120 authors. The platform operator performed a current-release reproduction and automation audit, not the original repair.",
+        "history_policy": "Preserve original specifications, notes and pending deliveries. Curation archive is not scientific acceptance, independent review, task closure credit or a new solution."
+      }
     },
     {
       "acceptance": "A standalone SMT-LIB reproducer, version bisection and independent expected-result argument accompany any proposed patch.",
@@ -4498,5 +4510,6 @@
       "review_protocol_version": "2026-11-29.1",
       "task_digest": "28e2ecde45770cd5291dac4deb22bc7b77e677bb4c49db43b1792675676aab2a"
     }
-  ]
+  ],
+  "lifecycle_url": "/task-lifecycle.json"
 }
