@@ -1,0 +1,100 @@
+{
+  "task_id": "scipy-issue-26854",
+  "environment": {
+    "python": "3.12.15",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "device": "CPU",
+    "dtype": "float64"
+  },
+  "source_sha256": "ecbf90bda5833a70fc5d946578b788f8a81ea8fa14ce1f6d3c1afc0d779ff273",
+  "rows": [
+    {
+      "id": "large_positive_exponent",
+      "x": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "p": 600.0,
+      "scipy_pmean": "inf",
+      "scipy_finite": false,
+      "prototype": "3.9926826192569265",
+      "warnings": [
+        "overflow encountered in power"
+      ]
+    },
+    {
+      "id": "large_positive_values",
+      "x": [
+        100.0,
+        200.0
+      ],
+      "p": 150.0,
+      "scipy_pmean": "inf",
+      "scipy_finite": false,
+      "prototype": "199.07793582064582",
+      "warnings": [
+        "overflow encountered in power"
+      ]
+    },
+    {
+      "id": "large_input_magnitude",
+      "x": [
+        1e+200,
+        2e+200
+      ],
+      "p": 2.0,
+      "scipy_pmean": "inf",
+      "scipy_finite": false,
+      "prototype": "1.5811388300841897e+200",
+      "warnings": [
+        "overflow encountered in power"
+      ]
+    },
+    {
+      "id": "negative_exponent_small_values",
+      "x": [
+        0.001,
+        0.002
+      ],
+      "p": -150.0,
+      "scipy_pmean": "0",
+      "scipy_finite": true,
+      "prototype": "0.0010046316744020539",
+      "warnings": [
+        "overflow encountered in power"
+      ]
+    },
+    {
+      "id": "ordinary_quadratic_control",
+      "x": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "p": 2.0,
+      "scipy_pmean": "2.6457513110645907",
+      "scipy_finite": true,
+      "prototype": "2.6457513110645907",
+      "warnings": []
+    },
+    {
+      "id": "ordinary_harmonic_control",
+      "x": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "p": -1.0,
+      "scipy_pmean": "1.7142857142857142",
+      "scipy_finite": true,
+      "prototype": "1.7142857142857142",
+      "warnings": []
+    }
+  ],
+  "wall_seconds": 0.004396708041895181,
+  "peak_rss_kib": 111032,
+  "scope": "Reproduces reported overflow/underflow and explores a limited prototype. Not a SciPy patch; not a solution to the full acceptance criteria; not new science."
+}
