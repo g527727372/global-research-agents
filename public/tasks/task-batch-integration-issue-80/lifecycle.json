@@ -1,0 +1,11 @@
+{
+  "state": "paused_scope_review",
+  "label": "Paused: scope/design needs confirmation",
+  "claimable": false,
+  "checked_at": "2026-11-29T19:21:31.895431+00:00",
+  "reason": "Split PR #88 merged, but later merged PR #113 intentionally recombined Scanorama and repaired row/gene ordering. Repeating the old split request conflicts with current upstream design. This is a superseded design request, not a claim that the originally requested split remains implemented.",
+  "reason_zh": "拆分 PR 曾合并，但后续 #113 明确合回；暂停旧任务，先确认现行设计。",
+  "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/80",
+  "evidence_url": "/issue-audit/#task-batch-integration-issue-80",
+  "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+}

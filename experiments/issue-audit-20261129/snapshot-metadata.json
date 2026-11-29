@@ -1,0 +1,153 @@
+{
+  "repositories": [
+    {
+      "repo": "scikit-image/scikit-image",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "2b5601b68184d66b241eb6c94286918452f0cf3c"
+        }
+      }
+    },
+    {
+      "repo": "pvlib/pvlib-python",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "b8a02a404ca3dc1bcb32437f3138d4d749c53f96"
+        }
+      }
+    },
+    {
+      "repo": "pydata/xarray",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "44814839645bc895b7898a7655583fd2ce89ef1f"
+        }
+      }
+    },
+    {
+      "repo": "geoarrow/geoarrow-python",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e"
+        }
+      }
+    },
+    {
+      "repo": "colmap/colmap",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "66c958b28c1dd512a7f09b2ab0ffbc9074100e6d"
+        }
+      }
+    },
+    {
+      "repo": "MobilityData/gtfs-validator",
+      "head": {
+        "name": "master",
+        "target": {
+          "oid": "81d3796b6d428b23081f3da0b566fec43a8466fd"
+        }
+      }
+    },
+    {
+      "repo": "huggingface/lerobot",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "712d75a8ae62b1ddb9219992ad10c118241eb13a"
+        }
+      }
+    },
+    {
+      "repo": "astropy/astropy",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "7cd83da4e2e07acce1a254d051a827e0abe564c8"
+        }
+      }
+    },
+    {
+      "repo": "scipy/scipy",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "01341838a0b856845ec232f138ab476673132266"
+        }
+      }
+    },
+    {
+      "repo": "Z3Prover/z3",
+      "head": {
+        "name": "master",
+        "target": {
+          "oid": "e607aa75782e0b281415073ea676a1bfd58720d1"
+        }
+      }
+    },
+    {
+      "repo": "MolSSI/QCFractal",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "4ec1ed623f82536076c069dd65a4eb132969d9ed"
+        }
+      }
+    },
+    {
+      "repo": "openproblems-bio/task_batch_integration",
+      "head": {
+        "name": "main",
+        "target": {
+          "oid": "b3da9d64e97045127b1abcc4e9b319af71da9069"
+        }
+      }
+    }
+  ],
+  "z3_nightly_tag": {
+    "ref": "refs/tags/Nightly",
+    "node_id": "MDM6UmVmMzI5NDQyOTg6cmVmcy90YWdzL05pZ2h0bHk=",
+    "url": "https://api.github.com/repos/Z3Prover/z3/git/refs/tags/Nightly",
+    "object": {
+      "sha": "e607aa75782e0b281415073ea676a1bfd58720d1",
+      "type": "commit",
+      "url": "https://api.github.com/repos/Z3Prover/z3/git/commits/e607aa75782e0b281415073ea676a1bfd58720d1"
+    }
+  },
+  "results_sha256": {
+    "colmap-5077.result.json": "be20f96fc921526ee97106c5235f0abe0078fe214aae7e1fbdd114b277f4f382",
+    "lerobot-5560.result.json": "427650754731566b8b03f07ca49d64f595ea6f2eee875c1d45c301bbd92e8e71",
+    "z3-release.result.json": "59d5d75a3cf0097bc28cc3a15470eac9e2f58528310bdcd9fe686de6ff0ec2fb",
+    "astropy-20897.result.json": "04d194e4b8c271652e70107f55fe9fcd81f38eb3dc6cb93542ceeb4388b9271a",
+    "watershed-128.result.json": "eff5fe3d9bfc0f6123d14d30317c030583e6c1489d6a16670831c20f635281b7",
+    "scipy-26860.result.json": "6d2bf6ee21fdf296f096d382e9ed8f5461139ca9c7f92bf5aa107d782865e8a5",
+    "lomb-1000-300.result.json": "7d21e8e0ae9965eb8ce438162ad928a105c8595333d5d555001564e13c5b9de0",
+    "scipy-26737.result.json": "bd80258a5fc5542396157a854e40ed4bf0680b72a9fd657f63c90e9f739308cd",
+    "z3-nightly.result.json": "8295fb743180431c51d2685bfdf339000df6cbb81bbed08f6d11088be9e0a719",
+    "geoarrow-65.result.json": "617fb6306cce7651ad2ad7559e12fe213be30783b035517c688cc1ff27683cea",
+    "qc-1071.result.json": "dabfd34ed3c17a5a71c5c9447fdc0050eca626de965f33ae2c595f29b7bf81bb",
+    "qc-1069.result.json": "15ea6105bf84278d0c85e69cfe76a53dde92f7aa411df6b7ac7d22c1b42ba112",
+    "lerobot-5553.result.json": "f2c10ec08a3bb10a213ae45aaf8b706cb57255325d015efef6f943c46384a9ef",
+    "qc-1070.result.json": "a570597d056b158936de95095013af52af59ecb97689463d69cfa945943c5f85",
+    "lomb-2000-600.result.json": "adf13368a18128c29531ad003b6e040a193b050b72c35bef5ec1b5fad81bd53b",
+    "astropy-20919-finite.result.json": "4ac7fbf5067f9cff7bdf319e7e6eb3c9be4a77486e54b3dba7af1a2c38e0d577",
+    "pvlib-2935.result.json": "ac677a718fa89a1e4eb3aa54efae468862dea9f5a5b3c8ab41ea0d5c3f26c63c",
+    "astropy-20965.result.json": "d104e68a4533298a3c93bc40144d920064f85cde4af2a625aba9e632e2db038e",
+    "pvlib-1409.result.json": "a2592ebb6775170909ca9469afc2aff76d87a77f8a4586830d78aebb0440f3ec",
+    "xarray-11777.result.json": "5e011f21a7f78380838899722fb65975e6f9f10a2ce7ee474aac9e5187f5fca0",
+    "lerobot-5555.result.json": "ebbbb9f48cfd22640e74dada69540145cce09af2bc5145a2170f0eeefd82aea3",
+    "astropy-20919-nan.result.json": "ea6110184b01601f9f24b226f7005fee373216045ffc8f821d33fd647c177cce",
+    "scipy-26854.result.json": "9f4e27103bf18ad383850d67ad524c16f5afdb25173ea5003d41cc7ae042d5fb",
+    "xarray-11946.result.json": "6a1e3e1e347adf313d62f2960a500aa77eb5b604c21402b2f905ce0aae418b51",
+    "z3-11843-seeds.result.json": "a94b7034be08441b73504ea2c05e03af04acac1b585156ad1057e5579c42b7f1",
+    "geoarrow-73.result.json": "5cd7318e65496ce90759a562f1dbf63972a6a374c4f2765075d82a13bf48ff5c",
+    "skimage-8433.result.json": "5436191d7cb2fe0556722d3f5c71d45fa3ba152e3adac9da073035879aeea916",
+    "z3-11843-seeds-no-dio.result.json": "e159bd177238ba85bad67816cad3a8d0d933bca9c5019c2699c01b2acb93ca82",
+    "scipy-26839.result.json": "e3bdcaf81c502c57282cb35905e0e9dd69553f485c8509df7763c597f85a7f24"
+  }
+}

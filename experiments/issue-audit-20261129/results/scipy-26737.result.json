@@ -1,0 +1,7 @@
+{
+  "case": "scipy-26737",
+  "exit_code": 0,
+  "stdout": "{\"x\": [-10.0, 1.0], \"K\": 1e+20, \"cdf\": [-8.816207631167156e-39, 0.0], \"expected_sign\": \"strictly positive; negative CDF invalid\"}\n",
+  "stderr": "",
+  "seconds": 1.5625324220163748
+}

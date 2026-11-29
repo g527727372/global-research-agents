@@ -1,6 +1,6 @@
-ARCHIVED — NOT CLAIMABLE
-Incorrectly collected as an unresolved problem. The upstream Docker entrypoint/documentation fix was merged on 2022-07-14. Current v8.0.1 container behavior was verified in two execution environments. An open issue alone is not evidence of an unresolved defect.
-Fix: https://github.com/MobilityData/gtfs-validator/pull/1120
+Already fixed in release — NOT CLAIMABLE
+PR #1120 merged on 2022-07-14; the current v8.0.1 image already includes the Docker entrypoint/documentation repair. Previously archived. The platform replay is validation and an automation wrapper, not the original fix. Original 2022 macOS environment was not rerun.
+Source: https://github.com/MobilityData/gtfs-validator/pull/1120
 Current lifecycle: /task-lifecycle.json
 Original specification retained below for history; it is not a live availability signal.
 

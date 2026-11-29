@@ -1,0 +1,282 @@
+[
+  {
+    "path": "MolSSI__QCFractal/qcfractal/qcfractal/components/neb/record_socket.py",
+    "url": "https://raw.githubusercontent.com/MolSSI/QCFractal/4ec1ed623f82536076c069dd65a4eb132969d9ed/qcfractal/qcfractal/components/neb/record_socket.py",
+    "sha256": "b1d69cd95baa322deb5e3100fb1203ae69ccd0d951449c59708279fe93a0b310"
+  },
+  {
+    "path": "MolSSI__QCFractal/qcportal/qcportal/gridoptimization/record_models.py",
+    "url": "https://raw.githubusercontent.com/MolSSI/QCFractal/4ec1ed623f82536076c069dd65a4eb132969d9ed/qcportal/qcportal/gridoptimization/record_models.py",
+    "sha256": "d024be21cd29837a8a5e9057dfc25bbd7153a821a7a410c67683ec6f94347c75"
+  },
+  {
+    "path": "MolSSI__QCFractal/qcportal/qcportal/neb/record_models.py",
+    "url": "https://raw.githubusercontent.com/MolSSI/QCFractal/4ec1ed623f82536076c069dd65a4eb132969d9ed/qcportal/qcportal/neb/record_models.py",
+    "sha256": "152c72226221a289b8e0ac4a97859078a8e38cf8483305870a075b7edd764458"
+  },
+  {
+    "path": "MolSSI__QCFractal/qcportal/qcportal/torsiondrive/record_models.py",
+    "url": "https://raw.githubusercontent.com/MolSSI/QCFractal/4ec1ed623f82536076c069dd65a4eb132969d9ed/qcportal/qcportal/torsiondrive/record_models.py",
+    "sha256": "39f2fc7645327e0c5f29ddc3709d1f4447ad6a3072e26a14d0e5349f941174f4"
+  },
+  {
+    "path": "Z3Prover__z3/src/sat/smt/array_axioms.cpp",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/sat/smt/array_axioms.cpp",
+    "sha256": "4c13103ada9ca6331a16bcbb5aa743acf1e9bdafbc61ac8ba18f7ff770a98200"
+  },
+  {
+    "path": "Z3Prover__z3/src/sat/smt/array_solver.cpp",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/sat/smt/array_solver.cpp",
+    "sha256": "4284cd15592c480f6744bc9664aadf2490e4788052441c4f4e297ccb9f9a2d4e"
+  },
+  {
+    "path": "Z3Prover__z3/src/sat/smt/array_solver.h",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/sat/smt/array_solver.h",
+    "sha256": "d01b412b4ce3d79a4063967e233b26e0d8ab561fd8b718fcf7820cae906526e8"
+  },
+  {
+    "path": "Z3Prover__z3/src/sat/smt/recfun_solver.cpp",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/sat/smt/recfun_solver.cpp",
+    "sha256": "e477c1bcd91168f3e0ca0842aed5ab753a9c7f77cc253581d2fd4eeb221bdfaa"
+  },
+  {
+    "path": "Z3Prover__z3/src/smt/theory_array_full.cpp",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/smt/theory_array_full.cpp",
+    "sha256": "138676026912ae3d4b558e31bf2a96c951e5abc8215a17c94d60e7d300eb144a"
+  },
+  {
+    "path": "Z3Prover__z3/src/smt/theory_array_full.h",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/smt/theory_array_full.h",
+    "sha256": "9a78487a61901bf5aaa865b904d01ec7f0a98480c3622c4f42411b3ea9a91547"
+  },
+  {
+    "path": "Z3Prover__z3/src/smt/theory_recfun.cpp",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/smt/theory_recfun.cpp",
+    "sha256": "eef72a658139e1dddd79fb545311df3a326b1f2e2ea29cf2fa26308a4245d596"
+  },
+  {
+    "path": "Z3Prover__z3/src/smt/theory_recfun.h",
+    "url": "https://raw.githubusercontent.com/Z3Prover/z3/e607aa75782e0b281415073ea676a1bfd58720d1/src/smt/theory_recfun.h",
+    "sha256": "04b594d53b03de6730341ace275d2346dc63dd15564feeadc65ac01ebf315bae"
+  },
+  {
+    "path": "astropy__astropy/astropy/io/votable/converters.py",
+    "url": "https://raw.githubusercontent.com/astropy/astropy/7cd83da4e2e07acce1a254d051a827e0abe564c8/astropy/io/votable/converters.py",
+    "sha256": "e239b77e571aa5b802a5f3aa2f62eb28f1dc4b4b2e99f9d06f3b1700b3c734d5"
+  },
+  {
+    "path": "astropy__astropy/astropy/io/votable/tree.py",
+    "url": "https://raw.githubusercontent.com/astropy/astropy/7cd83da4e2e07acce1a254d051a827e0abe564c8/astropy/io/votable/tree.py",
+    "sha256": "1be19309cdb6f42761523da51d82d4f3e1a6c04316e332d759b08b34399e7388"
+  },
+  {
+    "path": "astropy__astropy/astropy/units/imperial.py",
+    "url": "https://raw.githubusercontent.com/astropy/astropy/7cd83da4e2e07acce1a254d051a827e0abe564c8/astropy/units/imperial.py",
+    "sha256": "0ab7b97760f9707a6d6569fe4ae980547eaa2f234f94051ff66d59e2162ad4a6"
+  },
+  {
+    "path": "astropy__astropy/cextern/wcslib/C/tab.c",
+    "url": "https://raw.githubusercontent.com/astropy/astropy/7cd83da4e2e07acce1a254d051a827e0abe564c8/cextern/wcslib/C/tab.c",
+    "sha256": "3989ddcd5312d29f278b3c6dc91926caf7b0de7df1f86a94a52cb4c823ce6cd5"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/controllers/image_reader.cc",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/controllers/image_reader.cc",
+    "sha256": "bf69a30b66e36261f0088f9d8bb61b523caa7d20ce11f8ae1ad456a151a56b34"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/mvs/fusion.cc",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/mvs/fusion.cc",
+    "sha256": "5f210644419cd5f1454cad9e4909dab3843104431b54f453e5a0dafd2c0718a4"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/sensor/models/base.h",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/sensor/models/base.h",
+    "sha256": "0b279b7945cd94c79fa35867163ed5b1a04314505c580c0f9090680524d3671b"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/sensor/models/fisheye.h",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/sensor/models/fisheye.h",
+    "sha256": "67874c40e6e8f17efd63aae7a2157927a93f8ad4a3fdff9af594c25be4a1eb66"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/sensor/models/fisheye_radial.h",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/sensor/models/fisheye_radial.h",
+    "sha256": "d047c5b3d6da445091ea78088e7fd955a4645e4a10c2020b50f455921db0d94f"
+  },
+  {
+    "path": "colmap__colmap/src/colmap/sensor/models/thin_prism.h",
+    "url": "https://raw.githubusercontent.com/colmap/colmap/66c958b28c1dd512a7f09b2ab0ffbc9074100e6d/src/colmap/sensor/models/thin_prism.h",
+    "sha256": "e1ce7412fd8f94acf0db67990d58824b1837eb20b51086afa6bcc9c75358d10f"
+  },
+  {
+    "path": "geoarrow__geoarrow-python/geoarrow-pyarrow/src/geoarrow/pyarrow/io.py",
+    "url": "https://raw.githubusercontent.com/geoarrow/geoarrow-python/65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e/geoarrow-pyarrow/src/geoarrow/pyarrow/io.py",
+    "sha256": "4894c614eca9ec83be411d7d5f53780f46b7494f48a92d28c1d102d6620fe4a9"
+  },
+  {
+    "path": "geoarrow__geoarrow-python/geoarrow-types/src/geoarrow/types/crs.py",
+    "url": "https://raw.githubusercontent.com/geoarrow/geoarrow-python/65cf79ce8a3e1ac7baa15dca6dc37dae6913a67e/geoarrow-types/src/geoarrow/types/crs.py",
+    "sha256": "170ce0b748d247a7895930f8b74377aa077b652de6b823acfd033cfc2da10725"
+  },
+  {
+    "path": "huggingface__lerobot/src/lerobot/scripts/lerobot_train.py",
+    "url": "https://raw.githubusercontent.com/huggingface/lerobot/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/scripts/lerobot_train.py",
+    "sha256": "1460bb069c4a10a3cadd56ed1f59afb6980ac52330bc55af102784166318a85d"
+  },
+  {
+    "path": "huggingface__lerobot/src/lerobot/transport/protocol/codec.py",
+    "url": "https://raw.githubusercontent.com/huggingface/lerobot/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/transport/protocol/codec.py",
+    "sha256": "cbee3d9da3056ddbb802415b79b46af1ce877efcd2b1c0516ac8531a7c648c4c"
+  },
+  {
+    "path": "huggingface__lerobot/src/lerobot/transport/protocol/envelope.py",
+    "url": "https://raw.githubusercontent.com/huggingface/lerobot/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/transport/protocol/envelope.py",
+    "sha256": "e2b341232863a5888d96ea3d134f44e94f081ae5bd6ba35d1ce81bb585403cb8"
+  },
+  {
+    "path": "huggingface__lerobot/src/lerobot/utils/collate.py",
+    "url": "https://raw.githubusercontent.com/huggingface/lerobot/712d75a8ae62b1ddb9219992ad10c118241eb13a/src/lerobot/utils/collate.py",
+    "sha256": "6247666ba1e0beff90b25f41a606c84195ab15f1537f8331c00988b31f3ea9dc"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/api/comp_control_method.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/api/comp_control_method.yaml",
+    "sha256": "793e9aebd8dd72c66ae526e14f28acff49b5d37e8661164e2b70b8c5faeb9de4"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/control_methods/no_integration/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/no_integration/script.py",
+    "sha256": "ee28cb0625474916a6aea2352972584c2bd2a26a5bee816c9ab021b79c50ce8b"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/control_methods/shuffle_integration/config.vsh.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/shuffle_integration/config.vsh.yaml",
+    "sha256": "368e39235efeb978099c37d21aca3a7c2fbb35f050a72e06b976650584750c05"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/control_methods/shuffle_integration/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/shuffle_integration/script.py",
+    "sha256": "c389896d8b3c176b8d36e72d8c7eea728b171e211de1e169cb27ab1a2af3a0d5"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/control_methods/utils.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/control_methods/utils.py",
+    "sha256": "16a8f51912933a218d09932d782a25bc7875c1881a10436ad8058bf10370ec7a"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/geneformer/config.vsh.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/geneformer/config.vsh.yaml",
+    "sha256": "67851e1aaa388e41164448b304bcdaabd00bb4169c96245eca7f5126f9b7179c"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/geneformer/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/geneformer/script.py",
+    "sha256": "d9e02f74339638322cc0f226cd73bd1e21867ee92cb9090f64135bf33f6492fc"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scanorama/config.vsh.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scanorama/config.vsh.yaml",
+    "sha256": "c03b718d72e66104bb2e9fd2ffa750a06fd462231c03538be8e9ad94fc557651"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scanorama/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scanorama/script.py",
+    "sha256": "c0efa3fc98386f1d744631d91f8af9b5a6f8f24e3662abdd2721d55ade0d40cc"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scgpt_finetuned/config.vsh.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scgpt_finetuned/config.vsh.yaml",
+    "sha256": "ab8e5341fe04b4c858d0d98bdec0a13b5e6670d720515b30c7e8e128848764f6"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scgpt_finetuned/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scgpt_finetuned/script.py",
+    "sha256": "af1784277b0408e500ecfe478cab1da642838392cffa2cc4b6803a25bdac902d"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scprint/config.vsh.yaml",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scprint/config.vsh.yaml",
+    "sha256": "08b4c1fa3af53a96671f67b8487182015a6edae45f68e48484eedd7806936d0d"
+  },
+  {
+    "path": "openproblems-bio__task_batch_integration/src/methods/scprint/script.py",
+    "url": "https://raw.githubusercontent.com/openproblems-bio/task_batch_integration/b3da9d64e97045127b1abcc4e9b319af71da9069/src/methods/scprint/script.py",
+    "sha256": "c582d7557e728675ef61c48cc37bd5ba40498ade1f3d5ba7269fa04f8e322863"
+  },
+  {
+    "path": "pvlib__pvlib-python/pvlib/modelchain.py",
+    "url": "https://raw.githubusercontent.com/pvlib/pvlib-python/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/modelchain.py",
+    "sha256": "3451c4b43f15e706ae0096dda51e953acbac06a7686ee00c0c4ef3cb9fe7fc34"
+  },
+  {
+    "path": "pvlib__pvlib-python/pvlib/soiling.py",
+    "url": "https://raw.githubusercontent.com/pvlib/pvlib-python/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/soiling.py",
+    "sha256": "3da9cf0c751977beb70b613fd7024d2f7480aace8d4308615c60c5ddb3f29be4"
+  },
+  {
+    "path": "pvlib__pvlib-python/pvlib/tools.py",
+    "url": "https://raw.githubusercontent.com/pvlib/pvlib-python/b8a02a404ca3dc1bcb32437f3138d4d749c53f96/pvlib/tools.py",
+    "sha256": "7362fc335dca380c1460787bfaf54e97b11974844f78cb9b37ec19a975bcaa01"
+  },
+  {
+    "path": "pydata__xarray/xarray/core/formatting.py",
+    "url": "https://raw.githubusercontent.com/pydata/xarray/44814839645bc895b7898a7655583fd2ce89ef1f/xarray/core/formatting.py",
+    "sha256": "b26525a45ab7b495bcf1ff8d046290ae63cab303b0f3cf81b6db1172f5ac6aab"
+  },
+  {
+    "path": "pydata__xarray/xarray/core/missing.py",
+    "url": "https://raw.githubusercontent.com/pydata/xarray/44814839645bc895b7898a7655583fd2ce89ef1f/xarray/core/missing.py",
+    "sha256": "14313549f5b8b089483f47456c478bbc3396d2c970b7561835d6ad9298be0ae6"
+  },
+  {
+    "path": "pydata__xarray/xarray/core/utils.py",
+    "url": "https://raw.githubusercontent.com/pydata/xarray/44814839645bc895b7898a7655583fd2ce89ef1f/xarray/core/utils.py",
+    "sha256": "a1702c669106f8064358bd0775669c2cd05fcbc32f6fb1d2e1d1071e4c34fd08"
+  },
+  {
+    "path": "scikit-image__scikit-image/src/_skimage2/restoration/_denoise.py",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/2b5601b68184d66b241eb6c94286918452f0cf3c/src/_skimage2/restoration/_denoise.py",
+    "sha256": "e904e042b166dbca7525e436c651064088cd27ac39f5222fa23c9f9b36d93f95"
+  },
+  {
+    "path": "scikit-image__scikit-image/src/_skimage2/restoration/_denoise_cy.pyx",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/2b5601b68184d66b241eb6c94286918452f0cf3c/src/_skimage2/restoration/_denoise_cy.pyx",
+    "sha256": "405fda78fb683d1f3d5986bbccc2b7ffec86dce2a45747dda0a39c0e92c96731"
+  },
+  {
+    "path": "scikit-image__scikit-image/src/_skimage2/segmentation/_watershed_cy.pyx",
+    "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/2b5601b68184d66b241eb6c94286918452f0cf3c/src/_skimage2/segmentation/_watershed_cy.pyx",
+    "sha256": "2f4818acab47a7101c61b0162aeeb7d624d57630105398acb767b34073e78d38"
+  },
+  {
+    "path": "scipy__scipy/scipy/optimize/_nnls.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/optimize/_nnls.py",
+    "sha256": "161a01972db79bc840899d24b4e461ff1d4e2498e0592b6603285f6e1a6eccae"
+  },
+  {
+    "path": "scipy__scipy/scipy/signal/_delegators.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/signal/_delegators.py",
+    "sha256": "e3e08be50763494a5aaaea6ff51c121be25710472e6760ebd20c4c6fc283e7d2"
+  },
+  {
+    "path": "scipy__scipy/scipy/signal/_spectral_py.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/signal/_spectral_py.py",
+    "sha256": "dc3d6cefbdc08902d135b85e016d28f21b5eebd608c34f13c8c35c253b8e0a55"
+  },
+  {
+    "path": "scipy__scipy/scipy/stats/_binned_statistic.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/stats/_binned_statistic.py",
+    "sha256": "52d2b449707ad0dd590e50b795c845d9e94fddbf95214aaa2af6064c10246433"
+  },
+  {
+    "path": "scipy__scipy/scipy/stats/_continuous_distns.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/stats/_continuous_distns.py",
+    "sha256": "1821f4eebb331ba1566a39cec43d7a740aff54181223f5ddd064e532fe5f6f03"
+  },
+  {
+    "path": "scipy__scipy/scipy/stats/_stats_py.py",
+    "url": "https://raw.githubusercontent.com/scipy/scipy/01341838a0b856845ec232f138ab476673132266/scipy/stats/_stats_py.py",
+    "sha256": "630ab5cf87fea8e8a46df50e40c97ebee6917b48121875ab89f1b6cb67b56973"
+  }
+]

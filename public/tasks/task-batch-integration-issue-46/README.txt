@@ -1,3 +1,9 @@
+Already implemented upstream — NOT CLAIMABLE
+Current main already declares shuffle_integration as a feature control and writes a corrected_counts feature matrix. The original broad request is already represented in code. Source-level confirmation; the complete Viash benchmark pipeline was not run. A more specific missing negative control needs a new scope before reopening.
+Source: https://github.com/openproblems-bio/task_batch_integration/issues/46
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Implement a feature-matrix negative control
 
 Add a no-integration feature-matrix control to help detect misleading integration scores. The source issue has no detailed specification; confirm the interface first.

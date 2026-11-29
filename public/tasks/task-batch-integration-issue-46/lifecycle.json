@@ -1,0 +1,11 @@
+{
+  "state": "archived_upstream_implemented",
+  "label": "Already implemented upstream",
+  "claimable": false,
+  "checked_at": "2026-11-29T19:21:31.895431+00:00",
+  "reason": "Current main already declares shuffle_integration as a feature control and writes a corrected_counts feature matrix. The original broad request is already represented in code. Source-level confirmation; the complete Viash benchmark pipeline was not run. A more specific missing negative control needs a new scope before reopening.",
+  "reason_zh": "主分支已有返回特征矩阵的负对照实现，原宽泛任务归档；未运行完整基准。",
+  "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/46",
+  "evidence_url": "/issue-audit/#task-batch-integration-issue-46",
+  "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+}

@@ -1,3 +1,9 @@
+Fixed on mainline; release still affected — NOT CLAIMABLE
+PR #5081 is merged and is an ancestor of audited main. NormalFromFisheye now rejects theta >= pi/2 and non-finite angles. Remove the old repair task from dispatch. PyCOLMAP 4.2.1 still reproduces the wrong ray at 90/95 degrees. Mainline source and merge ancestry establish the fix; a new mainline binary was not built. Do not label 4.2.1 fixed.
+Source: https://github.com/colmap/colmap/pull/5081
+Current lifecycle: /task-lifecycle.json
+Original specification retained below for history; it is not a live availability signal.
+
 Open Science Agents: Check fisheye rays beyond a 90-degree incidence angle
 
 Investigate success flags and ray direction near the representability boundary of perspective-normalized fisheye coordinates.

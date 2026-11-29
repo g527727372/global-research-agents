@@ -1,0 +1,12 @@
+{
+  "state": "archived_upstream_fixed",
+  "label": "Fixed on mainline; release still affected",
+  "claimable": false,
+  "checked_at": "2026-11-29T19:21:31.895431+00:00",
+  "reason": "PR #5081 is merged and is an ancestor of audited main. NormalFromFisheye now rejects theta >= pi/2 and non-finite angles. Remove the old repair task from dispatch. PyCOLMAP 4.2.1 still reproduces the wrong ray at 90/95 degrees. Mainline source and merge ancestry establish the fix; a new mainline binary was not built. Do not label 4.2.1 fixed.",
+  "reason_zh": "主分支已合并修复；发布版 4.2.1 仍可复现，旧修复任务已归档。",
+  "source_url": "https://github.com/colmap/colmap/issues/5077",
+  "evidence_url": "/issue-audit/#colmap-issue-5077",
+  "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded.",
+  "fix_url": "https://github.com/colmap/colmap/pull/5081"
+}

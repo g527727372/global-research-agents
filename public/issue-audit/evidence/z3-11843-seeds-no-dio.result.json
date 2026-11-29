@@ -1,0 +1,242 @@
+[
+  {
+    "seed": 0,
+    "dio": false,
+    "seconds": 0.015190145000815392,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 1,
+    "dio": false,
+    "seconds": 0.016998164996039122,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 2,
+    "dio": false,
+    "seconds": 0.0158682829933241,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 3,
+    "dio": false,
+    "seconds": 0.012646588031202555,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 4,
+    "dio": false,
+    "seconds": 0.013529143994674087,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 5,
+    "dio": false,
+    "seconds": 0.011316657008137554,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 6,
+    "dio": false,
+    "seconds": 0.013694230990950018,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 7,
+    "dio": false,
+    "seconds": 0.014942101028282195,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 8,
+    "dio": false,
+    "seconds": 0.013295748038217425,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 9,
+    "dio": false,
+    "seconds": 0.014728353009559214,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 10,
+    "dio": false,
+    "seconds": 0.011566978006158024,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 11,
+    "dio": false,
+    "seconds": 0.015028152032755315,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 12,
+    "dio": false,
+    "seconds": 0.010184457991272211,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 13,
+    "dio": false,
+    "seconds": 0.010699743987061083,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 14,
+    "dio": false,
+    "seconds": 0.010354367026593536,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 15,
+    "dio": false,
+    "seconds": 0.010431100963614881,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 16,
+    "dio": false,
+    "seconds": 0.010706295957788825,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 17,
+    "dio": false,
+    "seconds": 0.011380930023733526,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 18,
+    "dio": false,
+    "seconds": 0.010989528032951057,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 19,
+    "dio": false,
+    "seconds": 0.010130355949513614,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 20,
+    "dio": false,
+    "seconds": 0.01138555200304836,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 21,
+    "dio": false,
+    "seconds": 0.010681597981601954,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 22,
+    "dio": false,
+    "seconds": 0.010226723970845342,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 23,
+    "dio": false,
+    "seconds": 0.011347575986292213,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 24,
+    "dio": false,
+    "seconds": 0.011280176986474544,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 25,
+    "dio": false,
+    "seconds": 0.014647710020653903,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 26,
+    "dio": false,
+    "seconds": 0.014419859042391181,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 27,
+    "dio": false,
+    "seconds": 0.013148047029972076,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 28,
+    "dio": false,
+    "seconds": 0.01447200303664431,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  {
+    "seed": 29,
+    "dio": false,
+    "seconds": 0.009676982997916639,
+    "stdout": "sat\n",
+    "stderr": "",
+    "exit_code": 0
+  }
+]

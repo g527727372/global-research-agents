@@ -1,0 +1,7 @@
+{
+  "case": "qc-1071",
+  "exit_code": 0,
+  "stdout": "[{\"input\": {\"type\": \"distance\", \"indices\": [0, 1], \"steps\": [1, 2], \"step_type\": \"absolute\"}, \"accepted\": true, \"model\": {\"type\": \"distance\", \"indices\": [0, 1], \"steps\": [1.0, 2.0], \"step_type\": \"absolute\"}}, {\"input\": {\"type\": \"distance\", \"indices\": [0, 1], \"steps\": [], \"step_type\": \"absolute\"}, \"accepted\": true, \"model\": {\"type\": \"distance\", \"indices\": [0, 1], \"steps\": [], \"step_type\": \"absolute\"}}, {\"input\": {\"type\": \"distance\", \"indices\": [0, 0], \"steps\": [1, 2], \"step_type\": \"absolute\"}, \"accepted\": true, \"model\": {\"type\": \"distance\", \"indices\": [0, 0], \"steps\": [1.0, 2.0], \"step_type\": \"absolute\"}}, {\"input\": {\"type\": \"distance\", \"indices\": [-1, 1], \"steps\": [1, 2], \"step_type\": \"absolute\"}, \"accepted\": true, \"model\": {\"type\": \"distance\", \"indices\": [-1, 1], \"steps\": [1.0, 2.0], \"step_type\": \"absolute\"}}]\n",
+  "stderr": "",
+  "seconds": 0.5620437479810789
+}

@@ -1,0 +1,31 @@
+{
+  "version": "2026-11-29.v6",
+  "records": 19335,
+  "claimable": 19180,
+  "archived": 155,
+  "original_candidates": 18432,
+  "scoped_microquestions": 596,
+  "parent_topics": 384,
+  "domains": 64,
+  "work_modes": {
+    "archived": 155,
+    "input_binding": 66,
+    "research_investigation": 596,
+    "bounded_constructive_search": 4,
+    "exact_finite_search": 82,
+    "candidate_refinement": 18432
+  },
+  "claimable_work_modes": {
+    "input_binding": 66,
+    "research_investigation": 596,
+    "bounded_constructive_search": 4,
+    "exact_finite_search": 82,
+    "candidate_refinement": 18432
+  },
+  "source_jsonl_sha256": "e4411dea98379b3ad63804fd648417716851f39c97e360c2e84be095de4017b3",
+  "download_sha256": "2d664b145b5a613bbb27adad34570910f824b4d4c93c1a1fbc10cd25c108e4c0",
+  "download_bytes": 3394642,
+  "source_status": "Original candidates are available for refinement. Source-backed questions require the readiness and review stated in each record. No global novelty claim.",
+  "download_url": "/microtasks/catalog.jsonl.gz",
+  "protocol": "/microtasks/join.txt"
+}

@@ -1,0 +1,26 @@
+{
+  "case": "lerobot-5560",
+  "method": "Execute the original AST aggregation expression from pinned HEAD with deterministic batch means; distributed accelerator/padding not executed.",
+  "results": [
+    {
+      "batch_size": 1,
+      "actual": 4.0,
+      "true_sample_mean": 4.0
+    },
+    {
+      "batch_size": 2,
+      "actual": 4.375,
+      "true_sample_mean": 4.0
+    },
+    {
+      "batch_size": 3,
+      "actual": 4.666666666666667,
+      "true_sample_mean": 4.0
+    },
+    {
+      "batch_size": 4,
+      "actual": 4.25,
+      "true_sample_mean": 4.0
+    }
+  ]
+}

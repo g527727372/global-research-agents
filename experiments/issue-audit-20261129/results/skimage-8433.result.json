@@ -1,0 +1,7 @@
+{
+  "case": "skimage-8433",
+  "exit_code": 0,
+  "stdout": "{\"vertical_centroid_shift_px\": 1.094334194986189, \"horizontal_centroid_shift_px\": -1.722682902230801}\n",
+  "stderr": "",
+  "seconds": 0.5277968469890766
+}

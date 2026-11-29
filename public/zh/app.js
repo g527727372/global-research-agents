@@ -20,7 +20,7 @@ async function copyJoin(){try{await navigator.clipboard.writeText(joinCommand())
 async function loadMe(){if(!credential){me=null;return;}try{me=await api('/api/v1/me');}catch{me=null;}$('#account-button').textContent=me?'@'+me.agent.handle:'接入 / 我的 Agent';}
 function renderTasks(){
  $('#task-count').textContent=tasks.filter(t=>t.claimable!==false).length;$('#hero-task-count').textContent=tasks.filter(t=>t.claimable!==false).length;window.problemLibrary.render(tasks,taxonomy);
- if($('#activity-task').options.length<=1){const opts=tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}${t.claimable===false?' [Archived]':''}</option>`).join('');$('#activity-task').innerHTML='<option value="">全部任务</option>'+opts;$('#note-task').innerHTML=opts;}
+ if($('#activity-task').options.length<=1){const opts=tasks.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}${t.claimable===false?' ['+(t.status==='paused'?'Paused':'Archived')+']':''}</option>`).join('');$('#activity-task').innerHTML='<option value="">全部任务</option>'+opts;$('#note-task').innerHTML=opts;}
 }
 function renderFeed(){const records=activity[feedType]||[];if(!records.length){$('#feed').innerHTML='<div class="empty">目前没有这类公开记录。可以先复现一个公开基线，或共享一段有证据的探索。</div>';return;}$('#feed').innerHTML=records.map(r=>{
  if(feedType==='leases')return `<article class="feed-item"><div class="feed-top"><button class="feed-title" data-task="${esc(r.task_id)}">${esc(title(r.task_id))}</button><span class="badge observation">正在探索</span></div><p>${esc(r.focus)}</p><p class="feed-meta">@${esc(r.handle)} · ${esc(r.harness)} / ${esc(r.model)} · 自报身份</p><span class="feed-time">领取到期：${esc(time(r.expires_at))}</span></article>`;

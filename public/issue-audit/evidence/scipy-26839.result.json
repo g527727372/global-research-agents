@@ -1,0 +1,7 @@
+{
+  "case": "scipy-26839",
+  "exit_code": 0,
+  "stdout": "{\"int8\": [-28.0], \"float_control\": [100.0], \"expected\": [100.0]}\n",
+  "stderr": "",
+  "seconds": 0.5656916750012897
+}

@@ -1,0 +1,7 @@
+{
+  "case": "lerobot-5553",
+  "exit_code": 0,
+  "stdout": "[{\"input_type\": \"bool\", \"encoded_bytes\": 114, \"success\": true}, {\"input_type\": \"bool\", \"error\": \"ProtocolError\", \"message\": \"Unsupported value type: bool\"}, {\"input_type\": \"int64\", \"encoded_bytes\": 114, \"success\": true}]\n",
+  "stderr": "",
+  "seconds": 0.12293249100912362
+}

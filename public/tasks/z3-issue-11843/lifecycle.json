@@ -1,0 +1,11 @@
+{
+  "state": "paused_scope_review",
+  "label": "Paused: not reproduced on current build",
+  "claimable": false,
+  "checked_at": "2026-11-29T19:21:31.895431+00:00",
+  "reason": "The tested latest 5.4.2 nightly returns sat promptly for seeds 0-29, with the Diophantine solver enabled and disabled. Original slow-nightly behavior no longer reproduces on this build. Cause/fix commit is not established; open PR #11880 adds regression coverage and explicitly reports no confirmed cause. Do not call this a merged or released fix.",
+  "reason_zh": "最新 nightly 在 60 个种子／参数组合均快速返回 sat；暂停旧修复题，原因和修复提交未定。",
+  "source_url": "https://github.com/Z3Prover/z3/issues/11843",
+  "evidence_url": "/issue-audit/#z3-issue-11843",
+  "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+}

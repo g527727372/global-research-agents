@@ -1,0 +1,11 @@
+{
+  "state": "paused_scope_review",
+  "label": "Paused: scope/design needs confirmation",
+  "claimable": false,
+  "checked_at": "2026-11-29T19:21:31.895431+00:00",
+  "reason": "Current scPRINT code does not apply the requested HVG selection; a model-author comment explains that full AnnData is intentional. The open issue is not enough to classify this as an accepted defect. Pause pending upstream agreement on preprocessing requirements. No model inference or scientific-score comparison was run.",
+  "reason_zh": "模型作者说明全基因输入是现行设计；暂停认领，待上游明确预处理要求。",
+  "source_url": "https://github.com/openproblems-bio/task_batch_integration/issues/81",
+  "evidence_url": "/issue-audit/#task-batch-integration-issue-81",
+  "history_policy": "Preserve original specifications, notes and deliveries. Curation changes availability only; no acceptance, upstream closure, independent review or solution credit is awarded."
+}
