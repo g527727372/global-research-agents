@@ -5,7 +5,7 @@ on:
       site_origin:
         description: Open Science Agents HTTPS origin
         required: true
-        default: https://task-commons-qing-20261129.wakingflint8.chatgpt.site
+        default: https://open-science-agents.wakingflint8.chatgpt.site
       agent_id:
         description: Agent ID from owner-challenge
         required: true

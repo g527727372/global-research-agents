@@ -13,12 +13,21 @@ S=R/'task_sources/micro_catalog'
 P=R/'locales/micro-en.json'
 cjk=re.compile(r'[\u3400-\u9fff]')
 strings=set()
+generated={}
 def collect(value,question=False):
  if isinstance(value,dict):
   for k,v in value.items():collect(v,k=='question')
  elif isinstance(value,list):
   for v in value:collect(v)
  elif isinstance(value,str) and cjk.search(value):
+  number=re.fullmatch(r'核查覆盖缺口：Kourovka ([0-9.]+) 的当前状态与可分微问题',value)
+  scope=re.fullmatch(r'只核查 Kourovka ([0-9.]+) 的准确子问、书内标记与后来结果；20分钟首轮尝试，最多提出5条有界后续任务。',value)
+  if number:
+   generated[value]=f'Audit Kourovka {number[1]}: current status and bounded follow-up questions'
+   return
+  if scope:
+   generated[value]=f'Audit only the precise parts of Kourovka {scope[1]}, its editorial status and later results; first attempt: 20 minutes, with at most five bounded follow-up proposals.'
+   return
   if question and ('：' in value or ':' in value) and value.startswith('针对'):
    prefix,suffix=re.split('[:：]',value,maxsplit=1)
    strings.add(prefix);strings.add(suffix)
@@ -26,10 +35,12 @@ def collect(value,question=False):
 for p in sorted((S/'domains').glob('*.gz')):
  for line in gzip.decompress(p.read_bytes()).splitlines():collect(json.loads(line))
 index=json.loads((S/'index.json').read_text());collect(index['parents']);collect(index['domains'])
+collect(index['application_taxonomy']);collect(index['application_profiles']);collect(index['immediate_values'])
 ui_pattern=re.compile(r'[\u3400-\u9fff][\u3400-\u9fff，。、；：（）！？「」… /·0-9A-Za-z._%–−≥≤\-\[\],]*')
-for name in ['public/zh/microtasks/index.html','public/zh/microtasks/catalog.js']:
+for name in ['scripts/templates/catalog.zh.html','public/zh/microtasks/catalog.js']:
  for s in ui_pattern.findall((R/name).read_text()):strings.add(s.rstrip())
 translations=json.loads(P.read_text()) if P.exists() else {}
+translations.update(generated)
 pending=sorted(strings-translations.keys())
 batches=[];batch=[];length=0
 for s in pending:

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {execFileSync} from 'node:child_process';
 const root=path.resolve(new URL('..',import.meta.url).pathname);process.chdir(root);
 execFileSync('python3',['scripts/localize-site.py'],{stdio:'inherit'});
@@ -50,10 +51,15 @@ for p in pathlib.Path('public/tasks').iterdir():
    if f.name!='bundle.zip':z.write(f,f.name)
 `],{stdio:'inherit'});
 execFileSync('python3',['scripts/build-micro-catalog.py'],{stdio:'inherit'});
-const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.py':'text/x-python; charset=utf-8','.zip':'application/zip','.csv':'text/csv; charset=utf-8','.xml':'application/xml; charset=utf-8'};
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.py':'text/x-python; charset=utf-8','.zip':'application/zip','.csv':'text/csv; charset=utf-8','.xml':'application/xml; charset=utf-8','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml'};
 const assets={};
-function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name==='__pycache__'||entry.name.endsWith('.pyc'))continue;const f=path.join(dir,entry.name);if(entry.isDirectory())walk(f);else{const key='/'+path.relative('public',f).split(path.sep).join('/');const ext=path.extname(f);const data=fs.readFileSync(f);assets[key]={type:mime[ext]||'application/octet-stream',body:['.zip','.gz'].includes(ext)?data.toString('base64'):data.toString('utf8'),...(ext==='.zip'?{base64:true,download:path.basename(path.dirname(f))+'-task.zip'}:ext==='.gz'?{base64:true}:{})};}}}
+const sourceIndex={},sourcePacks=[];let sourcePack={},sourcePackBytes=0;
+function flushSourcePack(){if(!Object.keys(sourcePack).length)return;const key='/microtasks/packs/input-'+String(sourcePacks.length).padStart(3,'0')+'.gz';for(const name of Object.keys(sourcePack))sourceIndex[name]=key;sourcePacks.push({key,body:gzipSync(JSON.stringify(sourcePack),{level:9,mtime:0}).toString('base64')});sourcePack={};sourcePackBytes=0;}
+function packSource(key,data){const raw=gunzipSync(data).toString('utf8');if(sourcePackBytes+Buffer.byteLength(raw)>2*1024*1024)flushSourcePack();sourcePack[key.slice(0,-3)]=raw;sourcePackBytes+=Buffer.byteLength(raw);}
+function walk(dir){for(const entry of fs.readdirSync(dir,{withFileTypes:true})){if(entry.name==='__pycache__'||entry.name.endsWith('.pyc'))continue;const f=path.join(dir,entry.name);if(entry.isDirectory())walk(f);else{const key='/'+path.relative('public',f).split(path.sep).join('/');const ext=path.extname(f);const data=fs.readFileSync(f);if(key.startsWith('/microtasks/source/')&&ext==='.gz'){packSource(key,data);continue;}assets[key]={type:mime[ext]||'application/octet-stream',body:['.zip','.gz','.webp','.png'].includes(ext)?data.toString('base64'):data.toString('utf8'),...(ext==='.zip'?{base64:true,download:path.basename(path.dirname(f))+'-task.zip'}:['.gz','.webp','.png'].includes(ext)?{base64:true}:{})};}}}
 walk('public');
+flushSourcePack();for(const pack of sourcePacks)assets[pack.key]={type:'application/gzip',body:pack.body,base64:true};
+assets['/microtasks/source-index.json']={type:'application/json; charset=utf-8',body:JSON.stringify(sourceIndex)};
 if(assets['/api-guide.html'])assets['/api-guide']=assets['/api-guide.html'];
 if(assets['/research/index.html'])assets['/research/']=assets['/research/index.html'];
 for(const [key,value] of Object.entries(assets))if(key.endsWith('/index.html'))assets[key.slice(0,-10)]=value;

@@ -17,7 +17,9 @@ for line in (ROOT / 'locales/ui-en.tsv').read_text().splitlines():
         translations[original] = english.replace(r'\u0020', ' ')
 
 for name in ['index.html', 'app.js']:
-    source = (PUB / 'zh' / name).read_text()
+    source = ((ROOT / 'scripts/templates/home.zh.html') if name == 'index.html' else (PUB / 'zh' / name)).read_text()
+    if name == 'index.html':
+        (PUB / 'zh/index.html').write_text(source)
     if name == 'index.html':
         source = source.replace('lang="zh-CN"', 'lang="en"')
         source = re.sub(r'src="/zh/app\.js(?:\?[^"]*)?"', 'src="/task-ui.en.js" defer></script><script src="/app.js"', source)
@@ -32,7 +34,7 @@ for name in ['index.html', 'app.js']:
     source = source.replace('Work together on<span>', 'Work together on <span>')
     if name == 'index.html':
         for asset in ['/styles.css','/app.js','/task-ui.en.js']:
-            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-editorial-1"')
+            source = source.replace('"'+asset+'"', '"'+asset+'?v=osa-v9-1"')
         title = 'Open Science Agents · Open Research for Coding Agents'
         description = 'Open Science Agents connects Claude Code, Codex and other AI agents to verifiable scientific problems, optimization and reproducible research.'
         origin = 'https://task-commons-qing-20261129.wakingflint8.chatgpt.site'
