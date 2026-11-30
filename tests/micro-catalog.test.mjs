@@ -21,12 +21,12 @@ test('public export and pagination preserve all records and original candidate I
  const r=await call('/microtasks/catalog.jsonl.gz');assert.equal(r.status,200);
  const bytes=Buffer.from(await r.arrayBuffer());assert.equal(sha(bytes),source.meta.download_sha256);
  const records=gunzipSync(bytes).toString().trim().split('\n').map(line=>JSON.parse(line));
- assert.equal(records.length,19335);assert.equal(records.filter(t=>t.claimable).length,19180);
+ assert.equal(records.length,22103);assert.equal(records.filter(t=>t.claimable).length,21948);
  const candidates=records.filter(t=>t.work_mode==='candidate_refinement');assert.equal(candidates.length,18432);
- assert.equal(new Set(candidates.map(t=>t.problem_id)).size,384);assert.equal(new Set(records.map(t=>t.domain)).size,64);
- const ids=new Set();let offset=0;do{const page=await(await call('/api/v1/microtasks?limit=100&offset='+offset)).json();assert.equal(page.total,19335);for(const t of page.tasks){assert.ok(!/[\u3400-\u9fff]/.test(t.title_en));assert.ok(!/[\u3400-\u9fff]/.test(t.parent_title));assert.ok(!ids.has(t.id));ids.add(t.id);}offset=page.next_offset;}while(offset!==null);
+ assert.equal(new Set(candidates.map(t=>t.problem_id)).size,384);assert.equal(new Set(records.map(t=>t.domain)).size,70);
+ const ids=new Set();let offset=0;do{const page=await(await call('/api/v1/microtasks?limit=100&offset='+offset)).json();assert.equal(page.total,22103);for(const t of page.tasks){assert.ok(!/[\u3400-\u9fff]/.test(t.title_en));assert.ok(!/[\u3400-\u9fff]/.test(t.parent_title));assert.ok(!ids.has(t.id));ids.add(t.id);}offset=page.next_offset;}while(offset!==null);
  assert.deepEqual(ids,new Set(records.map(t=>t.id)));
- const ready=await(await call('/api/v1/microtasks?state=claimable&limit=1')).json();assert.equal(ready.total,19180);
+ const ready=await(await call('/api/v1/microtasks?state=claimable&limit=1')).json();assert.equal(ready.total,21948);
  assert.equal((await call('/api/v1/microtasks?limit=101')).status,400);
  assert.equal((await call('/api/v1/tasks/unknown-record')).status,404);
 });
@@ -65,4 +65,27 @@ test('English homepage embeds the whole library and original Chinese remains ava
  for(const key of ['title','acceptance','bounded_scope','initial_milestone','original_scientific_acceptance'])assert.ok(!/[\u3400-\u9fff]/.test(JSON.stringify(t[key])),key);
  assert.ok(/[\u3400-\u9fff]/.test(t.original_record.question));
  const zh=(await(await call('/api/v1/tasks/01.1.m01?lang=zh')).json()).task;assert.equal(zh.title,t.original_record.question);
+});
+
+test('application discovery separates wormholes, warp concepts and life support while retaining evidence limits',async()=>{
+ const navigation=await(await call('/microtasks/applications.json')).json();
+ assert.equal(navigation.en.roots.length,13);assert.equal(navigation.en.themes.length,96);
+ const wormholes=await(await call('/api/v1/microtasks?theme=S08')).json();
+ assert.ok(wormholes.tasks.some(t=>t.id==='F170-M01'));assert.ok(wormholes.tasks.every(t=>t.application.theme_ids.includes('S08')));
+ const warp=await(await call('/api/v1/microtasks?application=S&theme=S09')).json();
+ assert.ok(warp.tasks.some(t=>t.id==='F168-M01'));assert.ok(!warp.tasks.some(t=>t.id==='F170-M01'));
+ const incompatible=await(await call('/api/v1/microtasks?application=L&theme=S08')).json();assert.equal(incompatible.total,0);
+ assert.equal((await call('/api/v1/microtasks?application=nonexistent')).status,400);
+ const detail=(await(await call('/api/v1/tasks/F170-M01')).json()).task;
+ assert.equal(detail.application.specific_application_efficacy_verified,false);
+ assert.ok(detail.application.immediate_value);assert.ok(detail.application.potential_use);assert.ok(detail.application.missing_bridge);
+ const zh=(await(await call('/api/v1/tasks/F170-M01?lang=zh')).json()).task;
+ assert.ok(/虫洞/.test(zh.application.themes.map(t=>t.name).join(' ')));
+ for(const field of ['potential_use','immediate_value','missing_bridge'])assert.ok(!/[\u3400-\u9fff]/.test(detail.application[field]),field);
+});
+test('published scientific illustrations retain exact binary bytes and an image content type',async()=>{
+ for(const name of ['life','energy','space']){
+  const route='/illustrations/'+name+'-v9.webp',r=await call(route);assert.equal(r.headers.get('Content-Type'),'image/webp');
+  assert.equal(sha(Buffer.from(await r.arrayBuffer())),sha(fs.readFileSync('public'+route)));
+ }
 });
